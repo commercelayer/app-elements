@@ -205,6 +205,11 @@ export {
 } from "#ui/atoms/VisibilityTrigger"
 // Composite
 export {
+  Accordion,
+  type AccordionItemProps,
+  type AccordionProps,
+} from "#ui/composite/Accordion"
+export {
   ActionButtons,
   type ActionButtonsProps,
 } from "#ui/composite/ActionButtons"
