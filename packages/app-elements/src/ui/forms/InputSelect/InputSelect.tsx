@@ -328,7 +328,7 @@ export const InputSelect = forwardRef<
 
     // react-select sets its own `aria-describedby` on the input, so the feedback
     // reaches it as `aria-errormessage` and the hint is not linked
-    const { wrapperProps, inputProps, feedbackId } = useInputWrapperField({
+    const { wrapperProps, inputProps, errorMessageId } = useInputWrapperField({
       id: inputId,
       name,
       feedback,
@@ -365,8 +365,7 @@ export const InputSelect = forwardRef<
       onKeyDown: handleKeyDown,
       icon,
       "aria-invalid": inputProps["aria-invalid"],
-      "aria-errormessage":
-        inputProps["aria-invalid"] === true ? feedbackId : undefined,
+      "aria-errormessage": errorMessageId,
     }
 
     return (
