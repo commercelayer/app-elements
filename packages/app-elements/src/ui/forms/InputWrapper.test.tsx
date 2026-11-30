@@ -8,8 +8,11 @@ import type { ReactNode } from "react"
 import { Input } from "#ui/forms/Input"
 import { InputCheckbox } from "#ui/forms/InputCheckbox"
 import { InputCurrency } from "#ui/forms/InputCurrency"
+import { InputDateComponent } from "#ui/forms/InputDate/InputDateComponent"
+import { InputFile } from "#ui/forms/InputFile"
 import { InputJson } from "#ui/forms/InputJson"
 import { InputSimpleSelect } from "#ui/forms/InputSimpleSelect"
+import { InputSpinner } from "#ui/forms/InputSpinner"
 import { InputSwitch } from "#ui/forms/InputSwitch"
 import { InputTextArea } from "#ui/forms/InputTextArea"
 import {
@@ -108,6 +111,25 @@ describe("Inputs built on InputWrapper", () => {
       ),
     },
     {
+      name: "InputSpinner",
+      role: "spinbutton",
+      render: (props) => (
+        <InputSpinner name="code" label="Code" onChange={() => {}} {...props} />
+      ),
+    },
+    {
+      name: "InputDate",
+      role: "textbox",
+      render: (props) => (
+        <InputDateComponent
+          name="code"
+          label="Code"
+          onChange={() => {}}
+          {...props}
+        />
+      ),
+    },
+    {
       name: "InputCurrency",
       role: "textbox",
       render: (props) => (
@@ -168,6 +190,26 @@ describe("InputJson", () => {
     expect(field).toHaveAccessibleDescription(
       "Invalid JSON Shown on the invoice",
     )
+  })
+})
+
+describe("InputFile", () => {
+  test("Should be named by its label and described by its feedback and hint", () => {
+    render(
+      <InputFile
+        name="attachment"
+        label="Attachment"
+        title="Upload a file"
+        feedback={danger}
+        hint={hint}
+      />,
+    )
+    const field = screen.getByLabelText("Attachment")
+    expect(field).toHaveAttribute("type", "file")
+    expect(field).toHaveAccessibleDescription(
+      "Required field Shown on the invoice",
+    )
+    expect(field).toHaveAttribute("aria-invalid", "true")
   })
 })
 

@@ -306,6 +306,7 @@ const en = {
     remove: "Remove",
     restocked: "Restocked",
     search: "Search...",
+    search_label: "Search",
     see_all: "See all",
     select: "Select...",
     select_resource: "Select {{resource}}",

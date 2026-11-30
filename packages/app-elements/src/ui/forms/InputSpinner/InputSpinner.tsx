@@ -4,6 +4,7 @@ import { forwardRef, type JSX, useCallback, useState } from "react"
 import {
   InputWrapper,
   type InputWrapperBaseProps,
+  useInputWrapperField,
 } from "#ui/internals/InputWrapper"
 
 export interface InputSpinnerProps
@@ -46,6 +47,14 @@ export const InputSpinner = forwardRef<HTMLInputElement, InputSpinnerProps>(
     ref,
   ): JSX.Element => {
     const [value, setValue] = useState(defaultValue)
+    const { wrapperProps, inputProps } = useInputWrapperField({
+      id: rest.id,
+      name: rest.name,
+      feedback,
+      hint,
+      required: rest.required,
+      "aria-describedby": rest["aria-describedby"],
+    })
     const maxReached = max != null ? value >= max : false
     const minReached = min != null ? value <= min : false
 
@@ -69,7 +78,7 @@ export const InputSpinner = forwardRef<HTMLInputElement, InputSpinnerProps>(
         label={label}
         hint={hint}
         feedback={feedback}
-        fieldId={rest.id ?? rest.name}
+        {...wrapperProps}
         inline={inline}
       >
         <div
@@ -114,6 +123,7 @@ export const InputSpinner = forwardRef<HTMLInputElement, InputSpinnerProps>(
             disabled={disabled}
             tabIndex={disableKeyboard === true ? -1 : undefined}
             {...rest}
+            {...inputProps}
           />
           <ButtonSpin
             action="increment"

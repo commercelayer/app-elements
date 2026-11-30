@@ -79,6 +79,7 @@ const it: typeof en = {
     retry: "Riprova",
     saving: "Salvataggio...",
     search: "Cerca...",
+    search_label: "Cerca",
     see_all: "Vedi tutti",
     select: "Seleziona...",
     select_resource: "Seleziona {{resource}}",

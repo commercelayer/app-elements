@@ -39,6 +39,12 @@ export interface SearchBarProps
    */
   placeholder?: string
   /**
+   * Accessible name of the input, read by screen readers in place of a visible
+   * label. The placeholder is not one: it disappears as soon as the user types.
+   * @default "Search"
+   */
+  "aria-label"?: string
+  /**
    * Enable auto focus on the input element
    */
   autoFocus?: boolean
@@ -82,6 +88,7 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(
       debounceMs = 500,
       className,
       placeholder,
+      "aria-label": ariaLabel = t("common.search_label"),
       autoFocus,
       isLoading,
       delayMs,
@@ -167,6 +174,7 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(
             )}
             data-testid="SearchBar-input"
             placeholder={placeholder}
+            aria-label={ariaLabel}
             value={searchValue}
             onChange={({ currentTarget: { value } }) => {
               setSearchValue(value)
