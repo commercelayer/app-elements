@@ -59,6 +59,7 @@ const storybookConfig: StorybookConfig = {
   },
   core: {
     disableTelemetry: true,
+    allowedHosts: [".ts.net"],
   },
   docs: {
     docsMode: true,
