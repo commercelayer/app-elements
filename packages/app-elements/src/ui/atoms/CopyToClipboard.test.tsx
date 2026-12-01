@@ -2,6 +2,7 @@ import {
   fireEvent,
   type RenderResult,
   render,
+  screen,
   waitFor,
 } from "@testing-library/react"
 import { CopyToClipboard } from "./CopyToClipboard"
@@ -85,5 +86,14 @@ describe("CopyToClipboard click", () => {
       expect(navigator.clipboard.writeText).toHaveBeenCalledWith(value)
       expect(navigator.clipboard.readText()).toBe(value)
     })
+  })
+})
+
+describe("CopyToClipboard button", () => {
+  test("Should be named", () => {
+    render(<CopyToClipboard value="abc-123" showValue={false} />)
+    expect(
+      screen.getByRole("button", { name: "common.copy_to_clipboard" }),
+    ).toBeInTheDocument()
   })
 })

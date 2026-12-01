@@ -16,13 +16,30 @@ export interface IconProps extends ComponentPropsWithRef<"svg"> {
    * Weight of the icon
    */
   weight?: IconWeight
+  /**
+   * Name of the icon, for an icon that is the only content and carries meaning.
+   * Without it the icon is decorative and hidden from assistive technology.
+   */
+  label?: string
 }
 
 /** `app-elements` provides a subset of [Phosphor Icons](https://phosphoricons.com/) out-of-the-box. */
-export const Icon: React.FC<IconProps> = ({ name, ...rest }) => {
+export const Icon: React.FC<IconProps> = ({ name, label, ...rest }) => {
   const IconSvg = useMemo(() => iconMapping[name], [iconMapping, name])
 
-  return <IconSvg {...rest} />
+  return <IconSvg {...getIconA11yProps(label)} {...rest} />
 }
 
 Icon.displayName = "Icon"
+
+/**
+ * A labelled icon is an image with that name, any other icon is decorative.
+ */
+function getIconA11yProps(
+  label: string | undefined,
+): { "aria-hidden": true } | { role: "img"; "aria-label": string } {
+  if (label == null || label === "") {
+    return { "aria-hidden": true }
+  }
+  return { role: "img", "aria-label": label }
+}

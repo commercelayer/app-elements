@@ -1,4 +1,4 @@
-import { fireEvent, render } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { formatCentsToCurrency, InputCurrency } from "./index"
 
 describe("InputCurrency", () => {
@@ -166,5 +166,21 @@ describe("formatCentsToCurrency", () => {
     expect(formatCentsToCurrency(3400, "USD", true)).toBe("$34")
     expect(formatCentsToCurrency(1033, "EUR", true)).toBe("€10,33")
     expect(formatCentsToCurrency(30000, "EUR", true)).toBe("€300")
+  })
+})
+
+describe("InputCurrency clear button", () => {
+  test("Should be named", () => {
+    render(
+      <InputCurrency
+        currencyCode="EUR"
+        cents={1000}
+        isClearable
+        onChange={() => {}}
+      />,
+    )
+    expect(
+      screen.getByRole("button", { name: "common.clear_value" }),
+    ).toBeInTheDocument()
   })
 })

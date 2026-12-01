@@ -1,4 +1,4 @@
-import { act, fireEvent, render } from "@testing-library/react"
+import { act, fireEvent, render, screen } from "@testing-library/react"
 import { InputSpinner } from "./InputSpinner"
 
 describe("InputSpinner", () => {
@@ -128,5 +128,15 @@ describe("InputSpinner buttons", () => {
     })
     // goes to -1
     expect(mockedOnChange).toHaveBeenNthCalledWith(2, -1)
+  })
+
+  test("Should be named", () => {
+    render(<InputSpinner defaultValue={1} onChange={() => {}} />)
+    expect(
+      screen.getByRole("button", { name: "common.decrease" }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole("button", { name: "common.increase" }),
+    ).toBeInTheDocument()
   })
 })

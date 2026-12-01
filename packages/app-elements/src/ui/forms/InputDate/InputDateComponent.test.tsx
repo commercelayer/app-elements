@@ -255,3 +255,18 @@ describe("InputDateComponent", () => {
     })
   })
 })
+
+describe("InputDate clear button", () => {
+  test("Should be named", () => {
+    render(
+      <InputDateComponent
+        value={new Date("2026-01-15T10:00:00Z")}
+        isClearable
+        onChange={() => {}}
+      />,
+    )
+    expect(
+      screen.getByRole("button", { name: "common.clear_value" }),
+    ).toBeInTheDocument()
+  })
+})

@@ -1,6 +1,7 @@
 import cn from "classnames"
 import { useEffect, useState } from "react"
 import type { JsonObject } from "type-fest"
+import { t } from "#providers/i18n"
 import { CopyToClipboard } from "#ui/atoms/CopyToClipboard"
 import { Icon } from "#ui/atoms/Icon"
 import { withSkeletonTemplate } from "#ui/atoms/SkeletonTemplate"
@@ -106,6 +107,7 @@ export const CodeBlock = withSkeletonTemplate<CodeBlockProps>(
               {showSecretAction && (
                 <button
                   type="button"
+                  aria-label={getSecretToggleLabel(hideValue)}
                   onClick={() => {
                     setHideValue(!hideValue)
                   }}
@@ -133,6 +135,14 @@ export const CodeBlock = withSkeletonTemplate<CodeBlockProps>(
 )
 
 CodeBlock.displayName = "CodeBlock"
+
+/** The toggle is named by what a click does to the content. */
+function getSecretToggleLabel(hideValue: boolean): string {
+  if (hideValue) {
+    return t("common.show_value")
+  }
+  return t("common.hide_value")
+}
 
 function randomHiddenValue(): string {
   return "*".repeat(Math.floor(Math.random() * 7) + 10)

@@ -193,6 +193,7 @@ export const InputCurrency = forwardRef<HTMLInputElement, InputCurrencyProps>(
           {isClearable === true && _value != null ? (
             <button
               type="button"
+              aria-label={t("common.clear_value")}
               onClick={() => {
                 setValue("")
                 onChange(null, "")

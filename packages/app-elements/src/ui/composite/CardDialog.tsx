@@ -1,6 +1,7 @@
 import { XIcon } from "@phosphor-icons/react"
 import cn from "classnames"
 import { Children, type JSX } from "react"
+import { t } from "#providers/i18n"
 import { Card } from "#ui/atoms/Card"
 import { withSkeletonTemplate } from "#ui/atoms/SkeletonTemplate"
 import { Text } from "#ui/atoms/Text"
@@ -42,6 +43,7 @@ const CloseButton: React.FC<{
 }> = ({ onClick }) => (
   <button
     type="button"
+    aria-label={t("common.close")}
     onClick={onClick}
     className="bg-gray-100 text-gray-400 rounded-full p-1.5"
   >

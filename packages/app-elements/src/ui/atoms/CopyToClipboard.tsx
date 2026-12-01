@@ -3,6 +3,7 @@ import cn from "classnames"
 import isEmpty from "lodash-es/isEmpty"
 import { useCallback, useEffect, useState } from "react"
 import invariant from "ts-invariant"
+import { t } from "#providers/i18n"
 import { Text } from "#ui/atoms/Text"
 
 export interface CopyToClipboardProps {
@@ -95,6 +96,7 @@ export const CopyToClipboard: React.FC<CopyToClipboardProps> = ({
       )}
       <button
         type="button"
+        aria-label={t("common.copy_to_clipboard")}
         onClick={() => {
           void handleCopy(value)
         }}
