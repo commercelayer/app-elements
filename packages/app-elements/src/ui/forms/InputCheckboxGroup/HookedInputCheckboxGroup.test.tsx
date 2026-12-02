@@ -86,15 +86,14 @@ function TestComponent(): React.JSX.Element {
 
 describe("HookedInputCheckboxGroup", () => {
   test("preserves extra item fields after nested setValue and toggle", () => {
-    const { getAllByTestId, getByRole, getByTestId } = render(<TestComponent />)
+    const { getByRole, getByTestId } = render(<TestComponent />)
 
     fireEvent.click(getByRole("button", { name: "Set reason" }))
     expect(getByTestId("values").textContent).toContain('"reason":"Damaged"')
 
-    const [, secondItem] = getAllByTestId("InputCheckboxGroupItem")
-    assertToBeDefined(secondItem)
-
-    fireEvent.click(secondItem)
+    fireEvent.click(
+      getByRole("checkbox", { name: "Black Baseball Hat with White Logo" }),
+    )
 
     const values = JSON.parse(getByTestId("values").textContent ?? "null")
     expect(values).toEqual([
