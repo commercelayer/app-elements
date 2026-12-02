@@ -62,7 +62,10 @@ function Accordion({
     <HeadingLevelContext.Provider value={headingLevel}>
       <div
         data-testid="accordion"
-        className={cn("bg-gray-50 rounded md:rounded-md px-6", className)}
+        className={cn(
+          "bg-gray-50 rounded md:rounded-md px-6 text-sm",
+          className,
+        )}
       >
         {children}
       </div>
