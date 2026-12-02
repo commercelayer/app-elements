@@ -44,11 +44,11 @@ function Text({
 }: TextProps): JSX.Element {
   const computedClassName = cn(className, {
     // variant
-    "text-green-600": variant === "success",
-    "text-red-500": variant === "danger",
+    "text-green-700": variant === "success",
+    "text-red-700": variant === "danger",
     "text-primary": variant === "primary",
     "text-gray-500": variant === "info",
-    "text-orange-600": variant === "warning",
+    "text-orange-800": variant === "warning",
     "text-gray-300": variant === "disabled",
     "font-mono font-semibold! bg-gray-100 rounded-sm p-1.5": variant === "code",
     // weight

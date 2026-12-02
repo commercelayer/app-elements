@@ -59,7 +59,7 @@ export function toast<TData = unknown>(
   return originalToast<ToastData>(Msg, {
     className: classNames("border-0! p-0! min-h-max!", {
       "bg-black!": type === "default",
-      "bg-green-600!": type === "success",
+      "bg-green-700!": type === "success",
       "bg-red-700!": type === "error",
     }),
     data: { content },

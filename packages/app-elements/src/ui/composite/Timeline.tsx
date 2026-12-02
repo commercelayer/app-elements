@@ -100,7 +100,7 @@ export const Timeline = withSkeletonTemplate<TimelineProps>(
                       <Text size="small">
                         <span
                           className={cn({
-                            "text-orange-700 font-semibold":
+                            "text-orange-800 font-semibold":
                               event.variant === "warning" &&
                               isEmpty(event.note),
                           })}
@@ -129,7 +129,7 @@ export const Timeline = withSkeletonTemplate<TimelineProps>(
                       >
                         <div
                           className={cn("text-sm", {
-                            "text-orange-700 font-semibold":
+                            "text-orange-800 font-semibold":
                               event.variant === "warning",
                           })}
                         >

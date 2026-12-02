@@ -44,12 +44,17 @@ describe("Text", () => {
 
   test("Should render a danger variant", () => {
     const { element } = setup({ variant: "danger" })
-    expect(element.className).toContain("text-red")
+    expect(element.className).toContain("text-red-700")
   })
 
   test("Should render a success variant", () => {
     const { element } = setup({ variant: "success" })
-    expect(element.className).toContain("text-green-600")
+    expect(element.className).toContain("text-green-700")
+  })
+
+  test("Should render a warning variant", () => {
+    const { element } = setup({ variant: "warning" })
+    expect(element.className).toContain("text-orange-800")
   })
 
   test("Should render a primary variant", () => {

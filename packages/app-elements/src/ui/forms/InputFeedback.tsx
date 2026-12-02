@@ -34,9 +34,9 @@ export function InputFeedback({
         className,
         "flex items-center gap-1",
         {
-          "text-red": variant === "danger",
-          "text-green": variant === "success",
-          "text-orange": variant === "warning",
+          "text-red-700": variant === "danger",
+          "text-green-700": variant === "success",
+          "text-orange-800": variant === "warning",
         },
       ])}
       {...rest}
