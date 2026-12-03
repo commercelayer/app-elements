@@ -105,6 +105,7 @@ exports[`ResourceLineItems > should disable the remove action when \`onSwap\` is
                       <input
                         class="py-2 px-0 text-sm leading-5 font-bold border-none min-w-0 text-center focus:ring-0 focus:rounded [box-shadow:none]! [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none shadow-transparent"
                         data-testid="InputSpinner-input"
+                        id="_r_i_"
                         type="number"
                         value="2"
                       />
@@ -163,7 +164,7 @@ exports[`ResourceLineItems > should disable the remove action when \`onSwap\` is
                 <span
                   aria-description="Can't remove the last item"
                   class="cursor-pointer flex items-center"
-                  data-tooltip-id="_r_b_"
+                  data-tooltip-id="_r_k_"
                 >
                   <button
                     aria-label="common.remove"
@@ -498,6 +499,7 @@ exports[`ResourceLineItems > should render the InputSpinner and the trash icon w
                       <input
                         class="py-2 px-0 text-sm leading-5 font-bold border-none min-w-0 text-center focus:ring-0 focus:rounded [box-shadow:none]! [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none shadow-transparent"
                         data-testid="InputSpinner-input"
+                        id="_r_2_"
                         type="number"
                         value="2"
                       />
@@ -1127,6 +1129,7 @@ exports[`ResourceLineItems > should render the swap action when \`onSwap\` is de
                       <input
                         class="py-2 px-0 text-sm leading-5 font-bold border-none min-w-0 text-center focus:ring-0 focus:rounded [box-shadow:none]! [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none shadow-transparent"
                         data-testid="InputSpinner-input"
+                        id="_r_e_"
                         type="number"
                         value="2"
                       />
@@ -1371,6 +1374,7 @@ exports[`ResourceLineItems > should render the swap action when \`onSwap\` is de
                       <input
                         class="py-2 px-0 text-sm leading-5 font-bold border-none min-w-0 text-center focus:ring-0 focus:rounded [box-shadow:none]! [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none shadow-transparent"
                         data-testid="InputSpinner-input"
+                        id="_r_g_"
                         type="number"
                         value="1"
                       />

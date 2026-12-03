@@ -10,11 +10,20 @@ import {
   getFeedbackStyle,
   InputWrapper,
   type InputWrapperBaseProps,
+  useInputWrapperField,
 } from "#ui/internals/InputWrapper"
 
 export type MaybeDate = Date | null
 
 export interface InputDateProps extends InputWrapperBaseProps {
+  /**
+   * HTML id of the date input. When not set, one is generated.
+   */
+  id?: string
+  /**
+   * Field name, kept in the generated id to make it readable
+   */
+  name?: string
   /**
    * Controlled value
    */
@@ -97,6 +106,8 @@ export const InputDateComponent = forwardRef<DatePicker, InputDateProps>(
       feedback,
       preventOpenOnFocus,
       fixedPopper = false,
+      id,
+      name,
       ...rest
     },
     ref,
@@ -122,6 +133,13 @@ export const InputDateComponent = forwardRef<DatePicker, InputDateProps>(
       [dialog],
     )
 
+    const { wrapperProps, inputProps } = useInputWrapperField({
+      id,
+      name,
+      feedback,
+      hint,
+    })
+
     const dateFormat = format ?? detectDateTimeFormat(showTimeSelect)
     return (
       <InputWrapper
@@ -130,10 +148,15 @@ export const InputDateComponent = forwardRef<DatePicker, InputDateProps>(
         hint={hint}
         feedback={feedback}
         label={label}
+        {...wrapperProps}
       >
         <div className="relative w-full">
           <DatePicker
             ref={ref}
+            id={inputProps.id}
+            name={name}
+            ariaDescribedBy={inputProps["aria-describedby"]}
+            ariaInvalid={toAriaString(inputProps["aria-invalid"])}
             popperProps={
               fixedPopper || dialog != null
                 ? {
@@ -187,6 +210,16 @@ export const InputDateComponent = forwardRef<DatePicker, InputDateProps>(
 )
 
 InputDateComponent.displayName = "InputDateComponent"
+
+/**
+ * react-datepicker takes its ARIA states as strings.
+ */
+function toAriaString(value: true | undefined): "true" | undefined {
+  if (value !== true) {
+    return undefined
+  }
+  return "true"
+}
 
 /**
  * The calendar reads and builds dates in the browser's timezone. It gets a date

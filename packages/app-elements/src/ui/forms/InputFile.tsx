@@ -8,6 +8,7 @@ import {
   getFeedbackStyle,
   InputWrapper,
   type InputWrapperBaseProps,
+  useInputWrapperField,
 } from "#ui/internals/InputWrapper"
 
 export interface InputFileProps
@@ -32,12 +33,21 @@ export const InputFile = forwardRef<HTMLInputElement, InputFileProps>(
       progress === undefined || (progress >= 0 && progress <= 100),
       "When set, progress must be between 0 and 100 range",
     )
+    const { wrapperProps, inputProps } = useInputWrapperField({
+      id: rest.id,
+      name: rest.name,
+      feedback,
+      hint,
+      required: rest.required,
+      "aria-describedby": rest["aria-describedby"],
+    })
     return (
       <InputWrapper
         label={label}
         inline={inline}
         hint={hint}
         feedback={feedback}
+        {...wrapperProps}
       >
         <div
           className={cn(
@@ -49,6 +59,7 @@ export const InputFile = forwardRef<HTMLInputElement, InputFileProps>(
           <input
             type="file"
             {...rest}
+            {...inputProps}
             ref={ref}
             className="inset-0 absolute opacity-0 z-10 cursor-pointer"
           />

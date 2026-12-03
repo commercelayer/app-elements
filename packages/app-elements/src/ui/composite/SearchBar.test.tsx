@@ -1,4 +1,4 @@
-import { act, fireEvent, render } from "@testing-library/react"
+import { act, fireEvent, render, screen } from "@testing-library/react"
 import { SearchBar } from "./SearchBar"
 
 describe("SearchBar", () => {
@@ -13,6 +13,20 @@ describe("SearchBar", () => {
   it("should render", () => {
     const { container } = render(<SearchBar onSearch={() => {}} />)
     expect(container).toBeVisible()
+  })
+
+  it("should name the input with a translated label by default", () => {
+    render(<SearchBar onSearch={() => {}} placeholder="Search orders..." />)
+    expect(
+      screen.getByRole("textbox", { name: "common.search_label" }),
+    ).toBeInTheDocument()
+  })
+
+  it("should name the input with the aria-label that is passed", () => {
+    render(<SearchBar onSearch={() => {}} aria-label="Search orders" />)
+    expect(
+      screen.getByRole("textbox", { name: "Search orders" }),
+    ).toBeInTheDocument()
   })
 
   it("should render with initial value", () => {
