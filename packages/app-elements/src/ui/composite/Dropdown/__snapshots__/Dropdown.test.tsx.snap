@@ -164,6 +164,7 @@ exports[`Dropdown > Should be rendering with default bottom-right position 1`] =
               class="mr-2"
             >
               <svg
+                aria-hidden="true"
                 fill="currentColor"
                 height="16"
                 viewBox="0 0 256 256"
@@ -215,6 +216,7 @@ exports[`Dropdown > Should be rendering with default bottom-right position 1`] =
               class="mr-2"
             >
               <svg
+                aria-hidden="true"
                 fill="currentColor"
                 height="16"
                 viewBox="0 0 256 256"

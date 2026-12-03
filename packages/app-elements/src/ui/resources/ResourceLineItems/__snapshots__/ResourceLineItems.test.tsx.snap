@@ -86,6 +86,7 @@ exports[`ResourceLineItems > should disable the remove action when \`onSwap\` is
                       class="flex items-center justify-between rounded w-[122px] p-0.5 py-1 bg-white shadow-[0_0_0_1px_#e6e7e7_inset] focus-within:shadow-[0_0_0_2px_#101111_inset]"
                     >
                       <button
+                        aria-label="common.decrease"
                         class="p-2 mx-1 text-xl relative bg-white rounded outline-offset-0! active:top-px"
                         data-testid="InputSpinner-decrement"
                         type="button"
@@ -110,6 +111,7 @@ exports[`ResourceLineItems > should disable the remove action when \`onSwap\` is
                         value="2"
                       />
                       <button
+                        aria-label="common.increase"
                         class="p-2 mx-1 text-xl relative bg-white rounded outline-offset-0! active:top-px"
                         data-testid="InputSpinner-increment"
                         type="button"
@@ -480,6 +482,7 @@ exports[`ResourceLineItems > should render the InputSpinner and the trash icon w
                       class="flex items-center justify-between rounded w-[122px] p-0.5 py-1 bg-white shadow-[0_0_0_1px_#e6e7e7_inset] focus-within:shadow-[0_0_0_2px_#101111_inset]"
                     >
                       <button
+                        aria-label="common.decrease"
                         class="p-2 mx-1 text-xl relative bg-white rounded outline-offset-0! active:top-px"
                         data-testid="InputSpinner-decrement"
                         type="button"
@@ -504,6 +507,7 @@ exports[`ResourceLineItems > should render the InputSpinner and the trash icon w
                         value="2"
                       />
                       <button
+                        aria-label="common.increase"
                         class="p-2 mx-1 text-xl relative bg-white rounded outline-offset-0! active:top-px"
                         data-testid="InputSpinner-increment"
                         type="button"
@@ -808,6 +812,7 @@ exports[`ResourceLineItems > should render the list item options 1`] = `
                   class="print:hidden inline-block align-middle w-fit text-gray-500"
                 >
                   <svg
+                    aria-hidden="true"
                     fill="currentColor"
                     height="1em"
                     viewBox="0 0 256 256"
@@ -832,6 +837,7 @@ exports[`ResourceLineItems > should render the list item options 1`] = `
                   class="print:hidden inline-block align-middle w-fit text-gray-500"
                 >
                   <svg
+                    aria-hidden="true"
                     fill="currentColor"
                     height="1em"
                     viewBox="0 0 256 256"
@@ -875,6 +881,7 @@ exports[`ResourceLineItems > should render the list item options 1`] = `
                   class="print:hidden inline-block align-middle w-fit text-gray-500"
                 >
                   <svg
+                    aria-hidden="true"
                     fill="currentColor"
                     height="1em"
                     viewBox="0 0 256 256"
@@ -899,6 +906,7 @@ exports[`ResourceLineItems > should render the list item options 1`] = `
                   class="print:hidden inline-block align-middle w-fit text-gray-500"
                 >
                   <svg
+                    aria-hidden="true"
                     fill="currentColor"
                     height="1em"
                     viewBox="0 0 256 256"
@@ -942,6 +950,7 @@ exports[`ResourceLineItems > should render the list item options 1`] = `
                   class="print:hidden inline-block align-middle w-fit text-gray-500"
                 >
                   <svg
+                    aria-hidden="true"
                     fill="currentColor"
                     height="1em"
                     viewBox="0 0 256 256"
@@ -966,6 +975,7 @@ exports[`ResourceLineItems > should render the list item options 1`] = `
                   class="print:hidden inline-block align-middle w-fit text-gray-500"
                 >
                   <svg
+                    aria-hidden="true"
                     fill="currentColor"
                     height="1em"
                     viewBox="0 0 256 256"
@@ -990,6 +1000,7 @@ exports[`ResourceLineItems > should render the list item options 1`] = `
                   class="print:hidden inline-block align-middle w-fit text-gray-500"
                 >
                   <svg
+                    aria-hidden="true"
                     fill="currentColor"
                     height="1em"
                     viewBox="0 0 256 256"
@@ -1110,6 +1121,7 @@ exports[`ResourceLineItems > should render the swap action when \`onSwap\` is de
                       class="flex items-center justify-between rounded w-[122px] p-0.5 py-1 bg-white shadow-[0_0_0_1px_#e6e7e7_inset] focus-within:shadow-[0_0_0_2px_#101111_inset]"
                     >
                       <button
+                        aria-label="common.decrease"
                         class="p-2 mx-1 text-xl relative bg-white rounded outline-offset-0! active:top-px"
                         data-testid="InputSpinner-decrement"
                         type="button"
@@ -1134,6 +1146,7 @@ exports[`ResourceLineItems > should render the swap action when \`onSwap\` is de
                         value="2"
                       />
                       <button
+                        aria-label="common.increase"
                         class="p-2 mx-1 text-xl relative bg-white rounded outline-offset-0! active:top-px"
                         data-testid="InputSpinner-increment"
                         type="button"
@@ -1353,6 +1366,7 @@ exports[`ResourceLineItems > should render the swap action when \`onSwap\` is de
                       class="flex items-center justify-between rounded w-[122px] p-0.5 py-1 bg-white shadow-[0_0_0_1px_#e6e7e7_inset] focus-within:shadow-[0_0_0_2px_#101111_inset]"
                     >
                       <button
+                        aria-label="common.decrease"
                         class="p-2 mx-1 text-xl relative bg-white rounded outline-offset-0! text-gray-300"
                         data-testid="InputSpinner-decrement"
                         disabled=""
@@ -1379,6 +1393,7 @@ exports[`ResourceLineItems > should render the swap action when \`onSwap\` is de
                         value="1"
                       />
                       <button
+                        aria-label="common.increase"
                         class="p-2 mx-1 text-xl relative bg-white rounded outline-offset-0! active:top-px"
                         data-testid="InputSpinner-increment"
                         type="button"

@@ -8,6 +8,7 @@ import {
   type ToastContentProps,
   type ToastOptions,
 } from "react-toastify"
+import { t } from "#providers/i18n"
 import { Icon } from "#ui/atoms/Icon"
 import { getTopLayerHost } from "#ui/internals/topLayerHost"
 
@@ -41,6 +42,7 @@ const Msg = ({
       </div>
       <button
         type="button"
+        aria-label={t("common.close")}
         className={classNames("border-l border-white/10 p-3 self-stretch")}
         onClick={() => {
           closeToast()

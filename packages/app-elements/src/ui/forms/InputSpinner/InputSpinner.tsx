@@ -1,6 +1,7 @@
 import { MinusIcon, PlusIcon } from "@phosphor-icons/react"
 import cn from "classnames"
 import { forwardRef, type JSX, useCallback, useState } from "react"
+import { t } from "#providers/i18n"
 import {
   InputWrapper,
   type InputWrapperBaseProps,
@@ -154,6 +155,7 @@ function ButtonSpin({
   return (
     <button
       type="button"
+      aria-label={getSpinLabel(action)}
       className={cn(
         "p-2 mx-1 text-xl relative bg-white rounded outline-offset-0!",
         {
@@ -169,4 +171,11 @@ function ButtonSpin({
       {action === "decrement" ? <MinusIcon /> : <PlusIcon />}
     </button>
   )
+}
+
+function getSpinLabel(action: "increment" | "decrement"): string {
+  if (action === "decrement") {
+    return t("common.decrease")
+  }
+  return t("common.increase")
 }

@@ -5,6 +5,7 @@ import { type FC, forwardRef, type JSX, type ReactNode, useMemo } from "react"
 import DatePicker from "react-datepicker"
 import { createPortal } from "react-dom"
 import { isDateValid } from "#helpers/date"
+import { t } from "#providers/i18n"
 import { useDialogPortalTarget } from "#ui/internals/dialogPortal"
 import {
   getFeedbackStyle,
@@ -195,6 +196,7 @@ export const InputDateComponent = forwardRef<DatePicker, InputDateProps>(
           {selectedDateInTimezone != null && isClearable === true ? (
             <button
               type="button"
+              aria-label={t("common.clear_value")}
               className="absolute top-0 bottom-0 right-11 flex items-center"
               onClick={() => {
                 onChange(null)

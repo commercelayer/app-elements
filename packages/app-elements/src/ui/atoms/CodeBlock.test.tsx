@@ -1,4 +1,4 @@
-import { fireEvent, render } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { CodeBlock } from "./CodeBlock"
 
 describe("CodeBlock", () => {
@@ -46,5 +46,22 @@ describe("CodeBlock", () => {
     rerender(<CodeBlock size="small">abc-123</CodeBlock>)
     expect(getByTestId("codeblock-content")).toHaveClass("text-2xs")
     expect(getByTestId("codeblock-content")).not.toHaveClass("text-sm")
+  })
+})
+
+describe("CodeBlock actions", () => {
+  test("Should name the show / hide button by what it does", () => {
+    render(<CodeBlock showSecretAction>secret</CodeBlock>)
+    fireEvent.click(screen.getByRole("button", { name: "common.show_value" }))
+    expect(
+      screen.getByRole("button", { name: "common.hide_value" }),
+    ).toBeInTheDocument()
+  })
+
+  test("Should name the copy button", () => {
+    render(<CodeBlock showCopyAction>abc-123</CodeBlock>)
+    expect(
+      screen.getByRole("button", { name: "common.copy_to_clipboard" }),
+    ).toBeInTheDocument()
   })
 })
