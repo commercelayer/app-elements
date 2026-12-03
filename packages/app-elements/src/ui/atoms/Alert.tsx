@@ -37,7 +37,7 @@ export const Alert: React.FC<AlertProps> = ({ children, status, surface }) => {
       className={classNames("border p-6", {
         "rounded md:rounded-md": resolvedSurface === "default",
         rounded: resolvedSurface === "modal",
-        "border-orange-200 bg-orange-50 text-orange-700": status === "warning",
+        "border-orange-200 bg-orange-50 text-orange-800": status === "warning",
         "border-red-200 bg-red-50 text-red-700": status === "error",
         "border-gray-200 bg-gray-50 text-gray-700": status === "info",
         "border-green-200 bg-green-50 text-green-700": status === "success",

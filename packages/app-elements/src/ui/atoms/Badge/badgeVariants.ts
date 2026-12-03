@@ -27,6 +27,6 @@ export const variantCss: Record<BadgeVariant, string> = {
   secondary: "text-gray-600 bg-gray-100",
   success: "text-green-700 bg-green-100",
   teal: "text-teal-800 bg-teal-100",
-  warning: "text-orange-700 bg-orange-100",
+  warning: "text-orange-800 bg-orange-100",
   brand: "text-brand bg-brand-50",
 }
