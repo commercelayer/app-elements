@@ -14,6 +14,8 @@ export interface SelectComponentProps
   menuPosition?: MenuPosition
   onKeyDown?: KeyboardEventHandler<HTMLDivElement>
   hideDropdownIndicator?: boolean
+  "aria-invalid"?: boolean
+  "aria-errormessage"?: string
 }
 
 export const SelectComponent = forwardRef<
