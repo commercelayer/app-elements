@@ -130,17 +130,18 @@ describe("InputCheckboxGroup with quantity", () => {
 
   test("Should received new values onChange ", () => {
     const mockedOnChange = vi.fn()
-    const { getAllByTestId } = render(
+    const { getAllByTestId, getByText } = render(
       <InputCheckboxGroup options={options} onChange={mockedOnChange} />,
     )
 
     const [firstItem] = getAllByTestId("InputCheckboxGroupItem")
     assertToBeDefined(firstItem)
+    const firstItemContent = getByText("Gray Baby Bib with Black Logo")
 
     expect(firstItem.getElementsByTagName("input")[0]).not.toBeChecked()
 
     // select  item
-    fireEvent.click(firstItem)
+    fireEvent.click(firstItemContent)
     expect(firstItem.getElementsByTagName("input")[0]).toBeChecked()
     expect(mockedOnChange).toHaveBeenCalledWith([
       { value: "BABYBIBXA19D9D000000XXXX", quantity: 5 },
@@ -165,7 +166,7 @@ describe("InputCheckboxGroup with quantity", () => {
     ])
 
     // deselect item
-    fireEvent.click(firstItem)
+    fireEvent.click(firstItemContent)
     expect(mockedOnChange).toHaveBeenCalledWith([])
   })
 
@@ -222,6 +223,20 @@ const optionsWithoutQuantity = options.map((option) => {
 })
 
 describe("InputCheckboxGroup without quantity", () => {
+  test("Should render one named checkbox per option and no other control", () => {
+    const { getAllByRole, getByRole, queryAllByRole } = render(
+      <InputCheckboxGroup
+        options={optionsWithoutQuantity}
+        onChange={() => {}}
+      />,
+    )
+    expect(getAllByRole("checkbox")).toHaveLength(3)
+    expect(
+      getByRole("checkbox", { name: "Black Baseball Hat with White Logo" }),
+    ).toBeInTheDocument()
+    expect(queryAllByRole("button")).toHaveLength(0)
+  })
+
   test("Should be rendered", () => {
     const { container } = render(
       <InputCheckboxGroup
@@ -268,7 +283,7 @@ describe("InputCheckboxGroup without quantity", () => {
 
   test("Should received new values onChange ", () => {
     const mockedOnChange = vi.fn()
-    const { getAllByTestId } = render(
+    const { getAllByTestId, getByText } = render(
       <InputCheckboxGroup
         options={optionsWithoutQuantity}
         onChange={mockedOnChange}
@@ -277,18 +292,19 @@ describe("InputCheckboxGroup without quantity", () => {
 
     const [firstItem] = getAllByTestId("InputCheckboxGroupItem")
     assertToBeDefined(firstItem)
+    const firstItemContent = getByText("Gray Baby Bib with Black Logo")
 
     expect(firstItem.getElementsByTagName("input")[0]).not.toBeChecked()
 
     // selectitem
-    fireEvent.click(firstItem)
+    fireEvent.click(firstItemContent)
     expect(firstItem.getElementsByTagName("input")[0]).toBeChecked()
     expect(mockedOnChange).toHaveBeenCalledWith([
       { value: "BABYBIBXA19D9D000000XXXX" },
     ])
 
     // deselect item
-    fireEvent.click(firstItem)
+    fireEvent.click(firstItemContent)
     expect(mockedOnChange).toHaveBeenCalledWith([])
   })
 

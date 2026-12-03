@@ -72,13 +72,12 @@ export const InputCheckboxGroupItem = withSkeletonTemplate<Props>(
           alignIcon="center"
           borderStyle="none"
           padding="none"
-          className="rounded flex items-center gap-3 py-1.5 px-2 transition duration-300 ease-in-out hover:bg-gray-100"
-          onClick={() => {
-            onChange(value)
-          }}
+          className="relative rounded flex items-center gap-3 py-1.5 px-2 transition duration-300 ease-in-out hover:bg-gray-100"
           data-testid="InputCheckboxGroupItem"
         >
+          {/* The checkbox is the row's only control: its label is stretched over the whole row, so a click anywhere on the row toggles it */}
           <InputCheckbox
+            className="[&>label]:after:absolute [&>label]:after:inset-0"
             name={name}
             checked={checked}
             icon={icon}
@@ -92,13 +91,8 @@ export const InputCheckboxGroupItem = withSkeletonTemplate<Props>(
           </InputCheckbox>
 
           {quantity != null && (
-            // biome-ignore lint/a11y/noStaticElementInteractions: I need to prevent the click event from propagating to the ListItem.
-            // biome-ignore lint/a11y/useKeyWithClickEvents: I need to prevent the click event from propagating to the ListItem.
-            <div
-              onClick={(e) => {
-                e.stopPropagation()
-              }}
-            >
+            // positioned to sit above the stretched label
+            <div className="relative">
               <InputSpinner
                 name={`${name}_quantity`}
                 defaultValue={defaultQuantity}
