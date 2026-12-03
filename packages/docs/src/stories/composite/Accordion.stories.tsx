@@ -1,7 +1,6 @@
 import type { Meta, StoryFn } from "@storybook/react-vite"
 import { Badge } from "#ui/atoms/Badge"
 import { Button } from "#ui/atoms/Button"
-import { Card } from "#ui/atoms/Card"
 import { Text } from "#ui/atoms/Text"
 import { Accordion } from "#ui/composite/Accordion"
 import { Dropdown, DropdownItem } from "#ui/composite/Dropdown"
@@ -35,7 +34,7 @@ const Header = ({
 )
 
 const Content = (): React.JSX.Element => (
-  <Card overflow="visible">
+  <div className="bg-white rounded p-6">
     <div className="grid grid-cols-2 gap-4">
       <div>
         <Text variant="info" tag="div">
@@ -55,7 +54,7 @@ const Content = (): React.JSX.Element => (
         View details
       </Button>
     </div>
-  </Card>
+  </div>
 )
 
 const Template: StoryFn<typeof Accordion> = (args) => (
@@ -92,7 +91,7 @@ export const WithDropdown: StoryFn<typeof Accordion> = (args) => (
       header={<Header number="19346523/S/001" status="shipped" />}
       defaultOpen
     >
-      <Card overflow="visible">
+      <div className="bg-white rounded p-6">
         <Dropdown
           className="w-full"
           menuPosition="bottom-left"
@@ -109,7 +108,7 @@ export const WithDropdown: StoryFn<typeof Accordion> = (args) => (
             </>
           }
         />
-      </Card>
+      </div>
     </Accordion.Item>
     <Accordion.Item
       header={<Header number="19346523/S/002" status="delivered" />}
