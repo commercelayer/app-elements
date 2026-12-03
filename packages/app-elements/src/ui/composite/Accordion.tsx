@@ -49,6 +49,13 @@ export interface AccordionItemProps {
 
 const HeadingLevelContext = createContext<HeadingLevel>(3)
 
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true
+  )
+}
+
 /**
  * A list of items that each expand to show their content. Items are
  * independent: opening one does not close the others.
@@ -79,6 +86,8 @@ function AccordionItem({
   defaultOpen = false,
 }: AccordionItemProps): JSX.Element {
   const [isOpen, setIsOpen] = useState(defaultOpen)
+  // open and done animating: only then the content may overflow the item
+  const [isSettled, setIsSettled] = useState(defaultOpen)
   const headingLevel = useContext(HeadingLevelContext)
   const Heading = `h${headingLevel}` as const
   const id = useId()
@@ -93,7 +102,10 @@ function AccordionItem({
           aria-controls={contentId}
           className="w-full flex items-center justify-between gap-4 text-left focus-visible:outline-offset-4"
           onClick={() => {
-            setIsOpen((open) => !open)
+            const willOpen = !isOpen
+            setIsOpen(willOpen)
+            // with reduced motion there is no transition to wait for
+            setIsSettled(willOpen && prefersReducedMotion())
           }}
         >
           <span className="block min-w-0 flex-1">{header}</span>
@@ -116,15 +128,22 @@ function AccordionItem({
           the content's own height in CSS alone. `visibility` stands in for
           `hidden`, which cannot animate: it flips at the end of the closing
           transition, and while hidden it still keeps the content out of the
-          tab order and the accessibility tree. */}
+          tab order and the accessibility tree.
+          The content is clipped only while closed or moving: once open it may
+          overflow the item, so a dropdown menu inside it is not cut off. */}
       <div
         className="grid transition-[grid-template-rows,visibility] duration-300 ease-in-out motion-reduce:transition-none"
         style={{
           gridTemplateRows: isOpen ? "1fr" : "0fr",
           visibility: isOpen ? "visible" : "hidden",
         }}
+        onTransitionEnd={(event) => {
+          if (event.target === event.currentTarget && isOpen) {
+            setIsSettled(true)
+          }
+        }}
       >
-        <div className="min-h-0 overflow-hidden">
+        <div className={cn("min-h-0", { "overflow-hidden": !isSettled })}>
           <div id={contentId} className="pt-4">
             {children}
           </div>

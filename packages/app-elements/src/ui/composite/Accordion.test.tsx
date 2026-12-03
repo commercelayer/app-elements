@@ -70,6 +70,42 @@ describe("Accordion", () => {
     expect(heading).toContainElement(getByRole("button", { name: "First" }))
   })
 
+  it("Should clip the content only while closed or animating", () => {
+    const { getByRole, getByText } = render(
+      <Accordion>
+        <Accordion.Item header="First">First content</Accordion.Item>
+      </Accordion>,
+    )
+
+    const clip = getByText("First content").parentElement
+    const transition = clip?.parentElement
+    expect(clip).toHaveClass("overflow-hidden")
+
+    fireEvent.click(getByRole("button", { name: "First" }))
+    expect(clip).toHaveClass("overflow-hidden")
+
+    // once open, a dropdown menu in the content must not be cut off
+    if (transition != null) fireEvent.transitionEnd(transition)
+    expect(clip).not.toHaveClass("overflow-hidden")
+
+    fireEvent.click(getByRole("button", { name: "First" }))
+    expect(clip).toHaveClass("overflow-hidden")
+  })
+
+  it("Should not clip the content of an item that starts open", () => {
+    const { getByText } = render(
+      <Accordion>
+        <Accordion.Item header="First" defaultOpen>
+          First content
+        </Accordion.Item>
+      </Accordion>,
+    )
+
+    expect(getByText("First content").parentElement).not.toHaveClass(
+      "overflow-hidden",
+    )
+  })
+
   it("Should hide the chevron from assistive tech", () => {
     const { getByRole } = render(
       <Accordion>
