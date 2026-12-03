@@ -4,6 +4,7 @@ import { Button } from "#ui/atoms/Button"
 import { Card } from "#ui/atoms/Card"
 import { Text } from "#ui/atoms/Text"
 import { Accordion } from "#ui/composite/Accordion"
+import { Dropdown, DropdownItem } from "#ui/composite/Dropdown"
 
 const setup: Meta<typeof Accordion> = {
   title: "Composite/Accordion",
@@ -80,3 +81,40 @@ const Template: StoryFn<typeof Accordion> = (args) => (
 
 export const Default = Template.bind({})
 Default.args = {}
+
+/**
+ * Once an item is open, its content is no longer clipped: a dropdown menu at
+ * the bottom of the content opens over the items below it.
+ */
+export const WithDropdown: StoryFn<typeof Accordion> = (args) => (
+  <Accordion {...args}>
+    <Accordion.Item
+      header={<Header number="19346523/S/001" status="shipped" />}
+      defaultOpen
+    >
+      <Card overflow="visible">
+        <Dropdown
+          className="w-full"
+          menuPosition="bottom-left"
+          dropdownLabel={
+            <Button variant="secondary" fullWidth>
+              Track shipping
+            </Button>
+          }
+          dropdownItems={
+            <>
+              <DropdownItem label="1Z999AA10123456784" />
+              <DropdownItem label="1Z999AA10123456785" />
+              <DropdownItem label="1Z999AA10123456786" />
+            </>
+          }
+        />
+      </Card>
+    </Accordion.Item>
+    <Accordion.Item
+      header={<Header number="19346523/S/002" status="delivered" />}
+    >
+      <Content />
+    </Accordion.Item>
+  </Accordion>
+)
