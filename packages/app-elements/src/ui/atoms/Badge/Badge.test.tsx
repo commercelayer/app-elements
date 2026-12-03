@@ -31,4 +31,22 @@ describe("Badge", () => {
     expect(element.tagName).toBe("DIV")
     expect(element.innerHTML).toContain("Completed")
   })
+
+  test.each([
+    ["danger-solid", "bg-red-700"],
+    ["secondary-solid", "bg-gray-500"],
+    ["success-solid", "bg-green-700"],
+    ["teal-solid", "bg-teal-800"],
+    ["warning-solid", "bg-orange-800"],
+  ] as const)(
+    "Should render %s with white text on a %s fill",
+    (variant, fill) => {
+      const { element } = setup({
+        id: "my-badge",
+        children: "Completed",
+        variant,
+      })
+      expect(element).toHaveClass("text-white", fill)
+    },
+  )
 })
