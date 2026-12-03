@@ -98,9 +98,12 @@ function AccordionItem({
         >
           <span className="block min-w-0 flex-1">{header}</span>
           <Icon
-            name={isOpen ? "caretUp" : "caretDown"}
+            name="caretDown"
             size={16}
-            className="shrink-0 text-gray-500"
+            className={cn(
+              "shrink-0 text-gray-500 transition-transform duration-300 ease-in-out motion-reduce:transition-none",
+              { "rotate-180": isOpen },
+            )}
             aria-hidden="true"
           />
         </button>
@@ -108,9 +111,24 @@ function AccordionItem({
       {/* Kept in the DOM while closed, so `aria-controls` always points to it
           and the content keeps its state between toggles. Not a `region`:
           every item can be open at once, and a landmark per item would crowd
-          the landmarks list. */}
-      <div id={contentId} hidden={!isOpen} className="mt-4">
-        {children}
+          the landmarks list.
+          The height animates from `0fr` to `1fr` rows, the only way to reach
+          the content's own height in CSS alone. `visibility` stands in for
+          `hidden`, which cannot animate: it flips at the end of the closing
+          transition, and while hidden it still keeps the content out of the
+          tab order and the accessibility tree. */}
+      <div
+        className="grid transition-[grid-template-rows,visibility] duration-300 ease-in-out motion-reduce:transition-none"
+        style={{
+          gridTemplateRows: isOpen ? "1fr" : "0fr",
+          visibility: isOpen ? "visible" : "hidden",
+        }}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div id={contentId} className="pt-4">
+            {children}
+          </div>
+        </div>
       </div>
     </div>
   )
