@@ -24,8 +24,8 @@ importers:
         specifier: ^8.0.2
         version: 8.0.2
       '@commercelayer/provisioning-sdk':
-        specifier: 3.0.1
-        version: 3.0.1
+        specifier: 3.0.4
+        version: 3.0.4
       '@commercelayer/sdk':
         specifier: 8.0.5
         version: 8.0.5
@@ -965,8 +965,8 @@ packages:
     resolution: {integrity: sha512-xwQWXuYtW6PBehzJoeI8fgmSnE79xPR4yK/SrevZwBERG0xLaCDPsihw684Ri1m5PMbHH/k1AwqncXpyu45OiQ==}
     engines: {node: '>=20.0.0'}
 
-  '@commercelayer/provisioning-sdk@3.0.1':
-    resolution: {integrity: sha512-/iruKAtQWBntQEy+exNgIRqFwWPPRveedmnfa2qjJggKF/yK8K2muwIzvKP4fI37qdP5r6zsg1U8nbnlPH2/aQ==}
+  '@commercelayer/provisioning-sdk@3.0.4':
+    resolution: {integrity: sha512-QKDNtkHMm0EBfiK+4n2CYaCCzjoLovIkFocH8hmXKx44pFas5lN/oKVgkUb1v0x0rM52CNBSMPgHleyxTwhJvA==}
     engines: {node: '>=20'}
 
   '@commercelayer/sdk@8.0.5':
@@ -5085,7 +5085,7 @@ snapshots:
 
   '@commercelayer/js-auth@8.0.2': {}
 
-  '@commercelayer/provisioning-sdk@3.0.1': {}
+  '@commercelayer/provisioning-sdk@3.0.4': {}
 
   '@commercelayer/sdk@8.0.5': {}
 
