@@ -37,7 +37,7 @@ exports[`ResourceLineItems > should disable the remove action when \`onSwap\` is
             Gray Baby Bib with Black Logo
           </div>
           <div
-            class="text-gray-500 font-regular text-xs wrap-anywhere"
+            class="text-gray-500 font-normal text-xs wrap-anywhere"
           >
             BABYBIBXA19D9D000000XXXX
           </div>
@@ -243,7 +243,7 @@ exports[`ResourceLineItems > should render 1`] = `
             Gray Baby Bib with Black Logo
           </div>
           <div
-            class="text-gray-500 font-regular text-xs wrap-anywhere"
+            class="text-gray-500 font-normal text-xs wrap-anywhere"
           >
             BABYBIBXA19D9D000000XXXX
           </div>
@@ -326,7 +326,7 @@ exports[`ResourceLineItems > should render the Footer prop when defined 1`] = `
             Gray Baby Bib with Black Logo
           </div>
           <div
-            class="text-gray-500 font-regular text-xs wrap-anywhere"
+            class="text-gray-500 font-normal text-xs wrap-anywhere"
           >
             BABYBIBXA19D9D000000XXXX
           </div>
@@ -430,7 +430,7 @@ exports[`ResourceLineItems > should render the InputSpinner and the trash icon w
             Gray Baby Bib with Black Logo
           </div>
           <div
-            class="text-gray-500 font-regular text-xs wrap-anywhere"
+            class="text-gray-500 font-normal text-xs wrap-anywhere"
           >
             BABYBIBXA19D9D000000XXXX
           </div>
@@ -608,7 +608,7 @@ exports[`ResourceLineItems > should render the bundle 1`] = `
             Welcome KIT
           </div>
           <div
-            class="text-gray-500 font-regular text-xs wrap-anywhere"
+            class="text-gray-500 font-normal text-xs wrap-anywhere"
           >
             WELCOME_KIT_001
           </div>
@@ -746,7 +746,7 @@ exports[`ResourceLineItems > should render the list item options 1`] = `
             Large Eco Tote Bag with Black Logo
           </div>
           <div
-            class="text-gray-500 font-regular text-xs wrap-anywhere"
+            class="text-gray-500 font-normal text-xs wrap-anywhere"
           >
             TOTEBAGLE7DDC7000000XXXX
           </div>
@@ -818,7 +818,7 @@ exports[`ResourceLineItems > should render the list item options 1`] = `
                   </svg>
                 </div>
                 <div
-                  class="text-gray-500 font-regular text-xs wrap-anywhere"
+                  class="text-gray-500 font-normal text-xs wrap-anywhere"
                 >
                   line1: Commerce Layer
                 </div>
@@ -842,7 +842,7 @@ exports[`ResourceLineItems > should render the list item options 1`] = `
                   </svg>
                 </div>
                 <div
-                  class="text-gray-500 font-regular text-xs wrap-anywhere"
+                  class="text-gray-500 font-normal text-xs wrap-anywhere"
                 >
                   line2: Composable Commerce API
                 </div>
@@ -885,7 +885,7 @@ exports[`ResourceLineItems > should render the list item options 1`] = `
                   </svg>
                 </div>
                 <div
-                  class="text-gray-500 font-regular text-xs wrap-anywhere"
+                  class="text-gray-500 font-normal text-xs wrap-anywhere"
                 >
                   name: Ringo Starr
                 </div>
@@ -909,7 +909,7 @@ exports[`ResourceLineItems > should render the list item options 1`] = `
                   </svg>
                 </div>
                 <div
-                  class="text-gray-500 font-regular text-xs wrap-anywhere"
+                  class="text-gray-500 font-normal text-xs wrap-anywhere"
                 >
                   team: Beatles
                 </div>
@@ -952,7 +952,7 @@ exports[`ResourceLineItems > should render the list item options 1`] = `
                   </svg>
                 </div>
                 <div
-                  class="text-gray-500 font-regular text-xs wrap-anywhere"
+                  class="text-gray-500 font-normal text-xs wrap-anywhere"
                 >
                   logo_url: http://data.commercelayer.com/long_url/logo.png
                 </div>
@@ -976,7 +976,7 @@ exports[`ResourceLineItems > should render the list item options 1`] = `
                   </svg>
                 </div>
                 <div
-                  class="text-gray-500 font-regular text-xs wrap-anywhere"
+                  class="text-gray-500 font-normal text-xs wrap-anywhere"
                 >
                   colors: ["#400","#fff","#000fff"]
                 </div>
@@ -1000,7 +1000,7 @@ exports[`ResourceLineItems > should render the list item options 1`] = `
                   </svg>
                 </div>
                 <div
-                  class="text-gray-500 font-regular text-xs wrap-anywhere"
+                  class="text-gray-500 font-normal text-xs wrap-anywhere"
                 >
                   position: {"x":30,"y":10}
                 </div>
@@ -1059,7 +1059,7 @@ exports[`ResourceLineItems > should render the swap action when \`onSwap\` is de
             Gray Baby Bib with Black Logo
           </div>
           <div
-            class="text-gray-500 font-regular text-xs wrap-anywhere"
+            class="text-gray-500 font-normal text-xs wrap-anywhere"
           >
             BABYBIBXA19D9D000000XXXX
           </div>
@@ -1247,7 +1247,7 @@ exports[`ResourceLineItems > should render the swap action when \`onSwap\` is de
             Welcome KIT
           </div>
           <div
-            class="text-gray-500 font-regular text-xs wrap-anywhere"
+            class="text-gray-500 font-normal text-xs wrap-anywhere"
           >
             WELCOME_KIT_001
           </div>

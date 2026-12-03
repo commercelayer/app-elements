@@ -52,7 +52,7 @@ function Text({
     "text-gray-300": variant === "disabled",
     "font-mono font-semibold! bg-gray-100 rounded-sm p-1.5": variant === "code",
     // weight
-    "font-regular": weight === "regular",
+    "font-normal": weight === "regular",
     "font-medium": weight === "medium",
     "font-semibold": weight === "semibold",
     "font-bold": weight === "bold",
