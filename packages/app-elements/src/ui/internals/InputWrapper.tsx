@@ -308,9 +308,9 @@ export function getFeedbackStyle(
   return {
     // with feedback
     "focus:ring-0!": feedback != null,
-    "shadow-inputfocus! shadow-red! ": feedback?.variant === "danger",
-    "shadow-inputfocus! shadow-green!": feedback?.variant === "success",
-    "shadow-inputfocus! shadow-orange!": feedback?.variant === "warning",
+    "shadow-inputfocus! shadow-red-700!": feedback?.variant === "danger",
+    "shadow-inputfocus! shadow-green-700!": feedback?.variant === "success",
+    "shadow-inputfocus! shadow-orange-800!": feedback?.variant === "warning",
   }
 }
 
@@ -324,25 +324,25 @@ export function getFeedbackCssInJs(
   switch (variant) {
     case "danger":
       return {
-        boxShadow: "inset 0 0 0 2px #FF656B",
+        boxShadow: "inset 0 0 0 2px #BC0007",
         "&:focus-within": {
-          boxShadow: "inset 0 0 0 2px #FF656B",
+          boxShadow: "inset 0 0 0 2px #BC0007",
         },
       }
 
     case "success":
       return {
-        boxShadow: "inset 0 0 0 2px #1FDA8A",
+        boxShadow: "inset 0 0 0 2px #11784C",
         "&:focus-within": {
-          boxShadow: "inset 0 0 0 2px #1FDA8A",
+          boxShadow: "inset 0 0 0 2px #11784C",
         },
       }
 
     case "warning":
       return {
-        boxShadow: "inset 0 0 0 2px #FFAB2E",
+        boxShadow: "inset 0 0 0 2px #AA4400",
         "&:focus-within": {
-          boxShadow: "inset 0 0 0 2px #FFAB2E",
+          boxShadow: "inset 0 0 0 2px #AA4400",
         },
       }
 

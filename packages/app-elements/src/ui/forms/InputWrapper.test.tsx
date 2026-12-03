@@ -16,6 +16,8 @@ import { InputSpinner } from "#ui/forms/InputSpinner"
 import { InputSwitch } from "#ui/forms/InputSwitch"
 import { InputTextArea } from "#ui/forms/InputTextArea"
 import {
+  getFeedbackCssInJs,
+  getFeedbackStyle,
   InputWrapper,
   type InputWrapperBaseProps,
 } from "#ui/internals/InputWrapper"
@@ -258,4 +260,21 @@ describe("useInputWrapperField", () => {
       screen.getByRole("textbox", { name: "Email" }),
     ).toHaveAccessibleDescription("We never share it Shown on the invoice")
   })
+})
+
+describe("feedback border", () => {
+  test.each([
+    ["danger", "shadow-red-700!", "#BC0007"],
+    ["success", "shadow-green-700!", "#11784C"],
+    ["warning", "shadow-orange-800!", "#AA4400"],
+  ] as const)(
+    "Should use the feedback text color for the %s border",
+    (variant, shadowClass, hex) => {
+      const style = getFeedbackStyle({ message: "Message", variant })
+      expect(style[`shadow-inputfocus! ${shadowClass}`]).toBe(true)
+      expect(getFeedbackCssInJs(variant).boxShadow).toBe(
+        `inset 0 0 0 2px ${hex}`,
+      )
+    },
+  )
 })
