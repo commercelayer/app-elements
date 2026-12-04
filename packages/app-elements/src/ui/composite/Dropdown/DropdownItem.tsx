@@ -4,6 +4,8 @@ import { Icon, type IconProps } from "#ui/atoms/Icon/Icon"
 import { withSkeletonTemplate } from "#ui/atoms/SkeletonTemplate"
 import { enforceAllowedTags } from "#utils/htmltags"
 
+export type DropdownItemVariant = "danger"
+
 export type DropdownItemProps = React.HTMLAttributes<HTMLElement> & {
   label: string
   info?: string
@@ -17,6 +19,11 @@ export type DropdownItemProps = React.HTMLAttributes<HTMLElement> & {
    * for a choice where only one item can be checked at a time.
    */
   checked?: boolean
+  /**
+   * Color of the label and the icon. `danger` is for actions that remove or
+   * cancel something, like Delete or Cancel. Without it the item is black.
+   */
+  variant?: DropdownItemVariant
 } & (
     | {
         /**
@@ -42,6 +49,7 @@ export const DropdownItem = withSkeletonTemplate<DropdownItemProps>(
     info,
     icon: iconProp,
     checked,
+    variant,
     isLoading,
     delayMs,
     href,
@@ -77,7 +85,9 @@ export const DropdownItem = withSkeletonTemplate<DropdownItemProps>(
         }}
         href={href}
         className={cn(
-          "w-[calc(100%-1rem)]  bg-white text-black! py-1.5 pl-2.5 mx-2 text-sm font-medium flex items-center focus:outline-hidden!",
+          "w-[calc(100%-1rem)]  bg-white",
+          getTextColorClassName(variant),
+          "py-1.5 pl-2.5 mx-2 text-sm font-medium flex items-center focus:outline-hidden!",
           {
             "pr-8": info == null,
             "min-w-[170px] pr-6": info != null,
@@ -133,6 +143,20 @@ function getItemRoleProps(checked: boolean | undefined): {
     return { role: "menuitem" }
   }
   return { role: "menuitemcheckbox", "aria-checked": checked }
+}
+
+/**
+ * The color of the label, which the icon inherits. Danger uses `red-700`, as
+ * `Text` does: the base red is below 4.5:1 on white.
+ */
+function getTextColorClassName(
+  variant: DropdownItemVariant | undefined,
+): string {
+  if (variant === "danger") {
+    return "text-red-700!"
+  }
+
+  return "text-black!"
 }
 
 const FakeIcon: FC = () => {

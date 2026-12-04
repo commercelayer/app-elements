@@ -55,6 +55,26 @@ Default.args = {
 }
 
 /**
+ * An item that removes or cancels something, like Delete or Cancel, takes `variant="danger"`: its label and icon turn red.
+ **/
+export const WithDangerItem = Template.bind({})
+WithDangerItem.args = {
+  dropdownItems: (
+    <>
+      <DropdownItem onClick={() => {}} icon="pencilSimple" label="Edit" />
+      <DropdownItem onClick={() => {}} icon="copy" label="Duplicate" />
+      <DropdownItem
+        onClick={() => {}}
+        icon="trash"
+        label="Delete"
+        variant="danger"
+      />
+      <DropdownItem onClick={() => {}} label="Cancel" variant="danger" />
+    </>
+  ),
+}
+
+/**
  * Each dropdown item can have an `info` prop that will be rendered as a secondary text on the right side of the item.
  * When the `info` prop is set, the item will have a fixed minimum width to accommodate the text.
  **/

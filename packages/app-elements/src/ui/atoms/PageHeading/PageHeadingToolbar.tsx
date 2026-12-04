@@ -51,10 +51,11 @@ export const PageHeadingToolbar = withSkeletonTemplate<PageHeadingToolbarProps>(
           !isSingleButton &&
           ((button.variant != null && button.variant !== "primary") || idx > 0),
       )
-      .map(({ hideLabelOnMobile: _, ...button }) => {
+      .map(({ hideLabelOnMobile: _, variant, ...button }) => {
         return {
           ...button,
           label: button.label ?? "",
+          variant: getDropdownItemVariant(variant),
           className: "md:hidden",
         }
       })
@@ -82,3 +83,17 @@ export const PageHeadingToolbar = withSkeletonTemplate<PageHeadingToolbarProps>(
     }
   },
 )
+
+/**
+ * The look a button keeps once it moves into the dropdown: a `danger` button
+ * stays red, every other variant becomes a plain item.
+ */
+function getDropdownItemVariant(
+  buttonVariant: ToolbarButton["variant"],
+): DropdownItemProps["variant"] {
+  if (buttonVariant === "danger") {
+    return "danger"
+  }
+
+  return undefined
+}
