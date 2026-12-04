@@ -171,6 +171,11 @@ export interface TokenProviderAuthSettings {
    */
   isInDashboard: boolean
   /**
+   * When `true` the app is shown inside the Dashboard in an iframe, and talks to it: it gets its token from it and
+   * opens other apps through it. `isInDashboard` is `true` as well.
+   */
+  isEmbedded: boolean
+  /**
    * Optional callback available within the TokenProvider context to be invoked when the app is closed.
    * This is defined only if it has been declared when TokenProvider has been initialized.
    */
