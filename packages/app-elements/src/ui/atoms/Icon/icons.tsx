@@ -41,6 +41,7 @@ export const iconMapping = {
   chatCircle: phosphor.ChatCircleIcon,
   chatText: phosphor.ChatTextIcon,
   check: phosphor.CheckIcon,
+  checkCircle: phosphor.CheckCircleIcon,
   checkSquareOffset: phosphor.CheckSquareOffsetIcon,
   clipboardText: phosphor.ClipboardTextIcon,
   clockClockwise: phosphor.ClockClockwiseIcon,
