@@ -45,6 +45,59 @@ Here is a step-by-step guide:
   You can force the application to work only on one organization by setting the environment variable `PUBLIC_SELF_HOSTED_SLUG` (e.g. `PUBLIC_SELF_HOSTED_SLUG=my-org`).
 </span>
 
+## Open inside the Dashboard
+
+A custom app opens in the Dashboard layout, next to the built-in apps: **Open inside the dashboard** is ticked by default when an admin adds an app. Apps added before this option existed keep opening in a new browser tab until an admin ticks it, and an admin can untick it for any app. Inside the Dashboard, the app runs in a sandboxed frame on its own site: it gets only its own token and can't read the Dashboard's data or move it to another page.
+
+To open inside the Dashboard, the app needs:
+
+1. **A recent App Elements** (the release that adds the Dashboard connection, after `10.0.0`). With `createApp` and `<TokenProvider>`, there is nothing else to write: the app connects to the Dashboard as soon as it loads.
+1. **An `https` URL.**
+1. **Hosting that lets the Dashboard show it in a frame.** Netlify and Vercel allow it by default. If your app sends a `Content-Security-Policy` with `frame-ancestors`, or an `X-Frame-Options` header, allow the Dashboard. A `frame-ancestors` directive takes precedence over `X-Frame-Options`.
+
+<Source
+  language="toml"
+  dark
+  code={`
+# netlify.toml
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors https://dashboard.commercelayer.io"
+`}
+/>
+
+<Source
+  language="json"
+  dark
+  code={`
+// vercel.json
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "frame-ancestors https://dashboard.commercelayer.io" }
+      ]
+    }
+  ]
+}
+`}
+/>
+
+Inside the Dashboard, App Elements and the Dashboard take care of:
+
+- **The token.** The Dashboard hands it over without putting it in the URL, and sends a new one when it expires.
+- **The URL.** The Dashboard's address bar follows the page open in the app, so reloading or sharing a link opens the same page.
+- **Links to other apps.** See [Cross-linking](#cross-linking).
+- **The layout.** The app drops its outer padding and the "test data" badge, which the Dashboard already shows. To adapt anything else, read `settings.isEmbedded` from [`useTokenProvider`](/docs/getting-started-token-provider--docs#settings).
+
+<span type="warning">
+  If the app doesn't show up within 5 seconds, because it uses an older App Elements, its host refuses to be
+  shown in a frame, or it's down, the Dashboard offers to open it in a new tab. When an app can't be shown inside
+  the Dashboard, untick **Open inside the dashboard**, so that it opens in a new tab straight away.
+</span>
+
 ## Roles and permissions
 
 Each application is equipped with a different set of permissions. When you fork the related repository, your custom apps inherit those permission.
@@ -58,8 +111,21 @@ You can examine them using the `useTokenProvider` hook, as detailed [here](/docs
 
 ## Cross-linking
 
+Use `navigateTo` from `useAppLinking` to link to a built-in app (for example, an order). Inside the Dashboard, the link's `href` is the page in the Dashboard, so <kbd>Ctrl</kbd>/<kbd>⌘</kbd>-click opens it in a new tab, while a plain click opens it in place.
+
+<Source
+  language="tsx"
+  dark
+  code={`
+const { navigateTo } = useAppLinking()
+const link = navigateTo({ app: 'orders', resourceId: order.id })
+
+return link != null ? <a {...link}>#{order.number}</a> : <span>#{order.number}</span>
+`}
+/>
+
 <span type="warning">
-  Once you've customized and added an application to the Dashboard, cross-linking
-  between applications will no longer be possible. Consequently, we recommend
-  customizing not only the primary application but also any linked applications.
+  When the custom app opens in a new tab, `navigateTo` returns `null` for other apps: there is no Dashboard around
+  it to open them. Link to `settings.dashboardUrl` yourself (for example
+  `` `${settings.dashboardUrl}/apps/orders/list/${order.id}` ``, in a new tab), or customize the linked apps too.
 </span>

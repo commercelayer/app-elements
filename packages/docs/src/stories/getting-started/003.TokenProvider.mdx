@@ -9,7 +9,7 @@ The `<TokenProvider>` is the component that is in charge to handle the app authe
 
 When this component is mounted, it does the following:
 
-1. Checks the presence of an `accessToken` from the current URL or if it exists in `localStorage`.
+1. Checks the presence of an `accessToken` from the current URL or if it exists in `localStorage`. When the app is shown inside the Dashboard, it gets the token from the Dashboard instead (see [Open inside the Dashboard](/docs/getting-started-custom-apps--docs#open-inside-the-dashboard)).
 1. Validates the token by checking its expiration date and if it's valid for the current `organization` and the current `app`. This is required to ensure that your app is only accessible with an authorized and specific token, generated from your Commerce Layer Dashboard.
 1. If the access token is missing or invalid, it calls your Commerce Layer Dashboard to automatically generate a valid one.
 1. Once a valid token is retrieved, it is used to fetch the user details and permissions. This info will be available within your app via React Context.
@@ -119,6 +119,9 @@ interface TokenProviderAuthSettings {
   domain: string
   mode: Mode
   organizationSlug: string
+  /** \`true\` when the app is shown inside the Dashboard, in a frame. \`isInDashboard\` is \`true\` as well. */
+  isEmbedded: boolean
+  isInDashboard: boolean
 }
 `}
 />

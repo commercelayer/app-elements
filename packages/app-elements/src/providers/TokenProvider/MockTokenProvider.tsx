@@ -19,6 +19,7 @@ export function MockTokenProvider({
       organizationSlug: "mock",
       appSlug: "elements",
       isInDashboard: Boolean(isInDashboard),
+      isEmbedded: false,
       dashboardUrl: "",
       onAppClose,
       extras,
