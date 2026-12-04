@@ -157,7 +157,7 @@ function getFieldPartId(
 /**
  * The ids as an id reference list, left out when there are none.
  */
-function joinIds(...ids: Array<string | undefined>): string | undefined {
+export function joinIds(...ids: Array<string | undefined>): string | undefined {
   const list = ids.filter((id) => id != null && id !== "")
   if (list.length === 0) {
     return undefined

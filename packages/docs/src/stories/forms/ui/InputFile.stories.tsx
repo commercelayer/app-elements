@@ -35,6 +35,14 @@ Default.args = {
   title: "Select a csv or json to upload",
 }
 
+/**
+ * Without a `label`, the title shown in the drop area names the input.
+ */
+export const WithoutLabel = Template.bind({})
+WithoutLabel.args = {
+  title: "Select a csv or json to upload",
+}
+
 export const WithProgress = Template.bind({})
 WithProgress.args = {
   label: "File upload",

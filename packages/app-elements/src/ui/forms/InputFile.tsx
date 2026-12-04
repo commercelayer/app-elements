@@ -1,15 +1,16 @@
 import { UploadSimpleIcon } from "@phosphor-icons/react"
 import cn from "classnames"
-import { forwardRef, type JSX } from "react"
+import { forwardRef, type JSX, useId } from "react"
 import invariant from "ts-invariant"
 import { t } from "#providers/i18n"
-import { Button } from "#ui/atoms/Button"
 import {
   getFeedbackStyle,
   InputWrapper,
   type InputWrapperBaseProps,
+  joinIds,
   useInputWrapperField,
 } from "#ui/internals/InputWrapper"
+import { getInteractiveElementClassName } from "#ui/internals/InteractiveElement.className"
 
 export interface InputFileProps
   extends InputWrapperBaseProps,
@@ -33,13 +34,17 @@ export const InputFile = forwardRef<HTMLInputElement, InputFileProps>(
       progress === undefined || (progress >= 0 && progress <= 100),
       "When set, progress must be between 0 and 100 range",
     )
+    const titleId = `${useId()}-title`
     const { wrapperProps, inputProps } = useInputWrapperField({
       id: rest.id,
       name: rest.name,
       feedback,
       hint,
       required: rest.required,
-      "aria-describedby": rest["aria-describedby"],
+      "aria-describedby": joinIds(
+        rest["aria-describedby"],
+        getTitleDescriptionId(label, titleId),
+      ),
     })
     return (
       <InputWrapper
@@ -52,22 +57,38 @@ export const InputFile = forwardRef<HTMLInputElement, InputFileProps>(
         <div
           className={cn(
             "h-52 w-full p-4 text-center relative border bg-white rounded-md flex flex-col justify-center items-center hover:bg-gray-50 transition-bg group overflow-hidden",
+            // the input is transparent and covers the whole area: the area
+            // shows the focus in its place, over the feedback color as the
+            // other inputs do
+            "has-[input:focus-visible]:shadow-inputfocus! has-[input:focus-visible]:shadow-primary!",
             className,
             getFeedbackStyle(feedback),
           )}
         >
           <input
             type="file"
+            {...getTitleLabelProps(label, titleId, rest)}
             {...rest}
             {...inputProps}
             ref={ref}
             className="inset-0 absolute opacity-0 z-10 cursor-pointer"
           />
-          <UploadSimpleIcon className="mb-2" size={32} />
-          <div className="font-semibold text-sm text-gray-800">{title}</div>
+          <UploadSimpleIcon className="mb-2" size={32} aria-hidden />
+          <div id={titleId} className="font-semibold text-sm text-gray-800">
+            {title}
+          </div>
           <div className="text-sm font-normal">
             {t("common.forms.drag_here_or")}{" "}
-            <Button variant="link">{t("common.forms.browse_files")}</Button>
+            {/* it looks like a link, but the whole area opens the file picker:
+                a button here would be a second Tab stop that does nothing */}
+            <span
+              className={getInteractiveElementClassName({
+                children: t("common.forms.browse_files"),
+                variant: "link",
+              })}
+            >
+              {t("common.forms.browse_files")}
+            </span>
           </div>
           {progress != null ? (
             <div
@@ -82,3 +103,39 @@ export const InputFile = forwardRef<HTMLInputElement, InputFileProps>(
 )
 
 InputFile.displayName = "InputFile"
+
+type LabellingProps = Pick<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  "aria-label" | "aria-labelledby"
+>
+
+/**
+ * Without a `label`, the title shown in the drop area is the name of the
+ * input, unless a name is passed.
+ */
+function getTitleLabelProps(
+  label: string | undefined,
+  titleId: string,
+  props: LabellingProps,
+): Pick<LabellingProps, "aria-labelledby"> {
+  if (label != null) {
+    return {}
+  }
+  if (props["aria-label"] != null || props["aria-labelledby"] != null) {
+    return {}
+  }
+  return { "aria-labelledby": titleId }
+}
+
+/**
+ * With a `label`, the label names the input and the title describes it.
+ */
+function getTitleDescriptionId(
+  label: string | undefined,
+  titleId: string,
+): string | undefined {
+  if (label == null) {
+    return undefined
+  }
+  return titleId
+}
