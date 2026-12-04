@@ -165,8 +165,9 @@ exports[`ResourceLineItems > should disable the remove action when \`onSwap\` is
                 </button>
                 <span
                   aria-description="Can't remove the last item"
-                  class="cursor-pointer flex items-center"
+                  class="cursor-pointer rounded focus-visible:outline-solid focus-visible:outline-2 outline-offset-2 outline-primary flex items-center"
                   data-tooltip-id="_r_k_"
+                  tabindex="0"
                 >
                   <button
                     aria-label="common.remove"
