@@ -1,5 +1,6 @@
 import type { Meta, StoryFn } from "@storybook/react-vite"
 import { useRef } from "react"
+import { Button } from "#ui/atoms/Button"
 import { Icon } from "#ui/atoms/Icon"
 import { Text } from "#ui/atoms/Text"
 import { Tooltip, type TooltipRefProps } from "#ui/atoms/Tooltip"
@@ -52,6 +53,32 @@ WithCustomElements.args = {
     </div>
   ),
 }
+
+/**
+ * The tooltip also opens when the label gets the keyboard focus, and Esc closes it.
+ * A label that is already focusable, such as a button, keeps its own Tab stop;
+ * any other label, a disabled button included, takes one.
+ **/
+export const WithFocusableLabel: StoryFn<typeof Tooltip> = () => (
+  <div className="flex gap-4">
+    <Tooltip
+      label={
+        <Button variant="secondary" size="small">
+          Archive
+        </Button>
+      }
+      content="Archived orders can be restored."
+    />
+    <Tooltip
+      label={
+        <Button variant="secondary" size="small" disabled>
+          Remove
+        </Button>
+      }
+      content="Can't remove the last item"
+    />
+  </div>
+)
 
 /**
  * Tooltip works by default as inline element, so it can be part of a sentence.

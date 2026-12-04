@@ -1,5 +1,14 @@
 import cn from "classnames"
-import { forwardRef, type JSX, type ReactNode, useId } from "react"
+import {
+  forwardRef,
+  type JSX,
+  type ReactNode,
+  useId,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react"
 import {
   type PlacesType,
   Tooltip as ReactTooltip,
@@ -50,22 +59,53 @@ export const Tooltip = forwardRef<TooltipRefProps, TooltipProps>(
   ): JSX.Element => {
     const generatedId = useId()
     const tooltipId = id ?? generatedId
+    const isControlled = ref != null
+    const anchorRef = useRef<HTMLSpanElement>(null)
+    const tooltipRef = useRef<TooltipRefProps>(null)
+    // the ref passed keeps controlling the tooltip through `open` and `close`
+    useImperativeHandle(ref, () => tooltipRef.current as TooltipRefProps)
+    const hasFocusableLabel = useHasFocusableChild(anchorRef, label)
 
     return (
       <>
+        {/* biome-ignore lint/a11y/noStaticElementInteractions: the anchor only follows the focus of its label, which is the interactive element */}
         <span
+          ref={anchorRef}
           aria-description={getInnerText(content)}
           data-tooltip-id={tooltipId}
-          className={cn("cursor-pointer", className)}
+          className={cn(
+            "cursor-pointer",
+            // the same focus ring as links and buttons
+            "rounded focus-visible:outline-solid focus-visible:outline-2 outline-offset-2 outline-primary",
+            className,
+          )}
+          tabIndex={getAnchorTabIndex(isControlled, hasFocusableLabel)}
+          // `onFocus` and `onBlur` also catch the focus of a focusable label,
+          // which react-tooltip does not see on the anchor
+          onFocus={() => {
+            if (!isControlled) {
+              tooltipRef.current?.open()
+            }
+          }}
+          onBlur={(event) => {
+            if (isControlled || isFocusStillWithin(event)) {
+              return
+            }
+            tooltipRef.current?.close()
+          }}
         >
           {label}
         </span>
         <ReactTooltip
           id={tooltipId}
-          ref={ref}
+          ref={tooltipRef}
           place={direction}
           clickable
-          imperativeModeOnly={ref != null}
+          imperativeModeOnly={isControlled}
+          // the focus is handled on the anchor, see above
+          openEvents={{ mouseover: true }}
+          closeEvents={{ mouseout: true }}
+          globalCloseEvents={{ escape: true }}
           // Position strategy fixed to avoid issues with overflow hidden parents
           positionStrategy="fixed"
           // We are using our own styles, by applying tailwind classes
@@ -88,3 +128,53 @@ export const Tooltip = forwardRef<TooltipRefProps, TooltipProps>(
 )
 
 Tooltip.displayName = "Tooltip"
+
+const FOCUSABLE_SELECTOR = [
+  "a[href]",
+  "button:not([disabled])",
+  "input:not([disabled]):not([type=hidden])",
+  "select:not([disabled])",
+  "textarea:not([disabled])",
+  "[contenteditable=true]",
+  '[tabindex]:not([tabindex="-1"])',
+].join(", ")
+
+/**
+ * Whether the label holds an element that already takes the focus, such as a
+ * button: the label then needs no Tab stop of its own.
+ */
+function useHasFocusableChild(
+  anchorRef: React.RefObject<HTMLElement | null>,
+  label: ReactNode,
+): boolean {
+  const [hasFocusableChild, setHasFocusableChild] = useState(false)
+  // the label is what can add or remove a focusable element
+  useLayoutEffect(() => {
+    setHasFocusableChild(
+      anchorRef.current?.querySelector(FOCUSABLE_SELECTOR) != null,
+    )
+  }, [label])
+  return hasFocusableChild
+}
+
+/**
+ * The anchor takes the focus only when nothing in the label does, and only
+ * when the tooltip is not controlled through a ref.
+ */
+function getAnchorTabIndex(
+  isControlled: boolean,
+  hasFocusableLabel: boolean,
+): 0 | undefined {
+  if (isControlled || hasFocusableLabel) {
+    return undefined
+  }
+  return 0
+}
+
+/**
+ * The focus moved from one element of the anchor to another one of it.
+ */
+function isFocusStillWithin(event: React.FocusEvent<HTMLElement>): boolean {
+  const next = event.relatedTarget
+  return next instanceof Node && event.currentTarget.contains(next)
+}
