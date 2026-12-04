@@ -35,6 +35,8 @@ export type AppToDashboardMessage = AppMessage & {
 const dashboardOrigins = [
   /^https:\/\/dashboard\.commercelayer\.(io|co|app)$/,
   /^https:\/\/dashboard\.stg\d*\.commercelayer\.(co|app)$/,
+  // the dashboard's pull request previews (`/dashboard-react/pr-<n>-<env>/`)
+  /^https:\/\/dashboard\.preview\.commercelayer\.app$/,
 ]
 
 /** Dev hosts: anyone can own a `*.ts.net` name, so they are trusted only in `devMode`. */

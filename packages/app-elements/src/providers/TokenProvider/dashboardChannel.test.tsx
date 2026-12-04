@@ -70,6 +70,7 @@ describe("isDashboardOrigin", () => {
     "https://dashboard.stg1.commercelayer.co",
     "https://dashboard.stg3.commercelayer.co",
     "https://dashboard.stg.commercelayer.app",
+    "https://dashboard.preview.commercelayer.app",
   ])("accepts %s", (origin) => {
     expect(isDashboardOrigin(origin, { devMode: false })).toBe(true)
   })
@@ -78,6 +79,7 @@ describe("isDashboardOrigin", () => {
     "http://dashboard.commercelayer.io",
     "https://dashboard.commercelayer.io.evil.com",
     "https://evil-dashboard.commercelayer.io",
+    "https://evil.dashboard.preview.commercelayer.app",
     "https://evil.com",
   ])("rejects %s", (origin) => {
     expect(isDashboardOrigin(origin, { devMode: true })).toBe(false)
