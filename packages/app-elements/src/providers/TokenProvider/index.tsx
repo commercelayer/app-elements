@@ -1,3 +1,8 @@
+export {
+  type AppToDashboardMessage,
+  DASHBOARD_CHANNEL,
+  type DashboardToAppMessage,
+} from "./dashboardChannel"
 export { encodeExtras } from "./extras"
 export type { ParsedScopes } from "./getInfoFromJwt"
 export { MetaTags } from "./MetaTags"
