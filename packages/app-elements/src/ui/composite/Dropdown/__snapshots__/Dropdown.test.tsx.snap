@@ -6,9 +6,11 @@ exports[`Dropdown > Should be rendering bottom-left 1`] = `
     class="relative"
   >
     <button
+      aria-controls="_r_5_"
       aria-expanded="true"
-      aria-haspopup="true"
+      aria-haspopup="menu"
       class="m-0 p-0 align-top no-underline! hover:underline! font-medium whitespace-nowrap leading-5 inline-flex items-center gap-1 inline w-fit underline rounded font-semibold text-primary hover:text-primary-light border-primary-light cursor-pointer"
+      id="_r_4_"
     >
       open dropdown
       <svg
@@ -32,6 +34,8 @@ exports[`Dropdown > Should be rendering bottom-left 1`] = `
       >
         <div
           class="bg-white rounded overflow-x-hidden overflow-y-auto max-h-[450px] py-2 border shadow-lg min-w-40 md:max-w-80"
+          data-dropdown-menu="true"
+          id="_r_5_"
         >
           <div />
         </div>
@@ -47,9 +51,11 @@ exports[`Dropdown > Should be rendering top-left 1`] = `
     class="relative"
   >
     <button
+      aria-controls="_r_7_"
       aria-expanded="true"
-      aria-haspopup="true"
+      aria-haspopup="menu"
       class="m-0 p-0 align-top no-underline! hover:underline! font-medium whitespace-nowrap leading-5 inline-flex items-center gap-1 inline w-fit underline rounded font-semibold text-primary hover:text-primary-light border-primary-light cursor-pointer"
+      id="_r_6_"
     >
       open dropdown
       <svg
@@ -73,6 +79,8 @@ exports[`Dropdown > Should be rendering top-left 1`] = `
       >
         <div
           class="bg-white rounded overflow-x-hidden overflow-y-auto max-h-[450px] py-2 border shadow-lg min-w-40 md:max-w-80"
+          data-dropdown-menu="true"
+          id="_r_7_"
         >
           <div />
         </div>
@@ -88,9 +96,11 @@ exports[`Dropdown > Should be rendering top-right 1`] = `
     class="relative"
   >
     <button
+      aria-controls="_r_9_"
       aria-expanded="true"
-      aria-haspopup="true"
+      aria-haspopup="menu"
       class="m-0 p-0 align-top no-underline! hover:underline! font-medium whitespace-nowrap leading-5 inline-flex items-center gap-1 inline w-fit underline rounded font-semibold text-primary hover:text-primary-light border-primary-light cursor-pointer"
+      id="_r_8_"
     >
       open dropdown
       <svg
@@ -114,6 +124,8 @@ exports[`Dropdown > Should be rendering top-right 1`] = `
       >
         <div
           class="bg-white rounded overflow-x-hidden overflow-y-auto max-h-[450px] py-2 border shadow-lg min-w-40 md:max-w-80"
+          data-dropdown-menu="true"
+          id="_r_9_"
         >
           <div />
         </div>
@@ -129,9 +141,11 @@ exports[`Dropdown > Should be rendering with default bottom-right position 1`] =
     class="relative"
   >
     <button
+      aria-controls="_r_3_"
       aria-expanded="true"
-      aria-haspopup="true"
+      aria-haspopup="menu"
       class="m-0 p-0 align-top no-underline! hover:underline! font-medium whitespace-nowrap leading-5 inline-flex items-center gap-1 inline w-fit underline rounded font-semibold text-primary hover:text-primary-light border-primary-light cursor-pointer"
+      id="_r_2_"
     >
       open dropdown
       <svg
@@ -154,11 +168,17 @@ exports[`Dropdown > Should be rendering with default bottom-right position 1`] =
         class="flex flex-col items-end"
       >
         <div
+          aria-labelledby="_r_2_"
           class="bg-white rounded overflow-x-hidden overflow-y-auto max-h-[450px] py-2 border shadow-lg min-w-40 md:max-w-80"
+          data-dropdown-menu="true"
+          id="_r_3_"
+          role="menu"
         >
           <button
             aria-label="Payments"
             class="w-[calc(100%-1rem)]  bg-white text-black! py-1.5 pl-2.5 mx-2 text-sm font-medium flex items-center focus:outline-hidden! pr-8 hover:bg-gray-100 hover:rounded cursor-pointer focus-visible:bg-gray-100 focus-visible:rounded group"
+            role="menuitem"
+            tabindex="-1"
           >
             <div
               class="mr-2"
@@ -186,6 +206,8 @@ exports[`Dropdown > Should be rendering with default bottom-right position 1`] =
           <button
             aria-label="Items"
             class="w-[calc(100%-1rem)]  bg-white text-black! py-1.5 pl-2.5 mx-2 text-sm font-medium flex items-center focus:outline-hidden! pr-8 hover:bg-gray-100 hover:rounded cursor-pointer focus-visible:bg-gray-100 focus-visible:rounded group"
+            role="menuitem"
+            tabindex="-1"
           >
             <div
               class="mr-2"
@@ -211,6 +233,8 @@ exports[`Dropdown > Should be rendering with default bottom-right position 1`] =
           <button
             aria-label="Delete"
             class="w-[calc(100%-1rem)]  bg-white text-black! py-1.5 pl-2.5 mx-2 text-sm font-medium flex items-center focus:outline-hidden! pr-8 hover:bg-gray-100 hover:rounded cursor-pointer focus-visible:bg-gray-100 focus-visible:rounded group"
+            role="menuitem"
+            tabindex="-1"
           >
             <div
               class="mr-2"

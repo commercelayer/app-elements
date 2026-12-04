@@ -65,9 +65,10 @@ export const DropdownItem = withSkeletonTemplate<DropdownItemProps>(
 
     return (
       <JsxTag
-        {...(isCheckable
-          ? { role: "menuitemcheckbox", "aria-checked": checked }
-          : {})}
+        // an item of the `Dropdown` menu, reached with the arrow keys rather
+        // than with Tab
+        tabIndex={-1}
+        {...getItemRoleProps(checked)}
         {...rest}
         onClick={(e) => {
           if (!isDisabled) {
@@ -119,6 +120,20 @@ export const DropdownItem = withSkeletonTemplate<DropdownItemProps>(
   },
 )
 DropdownItem.displayName = "DropdownItem"
+
+/**
+ * A checkable item is a `menuitemcheckbox` with its state, any other item a
+ * `menuitem`. A `role` passed to the item takes their place.
+ */
+function getItemRoleProps(checked: boolean | undefined): {
+  role: "menuitem" | "menuitemcheckbox"
+  "aria-checked"?: boolean
+} {
+  if (checked == null) {
+    return { role: "menuitem" }
+  }
+  return { role: "menuitemcheckbox", "aria-checked": checked }
+}
 
 const FakeIcon: FC = () => {
   return <div className="w-[16px]" />

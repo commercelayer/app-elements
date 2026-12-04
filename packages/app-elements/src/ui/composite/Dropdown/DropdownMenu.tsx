@@ -49,6 +49,7 @@ export const DropdownMenu: FC<DropdownMenuProps> = ({
     >
       <div
         {...rest}
+        data-dropdown-menu
         className={cn(
           "bg-white rounded overflow-x-hidden overflow-y-auto max-h-[450px] py-2 border shadow-lg",
           {
