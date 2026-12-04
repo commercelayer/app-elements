@@ -62,6 +62,27 @@ describe("DropdownItem", () => {
     expect(item.querySelector("svg")).toBeNull()
   })
 
+  test("Should be black by default", () => {
+    const { getByRole } = render(
+      <DropdownItem label="Edit" onClick={mockedOnClick} />,
+    )
+    expect(getByRole("menuitem", { name: "Edit" })).toHaveClass("text-black!")
+  })
+
+  test("Should be red with the `danger` variant", () => {
+    const { getByRole } = render(
+      <DropdownItem
+        label="Delete"
+        icon="trash"
+        variant="danger"
+        onClick={mockedOnClick}
+      />,
+    )
+    const item = getByRole("menuitem", { name: "Delete" })
+    expect(item).toHaveClass("text-red-700!")
+    expect(item).not.toHaveClass("text-black!")
+  })
+
   test("Should let `role` override the checkable default", () => {
     const { getByRole } = render(
       <DropdownItem
