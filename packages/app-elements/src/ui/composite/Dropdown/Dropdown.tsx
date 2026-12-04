@@ -4,6 +4,8 @@ import {
   Children,
   cloneElement,
   useEffect,
+  useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -47,6 +49,11 @@ export interface DropdownProps
  * There are 2 components for rendering the list you can pass to the `dropdownItems` prop:
  * - `DropdownItem`: The trigger that handles dropdown selection.
  * - `DropdownDivider`: A visual separator for dropdown items.
+ *
+ * With `DropdownItem`s the popup is a menu: it opens on its first item (on its
+ * last one with the up arrow on the trigger), the arrow keys, Home and End move
+ * between the items, Escape closes it and sends the focus back to the trigger.
+ * Any other content, such as links and text, makes a plain popup reached with Tab.
  */
 export const Dropdown = withSkeletonTemplate<DropdownProps>(
   ({
@@ -60,6 +67,40 @@ export const Dropdown = withSkeletonTemplate<DropdownProps>(
     onOpenChange,
   }) => {
     const [isExpanded, setIsExpanded] = useState(false)
+    const generatedTriggerId = useId()
+    const triggerId = getTriggerId(dropdownLabel, generatedTriggerId)
+    const menuId = useId()
+    // a popup with items is a menu; one with other content, such as links and
+    // text, is a plain popup, with no menu role and no arrow keys
+    const [isMenu, setIsMenu] = useState(false)
+    // which item takes the focus when the menu opens: the last one after the
+    // up arrow on the trigger, the first one otherwise
+    const focusOnOpen = useRef<MenuEdge>("first")
+
+    useLayoutEffect(() => {
+      if (!isExpanded) {
+        setIsMenu(false)
+        return
+      }
+      const menu = document.getElementById(menuId)
+      setIsMenu(menu != null && getMenuItems(menu).length > 0)
+    }, [isExpanded, menuId])
+
+    // once the popup is a menu, the focus moves into it
+    useLayoutEffect(() => {
+      if (!isExpanded || !isMenu) {
+        return
+      }
+      const menu = document.getElementById(menuId)
+      if (menu == null) {
+        return
+      }
+      const items = getMenuItems(menu)
+      items[getEdgeIndex(focusOnOpen.current, items.length)]?.focus({
+        preventScroll: true,
+      })
+      focusOnOpen.current = "first"
+    }, [isExpanded, isMenu, menuId])
 
     // Reports actual changes only: `close` also runs on a blur while the menu
     // is already closed, and a mount (or its Strict Mode replay) opens nothing.
@@ -80,6 +121,52 @@ export const Dropdown = withSkeletonTemplate<DropdownProps>(
       setIsExpanded(false)
     }
 
+    function focusTrigger(): void {
+      document.getElementById(triggerId)?.focus({ preventScroll: true })
+    }
+
+    // the down and up arrows on the trigger open the menu on its first or last
+    // item, as Enter and Space do on its first one
+    const openWithArrows = (e: React.KeyboardEvent<HTMLElement>): void => {
+      const edge = getEdgeFromArrow(e.key)
+      if (edge == null) {
+        return
+      }
+      e.preventDefault()
+      focusOnOpen.current = edge
+      if (!isExpanded) {
+        setIsExpanded(true)
+        return
+      }
+      const menu = document.getElementById(menuId)
+      if (menu == null) {
+        return
+      }
+      const items = getMenuItems(menu)
+      items[getEdgeIndex(edge, items.length)]?.focus({ preventScroll: true })
+      focusOnOpen.current = "first"
+    }
+
+    // Up and Down move between the items, wrapping around, Home and End go to
+    // the first and the last one. Keys on anything else in the menu, such as a
+    // drag handle, are left to it.
+    const moveWithArrows = (e: React.KeyboardEvent<HTMLElement>): void => {
+      if (e.defaultPrevented) {
+        return
+      }
+      const items = getMenuItems(e.currentTarget)
+      const current = items.indexOf(e.target as HTMLElement)
+      if (current === -1) {
+        return
+      }
+      const next = getNextItemIndex(e.key, current, items.length)
+      if (next == null) {
+        return
+      }
+      e.preventDefault()
+      items[next]?.focus({ preventScroll: true })
+    }
+
     const clickAwayRef = useClickAway(close)
 
     const closeDropdownMenuIfButtonClicked = (
@@ -88,6 +175,9 @@ export const Dropdown = withSkeletonTemplate<DropdownProps>(
       const target = e.target as HTMLElement
       if (closeOnItemClick && target.closest("button")) {
         close()
+        // the item unmounts with the menu: the focus goes back to the
+        // trigger, rather than falling to `body`
+        focusTrigger()
       }
     }
 
@@ -102,9 +192,7 @@ export const Dropdown = withSkeletonTemplate<DropdownProps>(
       }
       e.stopPropagation()
       close()
-      e.currentTarget
-        .querySelector<HTMLElement>("[aria-haspopup]")
-        ?.focus({ preventScroll: true })
+      focusTrigger()
     }
 
     const handleBlur = useOnBlurFromContainer(close)
@@ -114,20 +202,32 @@ export const Dropdown = withSkeletonTemplate<DropdownProps>(
         isSpecificReactComponent(dropdownLabel, [/^Button$/]) ||
         isSpecificJsxTag(dropdownLabel, ["button"])
       ) {
+        const labelProps = dropdownLabel.props as {
+          onKeyDown?: React.KeyboardEventHandler<HTMLElement>
+        }
         return cloneElement(dropdownLabel, {
-          "aria-haspopup": true,
+          id: triggerId,
+          "aria-haspopup": "menu",
           "aria-expanded": isExpanded,
+          "aria-controls": getControlsId(isExpanded, menuId),
           onClick: () => {
             toggle()
           },
-        })
+          onKeyDown: (e: React.KeyboardEvent<HTMLElement>) => {
+            labelProps.onKeyDown?.(e)
+            openWithArrows(e)
+          },
+        } as React.HTMLAttributes<HTMLElement>)
       }
 
       return (
         <Button
+          id={triggerId}
           variant="link"
-          aria-haspopup
+          aria-haspopup="menu"
           aria-expanded={isExpanded}
+          aria-controls={getControlsId(isExpanded, menuId)}
+          onKeyDown={openWithArrows}
           // an icon-only trigger has no name of its own; a string names itself
           aria-label={
             typeof dropdownLabel === "string"
@@ -151,7 +251,7 @@ export const Dropdown = withSkeletonTemplate<DropdownProps>(
           ) : null}
         </Button>
       )
-    }, [dropdownLabel, isExpanded])
+    }, [dropdownLabel, isExpanded, triggerId, menuId])
 
     if (Children.count(dropdownItems) === 0) {
       return null
@@ -179,6 +279,9 @@ export const Dropdown = withSkeletonTemplate<DropdownProps>(
             onClick={closeDropdownMenuIfButtonClicked}
           >
             <DropdownMenu
+              id={menuId}
+              {...getMenuProps(isMenu, triggerId)}
+              onKeyDown={moveWithArrows}
               menuHeader={menuHeader}
               menuPosition={menuPosition}
               parentElementRef={clickAwayRef}
@@ -194,3 +297,99 @@ export const Dropdown = withSkeletonTemplate<DropdownProps>(
 )
 
 Dropdown.displayName = "Dropdown"
+
+type MenuEdge = "first" | "last"
+
+/**
+ * The items of the menu, in order, leaving out the disabled ones and those of
+ * a menu nested inside it.
+ */
+function getMenuItems(menu: HTMLElement): HTMLElement[] {
+  return Array.from(
+    menu.querySelectorAll<HTMLElement>(
+      '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]',
+    ),
+  ).filter(
+    (item) =>
+      !item.matches(":disabled, [aria-disabled=true]") &&
+      item.parentElement?.closest("[data-dropdown-menu]") ===
+        menu.closest("[data-dropdown-menu]"),
+  )
+}
+
+/**
+ * The trigger keeps the id of a label that has one.
+ */
+function getTriggerId(label: React.ReactNode, generatedId: string): string {
+  if (
+    label != null &&
+    typeof label === "object" &&
+    "props" in label &&
+    typeof (label.props as { id?: unknown }).id === "string"
+  ) {
+    return (label.props as { id: string }).id
+  }
+  return generatedId
+}
+
+/**
+ * The trigger points to the menu only while the menu is there.
+ */
+function getControlsId(
+  isExpanded: boolean,
+  menuId: string,
+): string | undefined {
+  if (!isExpanded) {
+    return undefined
+  }
+  return menuId
+}
+
+/**
+ * A menu is named by its trigger.
+ */
+function getMenuProps(
+  isMenu: boolean,
+  triggerId: string,
+): { role?: "menu"; "aria-labelledby"?: string } {
+  if (!isMenu) {
+    return {}
+  }
+  return { role: "menu", "aria-labelledby": triggerId }
+}
+
+function getEdgeFromArrow(key: string): MenuEdge | undefined {
+  if (key === "ArrowDown") {
+    return "first"
+  }
+  if (key === "ArrowUp") {
+    return "last"
+  }
+  return undefined
+}
+
+function getEdgeIndex(edge: MenuEdge, length: number): number {
+  if (edge === "last") {
+    return length - 1
+  }
+  return 0
+}
+
+function getNextItemIndex(
+  key: string,
+  current: number,
+  length: number,
+): number | undefined {
+  switch (key) {
+    case "ArrowDown":
+      return (current + 1) % length
+    case "ArrowUp":
+      return (current - 1 + length) % length
+    case "Home":
+      return 0
+    case "End":
+      return length - 1
+    default:
+      return undefined
+  }
+}

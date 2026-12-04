@@ -32,8 +32,9 @@ describe("Dropdown", () => {
         >
           <button
             aria-expanded="false"
-            aria-haspopup="true"
+            aria-haspopup="menu"
             class="font-medium whitespace-nowrap leading-5 inline-flex items-center gap-1 justify-center transition-opacity duration-500 button h-10 min-w-10 text-base px-4 rounded bg-black border border-black text-white hover:opacity-80"
+            id="_r_0_"
           >
             Open dropdown
           </button>
@@ -150,7 +151,7 @@ describe("Dropdown", () => {
     )
     expect(
       getByRole("button", { name: "common.more_actions" }),
-    ).toHaveAttribute("aria-haspopup", "true")
+    ).toHaveAttribute("aria-haspopup", "menu")
   })
 
   test("Should leave a text trigger to name itself", () => {
@@ -233,5 +234,137 @@ describe("Dropdown", () => {
         }),
     )
     expect(onOpenChange).not.toHaveBeenCalled()
+  })
+})
+
+describe("Dropdown menu keyboard", () => {
+  const openWith = (key: "Enter" | "ArrowDown" | "ArrowUp") => {
+    const utils = render(
+      <Dropdown dropdownLabel="open dropdown" dropdownItems={items} />,
+    )
+    const trigger = utils.getByRole("button", { name: "open dropdown" })
+    trigger.focus()
+    if (key === "Enter") {
+      fireEvent.click(trigger)
+    } else {
+      fireEvent.keyDown(trigger, { key })
+    }
+    return { ...utils, trigger }
+  }
+
+  test("Should expose a menu named by its trigger, with menu items out of the Tab order", () => {
+    const { getByRole, getAllByRole, trigger } = openWith("Enter")
+    const menu = getByRole("menu", { name: "open dropdown" })
+    expect(trigger).toHaveAttribute("aria-controls", menu.id)
+    expect(trigger).toHaveAttribute("aria-expanded", "true")
+    const menuItems = getAllByRole("menuitem")
+    expect(menuItems.map((item) => item.textContent)).toEqual([
+      "Payments",
+      "Items",
+      "Delete",
+    ])
+    for (const item of menuItems) {
+      expect(item).toHaveAttribute("tabindex", "-1")
+    }
+  })
+
+  test("Should move the focus to the first item when the menu opens", () => {
+    const { getByRole } = openWith("Enter")
+    expect(getByRole("menuitem", { name: "Payments" })).toHaveFocus()
+  })
+
+  test("Should open on the first item with ArrowDown and on the last with ArrowUp", () => {
+    const down = openWith("ArrowDown")
+    expect(down.getByRole("menuitem", { name: "Payments" })).toHaveFocus()
+    down.unmount()
+
+    const up = openWith("ArrowUp")
+    expect(up.getByRole("menuitem", { name: "Delete" })).toHaveFocus()
+  })
+
+  test("Should move between the items with the arrows, wrapping around, and with Home and End", () => {
+    const { getByRole } = openWith("Enter")
+    const payments = getByRole("menuitem", { name: "Payments" })
+    const itemsItem = getByRole("menuitem", { name: "Items" })
+    const deleteItem = getByRole("menuitem", { name: "Delete" })
+
+    fireEvent.keyDown(payments, { key: "ArrowDown" })
+    expect(itemsItem).toHaveFocus()
+    fireEvent.keyDown(itemsItem, { key: "ArrowDown" })
+    expect(deleteItem).toHaveFocus()
+    fireEvent.keyDown(deleteItem, { key: "ArrowDown" })
+    expect(payments).toHaveFocus()
+    fireEvent.keyDown(payments, { key: "ArrowUp" })
+    expect(deleteItem).toHaveFocus()
+    fireEvent.keyDown(deleteItem, { key: "Home" })
+    expect(payments).toHaveFocus()
+    fireEvent.keyDown(payments, { key: "End" })
+    expect(deleteItem).toHaveFocus()
+  })
+
+  test("Should skip disabled items", () => {
+    const { getByRole } = render(
+      <Dropdown
+        dropdownLabel="open dropdown"
+        dropdownItems={
+          <>
+            <DropdownItem onClick={() => {}} label="Edit" />
+            <DropdownItem onClick={() => {}} label="Archive" disabled />
+            <DropdownItem onClick={() => {}} label="Delete" />
+          </>
+        }
+      />,
+    )
+    fireEvent.click(getByRole("button", { name: "open dropdown" }))
+    const edit = getByRole("menuitem", { name: "Edit" })
+    expect(edit).toHaveFocus()
+    fireEvent.keyDown(edit, { key: "ArrowDown" })
+    expect(getByRole("menuitem", { name: "Delete" })).toHaveFocus()
+  })
+
+  test("Should leave arrow keys on other elements of the menu alone", () => {
+    const { getByRole } = render(
+      <Dropdown
+        dropdownLabel="open dropdown"
+        dropdownItems={
+          <>
+            <DropdownItem onClick={() => {}} label="Edit" />
+            <button type="button">Handle</button>
+          </>
+        }
+      />,
+    )
+    fireEvent.click(getByRole("button", { name: "open dropdown" }))
+    const handle = getByRole("button", { name: "Handle" })
+    handle.focus()
+    fireEvent.keyDown(handle, { key: "ArrowDown" })
+    expect(handle).toHaveFocus()
+  })
+
+  test("Should send the focus back to the trigger when an item closes the menu", () => {
+    const { getByRole, queryByRole, trigger } = openWith("Enter")
+    fireEvent.click(getByRole("menuitem", { name: "Items" }))
+    expect(queryByRole("menu")).toBeNull()
+    expect(trigger).toHaveFocus()
+  })
+
+  test("Should not be a menu when it holds no items", () => {
+    const { getByRole, queryByRole, getByText } = render(
+      <Dropdown
+        dropdownLabel="Latest updates"
+        dropdownItems={
+          <div>
+            <a href="https://example.com">See all</a>
+            <p>Nothing new</p>
+          </div>
+        }
+      />,
+    )
+    const trigger = getByRole("button", { name: "Latest updates" })
+    trigger.focus()
+    fireEvent.click(trigger)
+    expect(getByText("Nothing new")).toBeInTheDocument()
+    expect(queryByRole("menu")).toBeNull()
+    expect(trigger).toHaveFocus()
   })
 })
