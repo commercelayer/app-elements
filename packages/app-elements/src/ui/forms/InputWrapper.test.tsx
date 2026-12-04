@@ -196,7 +196,7 @@ describe("InputJson", () => {
 })
 
 describe("InputFile", () => {
-  test("Should be named by its label and described by its feedback and hint", () => {
+  test("Should be named by its label and described by its title, feedback and hint", () => {
     render(
       <InputFile
         name="attachment"
@@ -209,7 +209,7 @@ describe("InputFile", () => {
     const field = screen.getByLabelText("Attachment")
     expect(field).toHaveAttribute("type", "file")
     expect(field).toHaveAccessibleDescription(
-      "Required field Shown on the invoice",
+      "Upload a file Required field Shown on the invoice",
     )
     expect(field).toHaveAttribute("aria-invalid", "true")
   })
