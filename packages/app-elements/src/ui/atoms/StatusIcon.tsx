@@ -64,13 +64,15 @@ export const StatusIcon: React.FC<StatusIconProps> = ({
         { "p-[3px]": gap === "small" },
         // variants
         { "border rounded-full": background !== "none" },
-        { "bg-green border-green text-white": background === "green" },
-        { "bg-red border-red text-white": background === "red" },
-        { "bg-gray-300 border-gray-300 text-white": background === "gray" },
+        { "bg-green-700 border-green-700 text-white": background === "green" },
+        { "bg-red-700 border-red-700 text-white": background === "red" },
+        { "bg-gray-500 border-gray-500 text-white": background === "gray" },
         {
-          "bg-gray-200 border-gray-200 text-white": background === "lightGray",
+          "bg-gray-400 border-gray-400 text-white": background === "lightGray",
         },
-        { "bg-orange border-orange text-white": background === "orange" },
+        {
+          "bg-orange-800 border-orange-800 text-white": background === "orange",
+        },
         { "bg-teal border-teal text-white": background === "teal" },
         { "bg-white border-gray-200": background === "white" },
         { "bg-gray-800 border-gray-800 text-white": background === "black" },

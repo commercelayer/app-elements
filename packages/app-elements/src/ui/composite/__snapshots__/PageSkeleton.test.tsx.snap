@@ -140,7 +140,7 @@ exports[`PageSkeleton > Should be rendered 1`] = `
                               class="select-none pointer-events-none inline"
                             >
                               <div
-                                class="print:hidden inline-block align-middle w-fit p-[10px] border rounded-full bg-gray-300 border-gray-300 text-white select-none border-gray-50! pointer-events-none animate-pulse bg-gray-50! rounded text-transparent *:invisible object-out-of-bounds"
+                                class="print:hidden inline-block align-middle w-fit p-[10px] border rounded-full bg-gray-500 border-gray-500 text-white select-none border-gray-50! pointer-events-none animate-pulse bg-gray-50! rounded text-transparent *:invisible object-out-of-bounds"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -225,7 +225,7 @@ exports[`PageSkeleton > Should be rendered 1`] = `
                               class="select-none pointer-events-none inline"
                             >
                               <div
-                                class="print:hidden inline-block align-middle w-fit p-[10px] border rounded-full bg-gray-300 border-gray-300 text-white select-none border-gray-50! pointer-events-none animate-pulse bg-gray-50! rounded text-transparent *:invisible object-out-of-bounds"
+                                class="print:hidden inline-block align-middle w-fit p-[10px] border rounded-full bg-gray-500 border-gray-500 text-white select-none border-gray-50! pointer-events-none animate-pulse bg-gray-50! rounded text-transparent *:invisible object-out-of-bounds"
                               >
                                 <svg
                                   aria-hidden="true"
