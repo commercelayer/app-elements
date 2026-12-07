@@ -143,7 +143,7 @@ function getVariantCss(
     circle:
       "bg-white text-black hover:opacity-80 hover:bg-gray-50 rounded-full",
     danger:
-      "font-medium bg-red border border-red text-white hover:bg-red-300 hover:border-red-300",
+      "font-medium bg-red-700 border border-red-700 text-white hover:bg-red-800 hover:border-red-800",
     link: "font-semibold text-primary hover:text-primary-light border-primary-light cursor-pointer",
     relationship: "text-primary border border-gray-300 border-dashed",
     input:

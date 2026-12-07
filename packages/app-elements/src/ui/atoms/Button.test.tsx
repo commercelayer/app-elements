@@ -32,9 +32,17 @@ describe("Button", () => {
 
   it("Should render as danger variant", () => {
     const { getByRole } = render(<Button variant="danger">click me</Button>)
-    expect(getByRole("button").className).toContain("bg-red")
-    expect(getByRole("button").className).toContain("text-white")
-    expect(getByRole("button").className).toContain("border border-red")
+    const { className } = getByRole("button")
+    expect(className).toContain("bg-red-700")
+    expect(className).toContain("text-white")
+    expect(className).toContain("border border-red-700")
+  })
+
+  it("Should keep a contrasted danger variant on hover", () => {
+    const { getByRole } = render(<Button variant="danger">click me</Button>)
+    const { className } = getByRole("button")
+    expect(className).toContain("hover:bg-red-800")
+    expect(className).not.toContain("hover:bg-red-300")
   })
 
   it("Should render as size small", () => {
