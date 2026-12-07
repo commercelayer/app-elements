@@ -105,4 +105,34 @@ describe("Toolbar", () => {
     expect(button.className).not.toContain("max-md:px-0")
     expect(button.querySelector("span.max-md\\:hidden")).toBeNull()
   })
+
+  it("Should keep the `variant` of a dropdown item", async () => {
+    const { getByTestId, getByRole } = render(
+      <Toolbar
+        items={[
+          {
+            icon: "dotsThree",
+            size: "small",
+            variant: "secondary",
+            dropdownItems: [
+              [
+                { label: "Edit", onClick: () => {} },
+                { label: "Delete", variant: "danger", onClick: () => {} },
+              ],
+            ],
+          },
+        ]}
+      />,
+    )
+
+    act(() => {
+      fireEvent.click(getByTestId("toolbar-dropdown-button"))
+    })
+    await waitFor(() => {
+      expect(getByRole("menuitem", { name: "Delete" })).toHaveClass(
+        "text-red-700!",
+      )
+    })
+    expect(getByRole("menuitem", { name: "Edit" })).toHaveClass("text-black!")
+  })
 })
