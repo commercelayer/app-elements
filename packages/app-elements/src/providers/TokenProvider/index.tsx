@@ -1,6 +1,7 @@
 export {
   type AppToDashboardMessage,
   DASHBOARD_CHANNEL,
+  DASHBOARD_PROTOCOL_VERSION,
   type DashboardToAppMessage,
 } from "./dashboardChannel"
 export { encodeExtras } from "./extras"

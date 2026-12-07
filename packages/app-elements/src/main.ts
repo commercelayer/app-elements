@@ -107,6 +107,7 @@ export {
 export {
   type AppToDashboardMessage,
   DASHBOARD_CHANNEL,
+  DASHBOARD_PROTOCOL_VERSION,
   type DashboardToAppMessage,
   encodeExtras,
   MetaTags,

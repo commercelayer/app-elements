@@ -270,7 +270,11 @@ export const TokenProvider: React.FC<TokenProviderProps> = ({
         // the Dashboard URL ends up in links: it must be the Dashboard that sent it
         if (!isUrlOnOrigin(message.dashboardUrl, origin)) return
         window.clearTimeout(timeout)
-        connectToDashboard({ origin, dashboardUrl: message.dashboardUrl })
+        connectToDashboard({
+          origin,
+          dashboardUrl: message.dashboardUrl,
+          version: message.version,
+        })
         setEmbedded({
           accessToken: message.accessToken,
           dashboardUrl: message.dashboardUrl,

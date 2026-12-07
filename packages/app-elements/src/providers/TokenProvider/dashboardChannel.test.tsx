@@ -42,7 +42,13 @@ function sendFromDashboard(data: object, origin = dashboard): void {
   })
 }
 
-const init = { type: "init", accessToken: token, mode: "test", dashboardUrl }
+const init = {
+  type: "init",
+  version: 1,
+  accessToken: token,
+  mode: "test",
+  dashboardUrl,
+}
 
 const sent = (): unknown[][] => parent.postMessage.mock.calls
 
@@ -100,7 +106,7 @@ describe("startDashboardChannel", () => {
     startDashboardChannel()
     startDashboardChannel()
     expect(sent()).toEqual([
-      [{ channel: DASHBOARD_CHANNEL, type: "ready" }, "*"],
+      [{ channel: DASHBOARD_CHANNEL, type: "ready", version: 1 }, "*"],
     ])
   })
 
@@ -154,6 +160,9 @@ describe("TokenProvider in the Dashboard's iframe", () => {
     sendFromDashboard(init, "https://evil.com")
     sendFromDashboard(init, "http://localhost:5181") // dev host, not in devMode
     sendFromDashboard({ ...init, dashboardUrl: "https://evil.com/test/x" })
+    // a protocol version this app doesn't speak, or none
+    sendFromDashboard({ ...init, version: 2 })
+    sendFromDashboard({ ...init, version: undefined })
     // long enough for a saved token to be validated, were it used
     await act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 200))
@@ -217,7 +226,7 @@ describe("TokenProvider in the Dashboard's iframe", () => {
 
 describe("useAppLinking in the Dashboard's iframe", () => {
   test("links to the Dashboard URL and asks the Dashboard to navigate", () => {
-    connectToDashboard({ origin: dashboard, dashboardUrl })
+    connectToDashboard({ origin: dashboard, dashboardUrl, version: 1 })
     const value = {
       settings: {
         isEmbedded: true,

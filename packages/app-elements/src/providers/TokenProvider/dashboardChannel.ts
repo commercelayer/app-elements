@@ -9,10 +9,19 @@ import type { TokenProviderClAppSlug } from "./types"
  */
 export const DASHBOARD_CHANNEL = "commercelayer-dashboard"
 
+/**
+ * Version of these messages (not of App Elements), agreed once per session: `ready` carries the highest one the app
+ * speaks, `init` the one the Dashboard picked (the lower of the two maxima). New optional fields keep it; new message
+ * types or changed meanings raise it.
+ */
+export const DASHBOARD_PROTOCOL_VERSION = 1
+
 export type DashboardToAppMessage =
   | {
       channel: typeof DASHBOARD_CHANNEL
       type: "init"
+      /** The protocol version for this session. */
+      version: number
       accessToken: string
       mode: "test" | "live"
       /** Same shape as `settings.dashboardUrl`: `https://dashboard.commercelayer.io/{mode}/{orgSlug}` */
@@ -21,7 +30,7 @@ export type DashboardToAppMessage =
   | { channel: typeof DASHBOARD_CHANNEL; type: "token"; accessToken: string }
 
 type AppMessage =
-  | { type: "ready" }
+  | { type: "ready"; version: number }
   | { type: "tokenExpired" }
   | { type: "navigate"; app: TokenProviderClAppSlug; resourceId?: string }
   | { type: "navigate"; customAppId: string; path: string }
@@ -67,13 +76,17 @@ type Listener = (message: DashboardToAppMessage, origin: string) => void
 
 let isStarted = false
 let lastInit: { message: DashboardToAppMessage; origin: string } | null = null
-let connection: { origin: string; dashboardUrl: string } | null = null
+let connection: {
+  origin: string
+  dashboardUrl: string
+  version: number
+} | null = null
 const listeners = new Set<Listener>()
 
 /**
  * Says `ready` to the Dashboard and starts listening to it. Only inside an iframe, and only once.
- * It runs as early as possible (`createApp`): the Dashboard falls back to a token in the URL when no `ready` arrives
- * shortly after the frame loads.
+ * It runs as early as possible (`createApp`): the Dashboard offers the app in a new tab when no `ready` arrives in
+ * time.
  */
 export function startDashboardChannel(): void {
   if (isStarted || !isFramed()) return
@@ -82,8 +95,15 @@ export function startDashboardChannel(): void {
   window.addEventListener("message", onMessage)
   for (const type of historyEvents) window.addEventListener(type, postLocation)
 
-  // carries nothing: the parent's origin is unknown until `init` (the frame gets no referrer)
-  window.parent.postMessage({ channel: DASHBOARD_CHANNEL, type: "ready" }, "*")
+  // carries nothing but the version: the parent's origin is unknown until `init` (the frame gets no referrer)
+  window.parent.postMessage(
+    {
+      channel: DASHBOARD_CHANNEL,
+      type: "ready",
+      version: DASHBOARD_PROTOCOL_VERSION,
+    },
+    "*",
+  )
 }
 
 /** Listen to messages from the Dashboard. An `init` received before subscribing is replayed. */
@@ -99,6 +119,7 @@ export function onDashboardMessage(listener: Listener): () => void {
 export function connectToDashboard(conn: {
   origin: string
   dashboardUrl: string
+  version: number
 }): void {
   connection = conn
   postLocation()
@@ -143,8 +164,12 @@ function parseDashboardMessage(data: unknown): DashboardToAppMessage | null {
   if (m.channel !== DASHBOARD_CHANNEL || typeof m.accessToken !== "string")
     return null
   if (m.type === "token") return m as DashboardToAppMessage
+  // a version this app doesn't speak: ignored, the Dashboard then offers a new tab
   if (
     m.type === "init" &&
+    Number.isInteger(m.version) &&
+    (m.version as number) >= 1 &&
+    (m.version as number) <= DASHBOARD_PROTOCOL_VERSION &&
     (m.mode === "test" || m.mode === "live") &&
     typeof m.dashboardUrl === "string"
   )
