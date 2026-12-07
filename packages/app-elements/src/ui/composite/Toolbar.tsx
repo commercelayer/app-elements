@@ -65,6 +65,7 @@ export const Toolbar = withSkeletonTemplate<ToolbarProps>(({ items }) => {
               key={`dropdown-${gidx}-${idx}`}
               label={dropdownItem.label}
               icon={dropdownItem.icon}
+              variant={dropdownItem.variant}
               className={dropdownItem.className}
               onClick={dropdownItemHandleClick}
               data-testid="toolbar-dropdown-item"
