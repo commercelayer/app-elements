@@ -13,6 +13,8 @@ export const DASHBOARD_CHANNEL = "commercelayer-dashboard"
  * Version of these messages (not of App Elements), agreed once per session: `ready` carries the highest one the app
  * speaks, `init` the one the Dashboard picked (the lower of the two maxima). New optional fields keep it; new message
  * types or changed meanings raise it.
+ *
+ * 1: `ready`, `init`, `token`, `tokenExpired`, `navigate` to built-in apps, `location`.
  */
 export const DASHBOARD_PROTOCOL_VERSION = 1
 
@@ -33,7 +35,6 @@ type AppMessage =
   | { type: "ready"; version: number }
   | { type: "tokenExpired" }
   | { type: "navigate"; app: TokenProviderClAppSlug; resourceId?: string }
-  | { type: "navigate"; customAppId: string; path: string }
   /** Path of the app's own URL (`pathname + search + hash`). */
   | { type: "location"; path: string }
 
