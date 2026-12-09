@@ -37,8 +37,9 @@ const SPINNER_DELAY_MS = 500
  *
  * Event stores are part of the Event Stream Hub, so organizations without it
  * see an upsell instead. Enterprise-ness is read from the token provider
- * extras. When it is absent (an app running outside the dashboard, where
- * nothing populates it) the upsell is shown rather than the timeline.
+ * extras. When it is absent (an app running outside the dashboard, or a custom
+ * app inside its iframe, where nothing populates it) the upsell is shown rather
+ * than the timeline.
  */
 export const ResourceEvents: FC<{
   resourceId: string

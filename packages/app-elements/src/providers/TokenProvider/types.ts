@@ -166,7 +166,8 @@ export interface TokenProviderAuthSettings {
    */
   dashboardUrl: string
   /**
-   * When `true` it means that the app has been initialized from the Dashboard.
+   * When `true` it means that the app has been initialized from the Dashboard, or is shown inside it in an iframe
+   * (see `isEmbedded`).
    * Useful when is needed to tweak some UI elements.
    */
   isInDashboard: boolean

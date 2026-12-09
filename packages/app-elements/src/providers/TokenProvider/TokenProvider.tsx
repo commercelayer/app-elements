@@ -116,12 +116,13 @@ export interface TokenProviderProps {
   /**
    * Optional. In case you already have an access token, this will skip the retrieval of token from the URL or `localStorage`.
    * When `undefined` (default scenario), the token is expected to be retrieved from the `?accessToken=xxxx` query string or localStorage (in this order).
+   * A custom app shown inside the Dashboard (in its iframe) gets it from the Dashboard instead, and never reads localStorage.
    */
   accessToken?: string
 
   /**
-   * Optional. Set to `true` to enable the app to be used within the dashboard.
-   * In this way the UI can be adapted.
+   * Optional. Set to `true` when the Dashboard mounts the app itself (its built-in apps), so the UI can be adapted.
+   * A custom app shown inside the Dashboard in an iframe does not need it: `settings.isInDashboard` is set on its own.
    */
   isInDashboard?: boolean
   /**

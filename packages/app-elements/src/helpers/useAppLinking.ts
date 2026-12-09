@@ -20,6 +20,8 @@ interface UseAppLinkingHook {
   /**
    * Navigate to internal app path, to different app (outside router base), or to an external URL.
    * Current path is saved in session storage to allow going back to it (when using `goBack`).
+   * Inside the Dashboard's iframe, another app is opened by the Dashboard (`href` is its Dashboard URL).
+   * Returns `null` when no link can be shown, e.g. a custom app opened in a new tab linking to another app.
    */
   navigateTo: (param: { app: TokenProviderClAppSlug; resourceId?: string }) => {
     href: string

@@ -222,7 +222,7 @@ export function navigateTo(
     }
   }
 
-  // cross linking is allowed only for Commerce Layer hosted apps. It's disabled for custom (self-hosted) apps.
+  // outside the Dashboard's iframe, cross linking is allowed only for Commerce Layer hosted apps: disabled for custom (self-hosted) apps
   const isClHostedApp =
     isInDashboard() ||
     window.location.origin.includes("commercelayer.app") ||
