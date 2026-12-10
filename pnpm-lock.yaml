@@ -24,11 +24,11 @@ importers:
         specifier: ^8.0.2
         version: 8.0.2
       '@commercelayer/provisioning-sdk':
-        specifier: 3.0.4
-        version: 3.0.4
+        specifier: 3.1.0
+        version: 3.1.0
       '@commercelayer/sdk':
-        specifier: 8.0.5
-        version: 8.0.5
+        specifier: 8.1.0
+        version: 8.1.0
       '@date-fns/tz':
         specifier: ^1.5.0
         version: 1.5.0
@@ -965,12 +965,12 @@ packages:
     resolution: {integrity: sha512-xwQWXuYtW6PBehzJoeI8fgmSnE79xPR4yK/SrevZwBERG0xLaCDPsihw684Ri1m5PMbHH/k1AwqncXpyu45OiQ==}
     engines: {node: '>=20.0.0'}
 
-  '@commercelayer/provisioning-sdk@3.0.4':
-    resolution: {integrity: sha512-QKDNtkHMm0EBfiK+4n2CYaCCzjoLovIkFocH8hmXKx44pFas5lN/oKVgkUb1v0x0rM52CNBSMPgHleyxTwhJvA==}
+  '@commercelayer/provisioning-sdk@3.1.0':
+    resolution: {integrity: sha512-djgQ8GXelBeoESRPZbrtPnVw3M0QycDAjejvDguILoB0GHuz9lVlSYzFkbWPWDZ60720exsOoriHtwNDih8Zlg==}
     engines: {node: '>=20'}
 
-  '@commercelayer/sdk@8.0.5':
-    resolution: {integrity: sha512-GzexU5cdIeCPMEikT6Mo6Hs3ol77jBdUQIZVT2cYpaikpoS83e3H/y1OsYFua2hm0qlVtEJrDLPkVwww4voxqQ==}
+  '@commercelayer/sdk@8.1.0':
+    resolution: {integrity: sha512-m6i8yh0DBhNLbKpYY9xEem/8z80DHBFh6aoCDFsnX53XPKDRU4ObjtD47FeG8+RfwQcT4NyygyGgscFTkyGzVg==}
     engines: {node: '>=20'}
 
   '@csstools/color-helpers@6.1.2':
@@ -2885,6 +2885,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   globrex@0.1.2:
     resolution: {integrity: sha512-uHJgbwAMwNFf5mLst7IWLNg14x1CkeqglJb/K3doi4dw6q2IvAAmM/Y81kevy83wP+Sst+nutFTYOGg3d1lsxg==}
@@ -5085,9 +5086,9 @@ snapshots:
 
   '@commercelayer/js-auth@8.0.2': {}
 
-  '@commercelayer/provisioning-sdk@3.0.4': {}
+  '@commercelayer/provisioning-sdk@3.1.0': {}
 
-  '@commercelayer/sdk@8.0.5': {}
+  '@commercelayer/sdk@8.1.0': {}
 
   '@csstools/color-helpers@6.1.2': {}
 
