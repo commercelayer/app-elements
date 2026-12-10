@@ -6,7 +6,7 @@ import { Meta, Source } from '@storybook/addon-docs/blocks'
 
 All applications showcased on the Dashboard provide extensive customization options. You can enhance their functionality by adding new features, extending existing ones, and integrating with third-party APIs, among other possibilities.
 
-After you made your changes and thoroughly tested your custom app, you can seamlessly integrate it into the Dashboard, making it accessible to your entire team. To ensure visibility for every member of your organization, the administrator can enable each custom application individually on the _Team_ section.
+After you made your changes and thoroughly tested your custom app, you can seamlessly integrate it into the Dashboard, making it accessible to your entire team. Admins find every custom app in _Developers › Custom apps_, and the ones that open inside the Dashboard also in the _Apps_ menu of the sidebar. To make an app visible to the other members of your organization, the administrator enables it for each of them in the _Team_ section.
 
 <img
   alt="A new custom app called 'My Order APP' is visible in the Dashboard's 'custom apps' section."
@@ -29,11 +29,11 @@ Here is a step-by-step guide:
 1. Customize the applications to meet your specific requirements.
 1. Thoroughly test the applications on your local environment.
 1. Proceed to host and deploy your customized apps. This can be done swiftly using platforms like Netlify or Vercel.
-1. As a final step, include the name and deployment URL in the Dashboard.
+1. As a final step, add the app in the Dashboard, in _Developers › Custom apps_: its name, its type, its deployment URL and whether it [opens inside the Dashboard](#open-inside-the-dashboard). The type must match the kind of app you built (for example, _Orders_ for a customized Orders app), since it sets the app's permissions.
 
 <div className='rounded' style={{ backgroundColor: '#f8f8f8', marginBottom: '24px', padding: '20px 0px 10px' }}>
   <img
-    alt="The last step for a new custom app. Name and deployment URL are required."
+    alt="The last step for a new custom app: name, type, deployment URL and whether it opens inside the Dashboard."
     src="dashboard-new-custom-app.png"
     className='rounded'
     style={{ margin: '0 auto', maxWidth: '500px', width: '100%' }}
@@ -100,13 +100,14 @@ Inside the Dashboard, App Elements and the Dashboard take care of:
 
 ## Roles and permissions
 
-Each application is equipped with a different set of permissions. When you fork the related repository, your custom apps inherit those permission.
+Each application is equipped with a different set of permissions. When you start from one of our applications, your custom app inherits its permissions.
 You can examine them using the `useTokenProvider` hook, as detailed [here](/docs/getting-started-token-provider--docs#how-to-read-exposed-information-from-react-context). To review the set of permissions specific to the application you plan to customize, please refer to the [applications](/docs/getting-started-applications--docs) section.
 
-<span type="info" title="Coming soon">
-  In the near future, we will introduce a new type of customizable application
-  that will come with comprehensive permissions, granting access to all the
-  necessary Commerce Layer APIs.
+<span type="info" title="Generic apps">
+  When an app needs more than the permissions of a single application, create it
+  with the _Generic_ type: it gets full or read-only access to all the Commerce
+  Layer Core resources. See [Generic](/docs/getting-started-applications--docs#generic)
+  and the [`my_sample_app`](https://github.com/commercelayer/dashboard-apps/tree/main/apps/my_sample_app) starter.
 </span>
 
 ## Cross-linking
