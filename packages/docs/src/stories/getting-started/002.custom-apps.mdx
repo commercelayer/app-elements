@@ -51,7 +51,7 @@ A custom app opens in the Dashboard layout, next to the built-in apps: **Open in
 
 To open inside the Dashboard, the app needs:
 
-1. **A recent App Elements** (the release that adds the Dashboard connection, after `10.0.0`). With `createApp` and `<TokenProvider>`, there is nothing else to write: the app connects to the Dashboard as soon as it loads.
+1. **App Elements `10.1.0` or later**, which adds the Dashboard connection. With `createApp` and `<TokenProvider>`, there is nothing else to write: the app connects to the Dashboard as soon as it loads.
 1. **An `https` URL.**
 1. **Hosting that lets the Dashboard show it in a frame.** Netlify and Vercel allow it by default. If your app sends a `Content-Security-Policy` with `frame-ancestors`, or an `X-Frame-Options` header, allow the Dashboard. A `frame-ancestors` directive takes precedence over `X-Frame-Options`.
 
