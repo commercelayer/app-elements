@@ -2,11 +2,14 @@ import { getCoreApiBaseEndpoint } from "@commercelayer/js-auth"
 import type { ListableResourceType } from "@commercelayer/sdk"
 import {
   createContext,
+  Fragment,
   type ReactNode,
   useCallback,
   useContext,
   useEffect,
   useReducer,
+  useRef,
+  useState,
 } from "react"
 import {
   decodeExtras,
@@ -16,6 +19,15 @@ import {
 import { extractDomainFromApiBaseEndpoint } from "#providers/TokenProvider/url"
 import { PageError } from "#ui/composite/PageError"
 import { PageLoading } from "#ui/composite/PageLoading"
+import {
+  connectToDashboard,
+  getDashboardConnection,
+  isDashboardOrigin,
+  isFramed,
+  onDashboardMessage,
+  postToDashboard,
+  startDashboardChannel,
+} from "./dashboardChannel"
 import {
   getAccessTokenFromUrl,
   getCurrentMode,
@@ -104,12 +116,13 @@ export interface TokenProviderProps {
   /**
    * Optional. In case you already have an access token, this will skip the retrieval of token from the URL or `localStorage`.
    * When `undefined` (default scenario), the token is expected to be retrieved from the `?accessToken=xxxx` query string or localStorage (in this order).
+   * A custom app shown inside the Dashboard (in its iframe) gets it from the Dashboard instead, and never reads localStorage.
    */
   accessToken?: string
 
   /**
-   * Optional. Set to `true` to enable the app to be used within the dashboard.
-   * In this way the UI can be adapted.
+   * Optional. Set to `true` when the Dashboard mounts the app itself (its built-in apps), so the UI can be adapted.
+   * A custom app shown inside the Dashboard in an iframe does not need it: `settings.isInDashboard` is set on its own.
    */
   isInDashboard?: boolean
   /**
@@ -154,16 +167,33 @@ export const TokenProvider: React.FC<TokenProviderProps> = ({
   extras: extrasFromProp,
 }) => {
   const [_state, dispatch] = useReducer(reducer, initialTokenProviderState)
+  // inside an iframe with no token given, the Dashboard may be about to send one (`init`): a saved token could be
+  // another user's, so it is not used unless the Dashboard stays silent
+  const [isWaitingForDashboard, setIsWaitingForDashboard] = useState(
+    () =>
+      accessTokenFromProp == null &&
+      getAccessTokenFromUrl() == null &&
+      isFramed(),
+  )
+  const [embedded, setEmbedded] = useState<{
+    accessToken: string
+    dashboardUrl: string
+  } | null>(null)
+  const renewal = useRef({ isPending: false, failures: 0 })
+
   const accessToken =
     accessTokenFromProp ??
+    embedded?.accessToken ??
     getAccessTokenFromUrl() ??
-    (storage?.getAccessToken != null
-      ? storage?.getAccessToken()
-      : getPersistentJWT({
-          appSlug,
-          organizationSlug,
-          itemType: "accessToken",
-        }))
+    (isWaitingForDashboard
+      ? null
+      : storage?.getAccessToken != null
+        ? storage?.getAccessToken()
+        : getPersistentJWT({
+            appSlug,
+            organizationSlug,
+            itemType: "accessToken",
+          }))
 
   const encodeExtras =
     getExtrasFromUrl() ??
@@ -177,12 +207,27 @@ export const TokenProvider: React.FC<TokenProviderProps> = ({
     accessToken != null ? getCoreApiBaseEndpoint(accessToken) : null
   const domain = extractDomainFromApiBaseEndpoint(apiBaseEndpoint)
 
-  const dashboardUrl = makeDashboardUrl({
-    domain,
-    accessToken,
-  })
+  const dashboardUrl =
+    embedded?.dashboardUrl ??
+    makeDashboardUrl({
+      domain,
+      accessToken,
+    })
 
   const emitInvalidAuth = useCallback((reason: string): void => {
+    // embedded: ask the Dashboard for a new token, like it does for its own apps. Not forever: a Dashboard that
+    // keeps sending tokens this app rejects ends on the error page
+    if (getDashboardConnection() != null) {
+      if (renewal.current.isPending) return
+      if (renewal.current.failures < 2) {
+        renewal.current = {
+          isPending: true,
+          failures: renewal.current.failures + 1,
+        }
+        postToDashboard({ type: "tokenExpired" })
+        return
+      }
+    }
     dispatch({ type: "invalidAuth" })
     if (onInvalidAuth != null) {
       onInvalidAuth({ dashboardUrl, reason })
@@ -213,9 +258,51 @@ export const TokenProvider: React.FC<TokenProviderProps> = ({
     [_state.accessibleApps],
   )
 
+  useEffect(function listenToDashboard() {
+    startDashboardChannel()
+    if (!isFramed()) return
+
+    const timeout = window.setTimeout(() => {
+      setIsWaitingForDashboard(false)
+    }, 3000)
+    const unsubscribe = onDashboardMessage((message, origin) => {
+      if (!isDashboardOrigin(origin, { devMode })) return
+      if (message.type === "init") {
+        // the Dashboard URL ends up in links: it must be the Dashboard that sent it
+        if (!isUrlOnOrigin(message.dashboardUrl, origin)) return
+        window.clearTimeout(timeout)
+        connectToDashboard({
+          origin,
+          dashboardUrl: message.dashboardUrl,
+          version: message.version,
+        })
+        setEmbedded({
+          accessToken: message.accessToken,
+          dashboardUrl: message.dashboardUrl,
+        })
+        setIsWaitingForDashboard(false)
+        return
+      }
+      if (getDashboardConnection()?.origin !== origin) return
+      renewal.current.isPending = false
+      setEmbedded(
+        (current) =>
+          current && { ...current, accessToken: message.accessToken },
+      )
+    })
+    return () => {
+      window.clearTimeout(timeout)
+      unsubscribe()
+    }
+  }, [])
+
   useEffect(
     function validateAndSetToken() {
       void (async (): Promise<void> => {
+        if (isWaitingForDashboard) {
+          return
+        }
+
         if (apiBaseEndpoint == null) {
           emitInvalidAuth("apiBaseEndpoint is missing")
           return
@@ -279,6 +366,7 @@ export const TokenProvider: React.FC<TokenProviderProps> = ({
             ? extrasFromProp.user
             : null
 
+        renewal.current.failures = 0
         dispatch({
           type: "validToken",
           payload: {
@@ -290,7 +378,9 @@ export const TokenProvider: React.FC<TokenProviderProps> = ({
               domain,
               dashboardUrl,
               onAppClose,
-              isInDashboard,
+              // embedded, the app is in the Dashboard as far as its UI goes (no test badge, no "Apps" button)
+              isInDashboard: isInDashboard || embedded != null,
+              isEmbedded: embedded != null,
               scopes: tokenInfo.scopes,
               extras,
             },
@@ -302,7 +392,7 @@ export const TokenProvider: React.FC<TokenProviderProps> = ({
         })
       })()
     },
-    [accessToken],
+    [accessToken, isWaitingForDashboard],
   )
 
   const value: TokenProviderValue = {
@@ -329,14 +419,33 @@ export const TokenProvider: React.FC<TokenProviderProps> = ({
   }
 
   if (_state.isLoading) {
-    return <>{isInDashboard ? <PageLoading /> : loadingElement}</>
+    return (
+      <>
+        {isInDashboard || embedded != null ? <PageLoading /> : loadingElement}
+      </>
+    )
   }
 
   return (
     <AuthContext.Provider value={value}>
-      {typeof children === "function" ? children(value) : children}
+      {/* a renewed token remounts the app, as the Dashboard does for its own apps: what failed with the old one runs again */}
+      <Fragment
+        key={
+          _state.settings.isEmbedded ? _state.settings.accessToken : undefined
+        }
+      >
+        {typeof children === "function" ? children(value) : children}
+      </Fragment>
     </AuthContext.Provider>
   )
+}
+
+function isUrlOnOrigin(url: string, origin: string): boolean {
+  try {
+    return new URL(url).origin === origin
+  } catch {
+    return false
+  }
 }
 
 TokenProvider.displayName = "TokenProvider"

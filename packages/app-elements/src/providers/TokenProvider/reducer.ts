@@ -30,6 +30,7 @@ export const initialTokenProviderState: TokenProviderInternalState = {
     organizationSlug: "",
     appSlug: "",
     isInDashboard: false,
+    isEmbedded: false,
     dashboardUrl: "https://dashboard.commercelayer.io/",
   },
   user: null,

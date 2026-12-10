@@ -2,6 +2,7 @@ import isEmpty from "lodash-es/isEmpty"
 import { useCallback, useRef } from "react"
 import { useLocation, useRouter, useSearch } from "wouter"
 import { useTokenProvider } from "#providers/TokenProvider"
+import { postToDashboard } from "#providers/TokenProvider/dashboardChannel"
 import type { TokenProviderClAppSlug } from "#providers/TokenProvider/types"
 
 type Layout = Record<TokenProviderClAppSlug, object | undefined>
@@ -19,6 +20,8 @@ interface UseAppLinkingHook {
   /**
    * Navigate to internal app path, to different app (outside router base), or to an external URL.
    * Current path is saved in session storage to allow going back to it (when using `goBack`).
+   * Inside the Dashboard's iframe, another app is opened by the Dashboard (`href` is its Dashboard URL).
+   * Returns `null` when no link can be shown, e.g. a custom app opened in a new tab linking to another app.
    */
   navigateTo: (param: { app: TokenProviderClAppSlug; resourceId?: string }) => {
     href: string
@@ -45,7 +48,12 @@ interface UseAppLinkingHook {
  */
 export function useAppLinking(): UseAppLinkingHook {
   const {
-    settings: { isInDashboard, appSlug: currentAppSlug },
+    settings: {
+      isInDashboard,
+      isEmbedded,
+      dashboardUrl,
+      appSlug: currentAppSlug,
+    },
   } = useTokenProvider()
   const { base } = useRouter()
   const [location, setLocation] = useLocation()
@@ -116,6 +124,18 @@ export function useAppLinking(): UseAppLinkingHook {
         return null
       }
 
+      if (customInstruction === undefined && isEmbedded) {
+        // in the Dashboard's iframe: the Dashboard opens the app, the href is its real URL for a new tab
+        return {
+          href: `${dashboardUrl}/apps/${app}${path}`,
+          onClick: (e) => {
+            if (e.ctrlKey || e.metaKey) return
+            e.preventDefault()
+            postToDashboard({ type: "navigate", app, resourceId })
+          },
+        }
+      }
+
       if (customInstruction === undefined && !isInDashboard) {
         // it's not in dashboard and there is no config to instruct about cross linking we can't show any link
         return null
@@ -145,7 +165,7 @@ export function useAppLinking(): UseAppLinkingHook {
         },
       }
     },
-    [base, currentAppSlug, isInDashboard],
+    [base, currentAppSlug, isInDashboard, isEmbedded, dashboardUrl],
   )
 
   const goBack = useCallback(

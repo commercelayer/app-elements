@@ -1,4 +1,8 @@
 import isEmpty from "lodash-es/isEmpty"
+import {
+  getDashboardConnection,
+  postToDashboard,
+} from "#providers/TokenProvider/dashboardChannel"
 import type { TokenProviderClAppSlug } from "#providers/TokenProvider/types"
 
 const currentVersion = 0.2
@@ -204,7 +208,21 @@ export function navigateTo(
     params.destination.app
   }/list/${params.destination.resourceId ?? ""}`
 
-  // cross linking is allowed only for Commerce Layer hosted apps. It's disabled for custom (self-hosted) apps.
+  const dashboard = getDashboardConnection()
+  if (!isNavigateToInternalParams(params) && dashboard != null) {
+    // in the Dashboard's iframe: the Dashboard opens the app, the href is its real URL for a new tab
+    const { app, resourceId } = params.destination
+    return {
+      href: `${dashboard.dashboardUrl}/apps/${app}/list/${resourceId ?? ""}`,
+      onClick: (e) => {
+        if (e.ctrlKey || e.metaKey) return
+        e.preventDefault()
+        postToDashboard({ type: "navigate", app, resourceId })
+      },
+    }
+  }
+
+  // outside the Dashboard's iframe, cross linking is allowed only for Commerce Layer hosted apps: disabled for custom (self-hosted) apps
   const isClHostedApp =
     isInDashboard() ||
     window.location.origin.includes("commercelayer.app") ||

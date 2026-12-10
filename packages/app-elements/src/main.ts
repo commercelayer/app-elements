@@ -105,6 +105,10 @@ export {
   useTranslation,
 } from "#providers/i18n"
 export {
+  type AppToDashboardMessage,
+  DASHBOARD_CHANNEL,
+  DASHBOARD_PROTOCOL_VERSION,
+  type DashboardToAppMessage,
   encodeExtras,
   MetaTags,
   type ParsedScopes,

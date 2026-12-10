@@ -1,6 +1,7 @@
 import isEmpty from "lodash-es/isEmpty"
 import type { ReactNode } from "react"
 import ReactDOM, { type Root } from "react-dom/client"
+import { startDashboardChannel } from "./TokenProvider/dashboardChannel"
 import type { TokenProviderProps } from "./TokenProvider/TokenProvider"
 import type { TokenProviderAllowedAppSlug } from "./TokenProvider/types"
 
@@ -45,6 +46,8 @@ export function createApp(
   children: (props: ClAppProps) => ReactNode,
   appSlug: TokenProviderAllowedAppSlug,
 ): void {
+  // when shown in the Dashboard, say `ready` now (the bundle runs before the frame's `load`), not after the first render
+  startDashboardChannel()
   window[`clApp_${appSlug}`] = {
     init: (node, props) => {
       if (node == null) {
