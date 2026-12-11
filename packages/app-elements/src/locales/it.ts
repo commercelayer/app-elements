@@ -74,6 +74,7 @@ const it: typeof en = {
     parcel_weight: "Peso",
     parcel_item: "{{count}} prodotto",
     parcel_item_other: "{{count}} prodotti",
+    remove_parcel: "Rimuovi collo",
     stock_transfer_cancelled: "Stock transfer cancellato",
     stock_transfer_cancelled_other: "Stock transfer cancellati",
     print_shipping_label: "Stampa etichetta di spedizione",
