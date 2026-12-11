@@ -5,13 +5,12 @@ import type {
 } from "@commercelayer/sdk"
 import cn from "classnames"
 import isEmpty from "lodash-es/isEmpty"
-import { type FC, type ReactNode, useState } from "react"
+import type { FC, ReactNode } from "react"
 import type { SetNonNullable, SetRequired } from "type-fest"
 import { z } from "zod"
 import { useTranslation } from "#providers/i18n"
-import { Button } from "#ui/atoms/Button"
-import { Spacer } from "#ui/atoms/Spacer"
 import { Text } from "#ui/atoms/Text"
+import { Accordion } from "#ui/composite/Accordion"
 
 type PaymentMethodResource =
   | SetRequired<
@@ -30,7 +29,9 @@ export interface ResourcePaymentMethodProps {
    */
   resource: PaymentMethodResource
   /**
-   * When true and if `payment_source.payment_response` is present, enables the expandable content to show more details on the transaction.
+   * When true and if `payment_source.payment_response` is present, the payment method is rendered as an
+   * `Accordion` item that opens to show more details on the transaction. The `variant` and `actionButton`
+   * props are then ignored.
    */
   showPaymentResponse?: boolean
   /**
@@ -52,15 +53,8 @@ export const ResourcePaymentMethod: FC<ResourcePaymentMethodProps> = ({
   variant = "boxed",
   actionButton,
 }) => {
-  const [showMore, setShowMore] = useState(false)
-  const { t } = useTranslation()
-  const {
-    paymentMethodName,
-    cardType,
-    issuerType,
-    cardLastDigits,
-    cardExpiry,
-  } = getPaymentInstrumentDetails(resource)
+  const details = getPaymentInstrumentDetails(resource)
+  const { paymentMethodName } = details
 
   const avatarSrc = getPaymentMethodLogoSrc(
     resource.payment_method?.payment_source_type ??
@@ -78,74 +72,22 @@ export const ResourcePaymentMethod: FC<ResourcePaymentMethodProps> = ({
     return null
   }
 
-  return (
-    <div
-      className={cn({
-        "bg-gray-50 rounded px-4": variant === "boxed",
-      })}
-    >
-      <div className="flex gap-4 py-[14px] items-center">
-        <img src={avatarSrc} alt={paymentMethodName} className="h-8" />
-        <div className="flex gap-4 items-center justify-between w-full">
-          <div className="flex flex-col gap-0">
-            {issuerType != null ? (
-              <div>
-                <Text weight="semibold" size="small">
-                  {paymentMethodName}
-                </Text>
-                <Text>{" · "}</Text>
-                <Text weight="medium" variant="info" size="small">
-                  {cardType != null ? (
-                    <span>
-                      {cardType} {issuerType}
-                      {cardLastDigits != null && (
-                        <Spacer left="2" style={{ display: "inline-block" }}>
-                          {cardLastDigits}
-                        </Spacer>
-                      )}
-                      {cardExpiry != null && (
-                        <Spacer left="1" style={{ display: "inline-block" }}>
-                          {`${t("common.card_expires")} `}
-                          {cardExpiry}
-                        </Spacer>
-                      )}
-                    </span>
-                  ) : (
-                    issuerType
-                  )}
-                </Text>
-              </div>
-            ) : (
-              <Text tag="div" weight="semibold" size="small">
-                {paymentMethodName}
-              </Text>
-            )}
-            {paymentResponse != null && showPaymentResponse && (
-              <Button
-                onClick={() => {
-                  setShowMore(!showMore)
-                }}
-                variant="link"
-                size="mini"
-                className="text-xs font-bold text-gray-700!"
-                type="button"
-              >
-                {showMore ? t("common.show_less") : t("common.show_more")}
-              </Button>
-            )}
-          </div>
-          {actionButton != null && !showPaymentResponse && <>{actionButton}</>}
-        </div>
-      </div>
-
-      {showMore && paymentResponse != null && showPaymentResponse ? (
-        <div className="flex gap-4 pt-4 pb-2 overflow-hidden border-t border-dashed border-gray-200">
-          <img
-            src={avatarSrc}
-            alt={paymentMethodName}
-            className="h-8 opacity-0" // keep image hidden to set same left spacing of the first block
-          />
-          <div className="font-mono text-sm overflow-auto max-h-48">
+  if (paymentResponse != null && showPaymentResponse) {
+    return (
+      <Accordion>
+        <Accordion.Item
+          header={
+            <span className="flex gap-4 items-center">
+              <img src={avatarSrc} alt="" className="h-8" />
+              <PaymentMethodLabel
+                {...details}
+                paymentMethodName={paymentMethodName}
+              />
+            </span>
+          }
+        >
+          {/* long values (ids, nested JSON) wrap anywhere: only the height scrolls */}
+          <div className="bg-white rounded p-4 font-mono text-sm wrap-anywhere overflow-y-auto max-h-48">
             {Object.entries(paymentResponse).map(([key, value]) => (
               <div key={key}>
                 <span className="font-bold">{key}: </span>
@@ -159,9 +101,79 @@ export const ResourcePaymentMethod: FC<ResourcePaymentMethodProps> = ({
               </div>
             ))}
           </div>
+        </Accordion.Item>
+      </Accordion>
+    )
+  }
+
+  return (
+    <div
+      className={cn({
+        "bg-gray-50 rounded px-4": variant === "boxed",
+      })}
+    >
+      <div className="flex gap-4 py-[14px] items-center">
+        <img src={avatarSrc} alt={paymentMethodName} className="h-8" />
+        <div className="flex gap-4 items-center justify-between w-full">
+          <PaymentMethodLabel
+            {...details}
+            paymentMethodName={paymentMethodName}
+          />
+          {actionButton != null && !showPaymentResponse && <>{actionButton}</>}
         </div>
-      ) : null}
+      </div>
     </div>
+  )
+}
+
+/**
+ * The payment method name, followed by the card details when known. Spans
+ * only: in the accordion it is rendered inside the item's `<button>`.
+ */
+const PaymentMethodLabel: FC<
+  ReturnType<typeof getPaymentInstrumentDetails> & { paymentMethodName: string }
+> = ({
+  paymentMethodName,
+  cardType,
+  issuerType,
+  cardLastDigits,
+  cardExpiry,
+}) => {
+  const { t } = useTranslation()
+
+  if (issuerType == null) {
+    return (
+      <Text weight="semibold" size="small">
+        {paymentMethodName}
+      </Text>
+    )
+  }
+
+  return (
+    <span className="block">
+      <Text weight="semibold" size="small">
+        {paymentMethodName}
+      </Text>
+      <Text>{" · "}</Text>
+      <Text weight="regular" size="small">
+        {cardType != null ? (
+          <span>
+            {cardType} {issuerType}
+            {cardLastDigits != null && (
+              <span className="inline-block ml-2">{cardLastDigits}</span>
+            )}
+            {cardExpiry != null && (
+              <span className="inline-block ml-1">
+                {`${t("common.card_expires")} `}
+                {cardExpiry}
+              </span>
+            )}
+          </span>
+        ) : (
+          issuerType
+        )}
+      </Text>
+    </span>
   )
 }
 

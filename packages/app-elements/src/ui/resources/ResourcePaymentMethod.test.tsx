@@ -30,8 +30,8 @@ describe("ResourcePaymentMethod", () => {
     expect(queryByText("common.show_less")).not.toBeInTheDocument()
   })
 
-  it("should show the expandable content (payment_source) when `showPaymentResponse` is set", async () => {
-    const { getByText, queryByText } = render(
+  it("should show the payment_source response in an accordion when `showPaymentResponse` is set", async () => {
+    const { getByText, getByRole, queryByText } = render(
       <ResourcePaymentMethod
         resource={orderWithPaymentSourceResponse}
         showPaymentResponse
@@ -40,22 +40,20 @@ describe("ResourcePaymentMethod", () => {
     expect(getByText("Adyen Payment")).toBeVisible()
     expect(getByText("Amex credit card")).toBeVisible()
     expect(getByText("··4242")).toBeVisible()
+    expect(queryByText("common.show_more")).not.toBeInTheDocument()
 
-    // expandable content is enabled
-    expect(getByText("common.show_more")).toBeVisible()
+    // the payment method is the accordion header, closed at first
+    const header = getByRole("button", { name: /Adyen Payment/ })
+    expect(header).toHaveAttribute("aria-expanded", "false")
+    expect(getByText("resultCode:")).not.toBeVisible()
 
-    // show payment response block
-    fireEvent.click(getByText("common.show_more"))
-    expect(getByText("common.show_less")).toBeVisible()
+    fireEvent.click(header)
+    expect(header).toHaveAttribute("aria-expanded", "true")
     expect(getByText("resultCode:")).toBeVisible()
     expect(getByText("fraudResult:")).toBeVisible()
 
-    // hide payment response block
-    fireEvent.click(getByText("common.show_less"))
-    expect(queryByText("common.show_more")).toBeVisible()
-    expect(queryByText("common.show_less")).not.toBeInTheDocument()
-    expect(queryByText("resultCode:")).not.toBeInTheDocument()
-    expect(queryByText("fraudResult:")).not.toBeInTheDocument()
+    fireEvent.click(header)
+    expect(getByText("resultCode:")).not.toBeVisible()
   })
 
   it("should render card details from a CustomerPaymentSource", () => {
