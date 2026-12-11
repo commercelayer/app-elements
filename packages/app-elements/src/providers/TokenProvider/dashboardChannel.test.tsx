@@ -2,9 +2,11 @@ import { act, render, renderHook, waitFor } from "@testing-library/react"
 import type { ReactNode } from "react"
 import { Router } from "wouter"
 import { useAppLinking } from "#helpers/useAppLinking"
+import { lockBodyScroll, unlockBodyScroll } from "#ui/internals/bodyScrollLock"
 import {
   connectToDashboard,
   DASHBOARD_CHANNEL,
+  DASHBOARD_PROTOCOL_VERSION,
   isDashboardOrigin,
   resetDashboardChannel,
   startDashboardChannel,
@@ -106,7 +108,14 @@ describe("startDashboardChannel", () => {
     startDashboardChannel()
     startDashboardChannel()
     expect(sent()).toEqual([
-      [{ channel: DASHBOARD_CHANNEL, type: "ready", version: 1 }, "*"],
+      [
+        {
+          channel: DASHBOARD_CHANNEL,
+          type: "ready",
+          version: DASHBOARD_PROTOCOL_VERSION,
+        },
+        "*",
+      ],
     ])
   })
 
@@ -161,7 +170,7 @@ describe("TokenProvider in the Dashboard's iframe", () => {
     sendFromDashboard(init, "http://localhost:5181") // dev host, not in devMode
     sendFromDashboard({ ...init, dashboardUrl: "https://evil.com/test/x" })
     // a protocol version this app doesn't speak, or none
-    sendFromDashboard({ ...init, version: 2 })
+    sendFromDashboard({ ...init, version: DASHBOARD_PROTOCOL_VERSION + 1 })
     sendFromDashboard({ ...init, version: undefined })
     // long enough for a saved token to be validated, were it used
     await act(async () => {
@@ -261,5 +270,63 @@ describe("useAppLinking in the Dashboard's iframe", () => {
     parent.postMessage.mockClear()
     link?.onClick({ preventDefault, metaKey: true } as any) // new tab: left to the browser
     expect(sent()).toEqual([])
+  })
+})
+
+describe("layout and overlay", () => {
+  const layout = { type: "layout", top: 65, right: 0, bottom: 0, left: 220 }
+
+  beforeEach(() => {
+    frame()
+    startDashboardChannel()
+  })
+
+  test("pads the body by the insets of the Dashboard it is connected to", () => {
+    connectToDashboard({ origin: dashboard, dashboardUrl, version: 1 })
+    sendFromDashboard(layout, "https://evil.example.com")
+    sendFromDashboard({ ...layout, top: -1 })
+    expect(document.body.style.padding).toBe("")
+
+    sendFromDashboard(layout)
+    expect(document.body.style.padding).toBe("65px 0px 0px 220px")
+    expect(
+      document.documentElement.style.getPropertyValue(
+        "--dashboard-content-height",
+      ),
+    ).toBe("calc(100vh - 65px)")
+  })
+
+  test("applies a layout sent before the connection, once connected", () => {
+    sendFromDashboard(layout) // right after `init`, before the TokenProvider accepted it
+    expect(document.body.style.padding).toBe("")
+    connectToDashboard({ origin: dashboard, dashboardUrl, version: 1 })
+    expect(document.body.style.padding).toBe("65px 0px 0px 220px")
+  })
+
+  test("reports the first overlay opening and the last one closing", () => {
+    connectToDashboard({ origin: dashboard, dashboardUrl, version: 1 })
+    parent.postMessage.mockClear()
+    const overlay = (open: boolean): unknown[] => [
+      { channel: DASHBOARD_CHANNEL, type: "overlay", open },
+      dashboard,
+    ]
+
+    lockBodyScroll()
+    lockBodyScroll() // a modal inside the drawer
+    unlockBodyScroll()
+    expect(sent()).toEqual([overlay(true)])
+
+    unlockBodyScroll()
+    expect(sent()).toEqual([overlay(true), overlay(false)])
+  })
+
+  test("reports an overlay already open when it connects", () => {
+    lockBodyScroll()
+    connectToDashboard({ origin: dashboard, dashboardUrl, version: 1 })
+    expect(sent()).toContainEqual([
+      { channel: DASHBOARD_CHANNEL, type: "overlay", open: true },
+      dashboard,
+    ])
+    unlockBodyScroll()
   })
 })
