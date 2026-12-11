@@ -29,6 +29,13 @@ export interface CardDialogProps {
    */
   onClose?: () => void
   /**
+   * Names the close button, for screen readers and as the text shown on
+   * hover. Use it when the button does more than closing, like removing
+   * something. Without it the button is named "Close" and shows nothing on
+   * hover.
+   */
+  closeLabel?: string
+  /**
    * The content of the card dialog.
    **/
   children?: React.ReactNode
@@ -40,10 +47,12 @@ export interface CardDialogProps {
 
 const CloseButton: React.FC<{
   onClick: React.EventHandler<any>
-}> = ({ onClick }) => (
+  label?: string
+}> = ({ onClick, label }) => (
   <button
     type="button"
-    aria-label={t("common.close")}
+    aria-label={label ?? t("common.close")}
+    title={label}
     onClick={onClick}
     className="bg-gray-100 text-gray-400 rounded-full p-1.5"
   >
@@ -57,6 +66,7 @@ export const CardDialog = withSkeletonTemplate<CardDialogProps>(
     title,
     subtitle,
     onClose,
+    closeLabel,
     rightContent,
     children,
     footer,
@@ -93,7 +103,9 @@ export const CardDialog = withSkeletonTemplate<CardDialogProps>(
             </ListItem>
             {children}
           </div>
-          {onClose != null && <CloseButton onClick={onClose} />}
+          {onClose != null && (
+            <CloseButton onClick={onClose} label={closeLabel} />
+          )}
         </ListItem>
       </Card>
     )

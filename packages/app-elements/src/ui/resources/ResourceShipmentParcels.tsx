@@ -144,6 +144,8 @@ const Parcel = withSkeletonTemplate<{
       <CardDialog
         data-testid={`parcel-box-${parcel.id}`}
         onClose={onRemove}
+        // removing the parcel also takes the shipment back to picking
+        closeLabel={t("common.remove_parcel")}
         title={parcel.package.name}
         icon={<PackageIcon size={42} className="text-gray-300" weight="thin" />}
         footer={
