@@ -37,7 +37,8 @@ export const Container: React.FC<ContainerProps> = ({
     <div
       className={cn(
         "container mx-auto flex flex-col px-4 md:px-0",
-        { "min-h-screen": minHeight },
+        // the window's height, less the Dashboard's header when shown inside it (`dashboardChannel`'s `layout`)
+        { "min-h-[var(--dashboard-content-height,100vh)]": minHeight },
         // Opts out of the capped width set by the `container` utility (see
         // styles/global.css) at every width, not just from `md`: that cap starts
         // at 632px, so between there and `md` a full-width page was drawn as a
