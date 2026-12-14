@@ -74,6 +74,20 @@ export const ResourcePaymentMethod: FC<ResourcePaymentMethodProps> = ({
       : null
 
   const updatedAt = resource.payment_source?.updated_at
+  // a span: in the accordion it is rendered inside the item's `<button>`
+  const updatedLabel = updatedAt != null && updatedAt !== "" && (
+    <Text size="small" variant="info" className="block">
+      {t("common.updated")}{" "}
+      {lowerFirst(
+        formatDate({
+          format: "full",
+          isoDate: updatedAt,
+          timezone: user?.timezone,
+          locale: user?.locale,
+        }),
+      )}
+    </Text>
+  )
 
   if (paymentMethodName == null) {
     return null
@@ -91,19 +105,7 @@ export const ResourcePaymentMethod: FC<ResourcePaymentMethodProps> = ({
                   {...details}
                   paymentMethodName={paymentMethodName}
                 />{" "}
-                {updatedAt != null && updatedAt !== "" && (
-                  <Text size="small" variant="info" className="block">
-                    {t("common.updated")}{" "}
-                    {lowerFirst(
-                      formatDate({
-                        format: "full",
-                        isoDate: updatedAt,
-                        timezone: user?.timezone,
-                        locale: user?.locale,
-                      }),
-                    )}
-                  </Text>
-                )}
+                {updatedLabel}
               </span>
             </span>
           }
@@ -137,10 +139,13 @@ export const ResourcePaymentMethod: FC<ResourcePaymentMethodProps> = ({
       <div className="flex gap-4 py-[14px] items-center">
         <img src={avatarSrc} alt={paymentMethodName} className="h-8" />
         <div className="flex gap-4 items-center justify-between w-full">
-          <PaymentMethodLabel
-            {...details}
-            paymentMethodName={paymentMethodName}
-          />
+          <div>
+            <PaymentMethodLabel
+              {...details}
+              paymentMethodName={paymentMethodName}
+            />
+            {updatedLabel}
+          </div>
           {actionButton != null && !showPaymentResponse && <>{actionButton}</>}
         </div>
       </div>
