@@ -51,7 +51,7 @@ A custom app opens in the Dashboard layout, next to the built-in apps: **Open in
 
 To open inside the Dashboard, the app needs:
 
-1. **App Elements `10.1.0` or later**, which adds the Dashboard connection. With `createApp` and `<TokenProvider>`, there is nothing else to write: the app connects to the Dashboard as soon as it loads.
+1. **App Elements `10.2.0` or later**, which adds the Dashboard connection. With `createApp` and `<TokenProvider>`, there is nothing else to write: the app connects to the Dashboard as soon as it loads.
 1. **An `https` URL.**
 1. **Hosting that lets the Dashboard show it in a frame.** Netlify and Vercel allow it by default. If your app sends a `Content-Security-Policy` with `frame-ancestors`, or an `X-Frame-Options` header, allow the Dashboard. A `frame-ancestors` directive takes precedence over `X-Frame-Options`.
 
@@ -91,11 +91,19 @@ Inside the Dashboard, App Elements and the Dashboard take care of:
 - **The URL.** The Dashboard's address bar follows the page open in the app, so reloading or sharing a link opens the same page.
 - **Links to other apps.** See [Cross-linking](#cross-linking).
 - **The layout.** The app drops its outer padding and the "test data" badge, which the Dashboard already shows. To adapt anything else, read `settings.isEmbedded` from [`useTokenProvider`](/docs/getting-started-token-provider--docs#settings).
+- **Drawers and modals.** The frame covers the whole window, under the Dashboard's header and sidebar. The app keeps its pages clear of them, and its drawers and modals cover the whole window, header and sidebar included, as in the built-in apps.
 
 <span type="warning">
   If the app doesn't show up within 5 seconds, because it uses an older App Elements, its host refuses to be
   shown in a frame, or it's down, the Dashboard offers to open it in a new tab. When an app can't be shown inside
   the Dashboard, untick **Open inside the dashboard**, so that it opens in a new tab straight away.
+</span>
+
+<span type="info">
+  The Dashboard's header and sidebar sit over the frame. An element that the app fixes to the edge of the
+  window, other than a drawer or a modal, for example a bar with `position: sticky; top: 0`, sits under them.
+  Keep the page background on the app's content, not on `html` or `body`: the Dashboard shows through
+  around the content, and behind the backdrop of a drawer.
 </span>
 
 ## Roles and permissions

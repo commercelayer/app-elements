@@ -9,7 +9,7 @@ exports[`PageSkeleton > Should be rendered 1`] = `
       class="select-none pointer-events-none inline"
     >
       <div
-        class="container mx-auto flex flex-col px-4 md:px-0 min-h-screen"
+        class="container mx-auto flex flex-col px-4 md:px-0 min-h-[var(--dashboard-content-height,100vh)]"
       >
         <div
           class="empty:hidden mb-14"

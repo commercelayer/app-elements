@@ -14,9 +14,17 @@ export const DASHBOARD_CHANNEL = "commercelayer-dashboard"
  * speaks, `init` the one the Dashboard picked (the lower of the two maxima). New optional fields keep it; new message
  * types or changed meanings raise it.
  *
- * 1: `ready`, `init`, `token`, `tokenExpired`, `navigate` to built-in apps, `location`.
+ * 1: `ready`, `init`, `token`, `tokenExpired`, `navigate` to built-in apps, `location`, `layout`, `overlay`.
  */
 export const DASHBOARD_PROTOCOL_VERSION = 1
+
+/** Space, in CSS pixels, that the Dashboard's header and sidebar take on each side of the frame. */
+export type DashboardInsets = {
+  top: number
+  right: number
+  bottom: number
+  left: number
+}
 
 export type DashboardToAppMessage =
   | {
@@ -30,6 +38,11 @@ export type DashboardToAppMessage =
       dashboardUrl: string
     }
   | { channel: typeof DASHBOARD_CHANNEL; type: "token"; accessToken: string }
+  /**
+   * Sent after `init` and whenever the Dashboard's layout changes. The frame covers the whole window: the app keeps
+   * its content clear of the Dashboard's header and sidebar, and its drawers and modals go over them.
+   */
+  | ({ channel: typeof DASHBOARD_CHANNEL; type: "layout" } & DashboardInsets)
 
 type AppMessage =
   | { type: "ready"; version: number }
@@ -37,6 +50,8 @@ type AppMessage =
   | { type: "navigate"; app: TokenProviderClAppSlug; resourceId?: string }
   /** Path of the app's own URL (`pathname + search + hash`). */
   | { type: "location"; path: string }
+  /** A drawer or a modal opened (`true`) or the last one closed (`false`). */
+  | { type: "overlay"; open: boolean }
 
 export type AppToDashboardMessage = AppMessage & {
   channel: typeof DASHBOARD_CHANNEL
@@ -73,10 +88,12 @@ export function isFramed(): boolean {
   }
 }
 
-type Listener = (message: DashboardToAppMessage, origin: string) => void
+/** `layout` is applied here, the listeners get the rest. */
+type ListenedMessage = Exclude<DashboardToAppMessage, { type: "layout" }>
+type Listener = (message: ListenedMessage, origin: string) => void
 
 let isStarted = false
-let lastInit: { message: DashboardToAppMessage; origin: string } | null = null
+let lastInit: { message: ListenedMessage; origin: string } | null = null
 let connection: {
   origin: string
   dashboardUrl: string
@@ -124,6 +141,8 @@ export function connectToDashboard(conn: {
 }): void {
   connection = conn
   postLocation()
+  if (isOverlayOpen) postOverlay(true)
+  if (lastLayout?.origin === conn.origin) applyLayout(lastLayout.message)
 }
 
 /** The Dashboard the app is embedded in, once `init` has been accepted. */
@@ -141,12 +160,50 @@ export function postToDashboard(message: AppMessage): boolean {
   return true
 }
 
+let isOverlayOpen = false
+// it can arrive right after `init`, before the TokenProvider accepted it: applied on `connectToDashboard` then
+let lastLayout: { message: DashboardInsets; origin: string } | null = null
+
+/**
+ * Tells the Dashboard that something covers the page (`Overlay`, `Modal`), so it raises the frame over its header
+ * and sidebar: the backdrop then dims the whole window, as in the Dashboard's own apps. Called by the body scroll
+ * lock, on the first one opening and on the last one closing.
+ */
+export function setDashboardOverlay(open: boolean): void {
+  isOverlayOpen = open
+  postOverlay(open)
+}
+
+function postOverlay(open: boolean): void {
+  postToDashboard({ type: "overlay", open })
+}
+
+/**
+ * The frame covers the whole window, under the Dashboard's header and sidebar: the body keeps clear of them and stays
+ * transparent, so they show through around it. Fixed elements (drawers, modals, their backdrops) still cover the
+ * whole window.
+ */
+function applyLayout({ top, right, bottom, left }: DashboardInsets): void {
+  document.body.style.padding = `${top}px ${right}px ${bottom}px ${left}px`
+  // the height left for the content: what `Container` fills instead of `100vh`, which would scroll by the insets
+  document.documentElement.style.setProperty(
+    "--dashboard-content-height",
+    `calc(100vh - ${top + bottom}px)`,
+  )
+}
+
 function onMessage(event: MessageEvent): void {
   if (event.source !== window.parent) return
   const message = parseDashboardMessage(event.data)
   // `devMode` is not known here: the TokenProvider checks the origin again with it
   if (message == null || !isDashboardOrigin(event.origin, { devMode: true }))
     return
+  if (message.type === "layout") {
+    lastLayout = { message, origin: event.origin }
+    // only from the Dashboard the TokenProvider accepted
+    if (connection?.origin === event.origin) applyLayout(message)
+    return
+  }
   if (message.type === "init") lastInit = { message, origin: event.origin }
   for (const listener of listeners) listener(message, event.origin)
 }
@@ -162,8 +219,14 @@ function postLocation(): void {
 function parseDashboardMessage(data: unknown): DashboardToAppMessage | null {
   if (typeof data !== "object" || data == null) return null
   const m = data as Record<string, unknown>
-  if (m.channel !== DASHBOARD_CHANNEL || typeof m.accessToken !== "string")
-    return null
+  if (m.channel !== DASHBOARD_CHANNEL) return null
+  if (m.type === "layout")
+    return (["top", "right", "bottom", "left"] as const).every(
+      (side) => Number.isFinite(m[side]) && (m[side] as number) >= 0,
+    )
+      ? (m as DashboardToAppMessage)
+      : null
+  if (typeof m.accessToken !== "string") return null
   if (m.type === "token") return m as DashboardToAppMessage
   // a version this app doesn't speak: ignored, the Dashboard then offers a new tab
   if (
@@ -186,5 +249,9 @@ export function resetDashboardChannel(): void {
   isStarted = false
   lastInit = null
   connection = null
+  isOverlayOpen = false
+  lastLayout = null
   listeners.clear()
+  document.body.style.padding = ""
+  document.documentElement.style.removeProperty("--dashboard-content-height")
 }

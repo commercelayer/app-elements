@@ -9,6 +9,8 @@
  * first one that opens until the last one closes, and puts back whatever inline
  * value the page had before.
  */
+import { setDashboardOverlay } from "#providers/TokenProvider/dashboardChannel"
+
 let lockCount = 0
 let previousBodyOverflow = ""
 
@@ -16,6 +18,8 @@ export function lockBodyScroll(): void {
   if (lockCount === 0) {
     previousBodyOverflow = document.body.style.overflow
     document.body.style.overflow = "hidden"
+    // inside the Dashboard, the frame goes over its header and sidebar too
+    setDashboardOverlay(true)
   }
   lockCount += 1
 }
@@ -25,5 +29,6 @@ export function unlockBodyScroll(): void {
   if (lockCount === 0) {
     document.body.style.overflow = previousBodyOverflow
     previousBodyOverflow = ""
+    setDashboardOverlay(false)
   }
 }
