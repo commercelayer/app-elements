@@ -66,6 +66,7 @@ const it: typeof en = {
     not_authorized: "Non autorizzato",
     not_authorized_description:
       "Non sei autorizzato ad accedere a questa pagina.",
+    not_available: "Non disponibile",
     not_handled: "Non gestito",
     pagination_range: "{{first}}-{{last}} di {{total}}",
     previous_page: "Pagina precedente",
@@ -228,6 +229,11 @@ const it: typeof en = {
         "Apri questo link per completare il tuo ordine *#{{number}}*: {{url}}",
     },
     tracking_details: {
+      activity: "Attività",
+      carrier: "Corriere",
+      delivered_on: "Consegnato il",
+      no_activity: "Ancora nessun evento di tracking.",
+      tracking_number: "Numero di tracking",
       contents_type: "Tipo di contenuto",
       courier: "Corriere",
       customs_signer: "Firmatario doganale",

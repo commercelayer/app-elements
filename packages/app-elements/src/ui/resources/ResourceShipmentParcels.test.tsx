@@ -1,6 +1,8 @@
 import { render, within } from "@testing-library/react"
 import { ResourceShipmentParcels } from "./ResourceShipmentParcels"
 import {
+  parcelWithCustomsInfo,
+  shipmentWithCustomsInfo,
   shipmentWithMultipleParcelsMultipleTrackings,
   shipmentWithMultipleParcelsSingleTracking,
   shipmentWithoutParcels,
@@ -183,5 +185,39 @@ describe("ResourceShipmentParcels", () => {
     expect(
       getValueByDetailName(parcelBox2, "common.estimated_delivery"),
     ).toHaveTextContent("Jun 23, 2023 12:00 AM")
+  })
+
+  it("Should show the customs certification, also when it is false", () => {
+    const certified = render(
+      <ResourceShipmentParcels shipment={shipmentWithCustomsInfo} />,
+    )
+    const certifiedBox = certified.getByTestId(
+      "parcel-box-parcel-with-customs-info",
+    )
+    expect(
+      getValueByDetailName(
+        certifiedBox,
+        "common.tracking_details.customs_certify",
+      )?.textContent,
+    ).toEqual("Yes")
+    certified.unmount()
+
+    const notCertified = render(
+      <ResourceShipmentParcels
+        shipment={{
+          ...shipmentWithCustomsInfo,
+          parcels: [{ ...parcelWithCustomsInfo, customs_certify: false }],
+        }}
+      />,
+    )
+    const notCertifiedBox = notCertified.getByTestId(
+      "parcel-box-parcel-with-customs-info",
+    )
+    expect(
+      getValueByDetailName(
+        notCertifiedBox,
+        "common.tracking_details.customs_certify",
+      )?.textContent,
+    ).toEqual("No")
   })
 })
