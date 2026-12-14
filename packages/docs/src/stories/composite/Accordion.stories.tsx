@@ -50,7 +50,7 @@ const Content = (): React.JSX.Element => (
       </div>
     </div>
     <div className="mt-6">
-      <Button variant="secondary" fullWidth>
+      <Button variant="secondary" size="small" fullWidth>
         View details
       </Button>
     </div>
@@ -96,7 +96,7 @@ export const WithDropdown: StoryFn<typeof Accordion> = (args) => (
           className="w-full"
           menuPosition="bottom-left"
           dropdownLabel={
-            <Button variant="secondary" fullWidth>
+            <Button variant="secondary" size="small" fullWidth>
               Track shipping
             </Button>
           }
