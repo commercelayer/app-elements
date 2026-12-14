@@ -40,6 +40,7 @@ describe("ResourcePaymentMethod", () => {
     expect(getByText("Adyen Payment")).toBeVisible()
     expect(getByText("Amex credit card")).toBeVisible()
     expect(getByText("··4242")).toBeVisible()
+    expect(getByText(/common.updated/)).toBeVisible()
     expect(queryByText("common.show_more")).not.toBeInTheDocument()
 
     // the payment method is the accordion header, closed at first

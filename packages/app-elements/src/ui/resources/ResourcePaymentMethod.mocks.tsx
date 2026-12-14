@@ -449,7 +449,7 @@ export const orderWithPaymentSourceResponse = {
       card_holder_name: "Ringo Starr",
     },
     created_at: "",
-    updated_at: "",
+    updated_at: "2026-12-11T10:30:00.000Z",
   },
 } satisfies Order
 

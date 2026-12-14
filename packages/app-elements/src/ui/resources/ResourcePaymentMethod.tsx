@@ -5,10 +5,13 @@ import type {
 } from "@commercelayer/sdk"
 import cn from "classnames"
 import isEmpty from "lodash-es/isEmpty"
+import lowerFirst from "lodash-es/lowerFirst"
 import type { FC, ReactNode } from "react"
 import type { SetNonNullable, SetRequired } from "type-fest"
 import { z } from "zod"
+import { formatDate } from "#helpers/date"
 import { useTranslation } from "#providers/i18n"
+import { useTokenProvider } from "#providers/TokenProvider"
 import { Text } from "#ui/atoms/Text"
 import { Accordion } from "#ui/composite/Accordion"
 
@@ -53,6 +56,8 @@ export const ResourcePaymentMethod: FC<ResourcePaymentMethodProps> = ({
   variant = "boxed",
   actionButton,
 }) => {
+  const { t } = useTranslation()
+  const { user } = useTokenProvider()
   const details = getPaymentInstrumentDetails(resource)
   const { paymentMethodName } = details
 
@@ -68,6 +73,8 @@ export const ResourcePaymentMethod: FC<ResourcePaymentMethodProps> = ({
       ? resource.payment_source.payment_response
       : null
 
+  const updatedAt = resource.payment_source?.updated_at
+
   if (paymentMethodName == null) {
     return null
   }
@@ -79,10 +86,25 @@ export const ResourcePaymentMethod: FC<ResourcePaymentMethodProps> = ({
           header={
             <span className="flex gap-4 items-center">
               <img src={avatarSrc} alt="" className="h-8" />
-              <PaymentMethodLabel
-                {...details}
-                paymentMethodName={paymentMethodName}
-              />
+              <span className="block">
+                <PaymentMethodLabel
+                  {...details}
+                  paymentMethodName={paymentMethodName}
+                />{" "}
+                {updatedAt != null && updatedAt !== "" && (
+                  <Text size="small" variant="info" className="block">
+                    {t("common.updated")}{" "}
+                    {lowerFirst(
+                      formatDate({
+                        format: "full",
+                        isoDate: updatedAt,
+                        timezone: user?.timezone,
+                        locale: user?.locale,
+                      }),
+                    )}
+                  </Text>
+                )}
+              </span>
             </span>
           }
         >
