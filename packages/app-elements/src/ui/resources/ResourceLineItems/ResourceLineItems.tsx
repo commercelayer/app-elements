@@ -230,6 +230,12 @@ interface Props {
    * Get triggered when a line item swaps (a line item can be swapped when it is the only editable item in the order).
    */
   onSwap?: (item: LineItem) => void
+  /**
+   * Extra content rendered under each item, after what the component already
+   * shows there (options, return reason, bundle, stock transfer). Return
+   * `null` to add nothing to an item.
+   */
+  renderItemDetails?: (item: Item) => React.ReactNode
 }
 
 export type ResourceLineItemsProps = ComponentProps<typeof ResourceLineItems>
@@ -238,7 +244,15 @@ export type ResourceLineItemsProps = ComponentProps<typeof ResourceLineItems>
  * This component renders a list of line items taking care of showing the right informations and structure depending of provided line item type.
  */
 export const ResourceLineItems = withSkeletonTemplate<Props>(
-  ({ items, size = "normal", footer, editable = false, onChange, onSwap }) => {
+  ({
+    items,
+    size = "normal",
+    footer,
+    editable = false,
+    onChange,
+    onSwap,
+    renderItemDetails,
+  }) => {
     const { user } = useTokenProvider()
     const { t } = useTranslation()
 
@@ -491,6 +505,7 @@ export const ResourceLineItems = withSkeletonTemplate<Props>(
                         stockTransfer={lineItem.stockTransfer}
                       />
                     )}
+                    {renderItemDetails?.(lineItem)}
                     {isEditable(lineItem) && (
                       <Edit
                         item={lineItem}
