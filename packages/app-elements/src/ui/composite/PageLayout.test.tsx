@@ -54,4 +54,42 @@ describe("PageLayout", () => {
     )
     expect(getByText("TEST DATA")).toBeInTheDocument()
   })
+
+  describe("main landmark of a page with a sidebar", () => {
+    const page = (
+      <PageLayout title="Page title" sidebar={<div>Sidebar</div>}>
+        <div>Content...</div>
+      </PageLayout>
+    )
+
+    test("Should be the column beside the sidebar on a standalone page", () => {
+      const { getByRole } = render(page)
+      expect(getByRole("main")).toHaveTextContent("Content...")
+    })
+
+    test("Should be left to the dashboard, which provides its own", () => {
+      const { queryByRole, getByText } = render(
+        <MockTokenProvider
+          kind="integration"
+          appSlug="orders"
+          devMode
+          isInDashboard
+        >
+          {page}
+        </MockTokenProvider>,
+      )
+      expect(getByText("Content...")).toBeInTheDocument()
+      expect(queryByRole("main")).toBeNull()
+    })
+
+    test("Should not be rendered inside an overlay", () => {
+      const { queryByRole, getByText } = render(
+        <PageLayout title="Page title" sidebar={<div>Sidebar</div>} overlay>
+          <div>Content...</div>
+        </PageLayout>,
+      )
+      expect(getByText("Content...")).toBeInTheDocument()
+      expect(queryByRole("main")).toBeNull()
+    })
+  })
 })
