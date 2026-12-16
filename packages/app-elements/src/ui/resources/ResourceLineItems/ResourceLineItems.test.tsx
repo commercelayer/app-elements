@@ -463,6 +463,33 @@ describe("ResourceLineItems", () => {
 
   // how shipments and stock transfers render their line items: no price at all,
   // so the quantity is the only number the row can show
+  it("should render the details returned by `renderItemDetails` under each item", () => {
+    const { getByText, queryByText } = render(
+      <MockTokenProvider kind="integration" appSlug="shipments" devMode>
+        <CoreSdkProvider>
+          <ResourceLineItems
+            items={[
+              presetLineItems.stockLineItem,
+              presetLineItems.parcelLineItem,
+            ]}
+            renderItemDetails={(item) =>
+              item.type === "stock_line_items" ? (
+                <span>Details of {item.sku_code}</span>
+              ) : null
+            }
+          />
+        </CoreSdkProvider>
+      </MockTokenProvider>,
+    )
+
+    expect(
+      getByText(`Details of ${presetLineItems.stockLineItem.sku_code}`),
+    ).toBeInTheDocument()
+    expect(
+      queryByText(`Details of ${presetLineItems.parcelLineItem.sku_code}`),
+    ).toBeNull()
+  })
+
   it("should show the quantity when no item has a price", () => {
     const { getByText } = render(
       <MockTokenProvider kind="integration" appSlug="shipments" devMode>

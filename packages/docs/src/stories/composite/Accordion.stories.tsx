@@ -117,3 +117,18 @@ export const WithDropdown: StoryFn<typeof Accordion> = (args) => (
     </Accordion.Item>
   </Accordion>
 )
+
+/**
+ * With `collapsible={false}` an item is always open: its header is a plain
+ * heading, with no chevron. It can sit next to collapsible items.
+ */
+export const NonCollapsible: StoryFn<typeof Accordion> = (args) => (
+  <Accordion {...args}>
+    <Accordion.Item header="To pick" collapsible={false}>
+      <Content />
+    </Accordion.Item>
+    <Accordion.Item header="Arriving" collapsible={false}>
+      <Content />
+    </Accordion.Item>
+  </Accordion>
+)
