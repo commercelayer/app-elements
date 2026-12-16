@@ -91,7 +91,7 @@ Inside the Dashboard, App Elements and the Dashboard take care of:
 - **The URL.** The Dashboard's address bar follows the page open in the app, so reloading or sharing a link opens the same page.
 - **Links to other apps.** See [Cross-linking](#cross-linking).
 - **The layout.** The app drops its outer padding and the "test data" badge, which the Dashboard already shows. To adapt anything else, read `settings.isEmbedded` from [`useTokenProvider`](/docs/getting-started-token-provider--docs#settings).
-- **Drawers and modals.** The frame covers the whole window, under the Dashboard's header and sidebar. The app keeps its pages clear of them, and its drawers and modals cover the whole window, header and sidebar included, as in the built-in apps.
+- **Drawers and modals.** The frame covers the whole window, under the Dashboard's header and sidebar. The app keeps its pages clear of them, and its drawers and modals cover the whole window, header and sidebar included, as in the built-in apps. While one is open, the page behind it is hidden outside the content area, so what scrolled under the header and sidebar does not show over them.
 
 <span type="warning">
   If the app doesn't show up within 5 seconds, because it uses an older App Elements, its host refuses to be

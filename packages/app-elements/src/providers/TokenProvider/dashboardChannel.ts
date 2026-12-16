@@ -163,6 +163,8 @@ export function postToDashboard(message: AppMessage): boolean {
 let isOverlayOpen = false
 // it can arrive right after `init`, before the TokenProvider accepted it: applied on `connectToDashboard` then
 let lastLayout: { message: DashboardInsets; origin: string } | null = null
+// the insets the body is padded by: set only inside the Dashboard
+let appliedLayout: DashboardInsets | null = null
 
 /**
  * Tells the Dashboard that something covers the page (`Overlay`, `Modal`), so it raises the frame over its header
@@ -172,6 +174,16 @@ let lastLayout: { message: DashboardInsets; origin: string } | null = null
 export function setDashboardOverlay(open: boolean): void {
   isOverlayOpen = open
   postOverlay(open)
+  if (open) {
+    clipToContent()
+    return
+  }
+  // the Dashboard lowers the frame a few frames after this message: until the page scrolls again, the clip still fits
+  // and keeps the page off its header in the meantime
+  window.addEventListener("scroll", clipToContent, {
+    once: true,
+    passive: true,
+  })
 }
 
 function postOverlay(open: boolean): void {
@@ -183,12 +195,40 @@ function postOverlay(open: boolean): void {
  * transparent, so they show through around it. Fixed elements (drawers, modals, their backdrops) still cover the
  * whole window.
  */
-function applyLayout({ top, right, bottom, left }: DashboardInsets): void {
+function applyLayout(layout: DashboardInsets): void {
+  const { top, right, bottom, left } = layout
+  appliedLayout = layout
   document.body.style.padding = `${top}px ${right}px ${bottom}px ${left}px`
   // the height left for the content: what `Container` fills instead of `100vh`, which would scroll by the insets
   document.documentElement.style.setProperty(
     "--dashboard-content-height",
     `calc(100vh - ${top + bottom}px)`,
+  )
+  clipToContent()
+}
+
+/**
+ * While the frame is raised over the header and sidebar (`setDashboardOverlay`), whatever the page scrolled under them
+ * would show over them: the body is clipped to the content area, so they stay visible behind the backdrop. Drawers
+ * and modals are in the browser's top layer, which the body's clip does not reach. The page cannot scroll meanwhile
+ * (the body scroll lock), so the clip, in the body's own coordinates, holds until the page scrolls or the layout changes.
+ */
+function clipToContent(): void {
+  if (appliedLayout == null) return
+  if (!isOverlayOpen) {
+    document.body.style.removeProperty("clip-path")
+    return
+  }
+  const { top, right, bottom, left } = appliedLayout
+  const body = document.body.getBoundingClientRect()
+  const { clientWidth, clientHeight } = document.documentElement
+  const x1 = left - body.left
+  const y1 = top - body.top
+  const x2 = clientWidth - right - body.left
+  const y2 = clientHeight - bottom - body.top
+  document.body.style.setProperty(
+    "clip-path",
+    `polygon(${x1}px ${y1}px, ${x2}px ${y1}px, ${x2}px ${y2}px, ${x1}px ${y2}px)`,
   )
 }
 
@@ -251,7 +291,10 @@ export function resetDashboardChannel(): void {
   connection = null
   isOverlayOpen = false
   lastLayout = null
+  appliedLayout = null
   listeners.clear()
+  window.removeEventListener("scroll", clipToContent)
   document.body.style.padding = ""
+  document.body.style.removeProperty("clip-path")
   document.documentElement.style.removeProperty("--dashboard-content-height")
 }
