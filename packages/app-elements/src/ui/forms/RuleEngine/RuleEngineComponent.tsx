@@ -138,7 +138,7 @@ export function RuleEngine(props: RuleEngineProps): React.JSX.Element {
 // Same shape as the drag handle of the columns menu: a small rounded rectangle,
 // narrower than the circle button so the tabs bar keeps more room for the tabs.
 const headerButtonClassName =
-  "flex items-center justify-center shrink-0 w-6 h-7 rounded text-black outline-hidden hover:bg-gray-100 focus-visible:bg-gray-100"
+  "flex items-center justify-center shrink-0 w-6 h-7 rounded text-black hover:bg-gray-100 focus-visible:bg-gray-100"
 
 function RuleEditorComponent(props: RuleEngineProps): React.JSX.Element {
   const {

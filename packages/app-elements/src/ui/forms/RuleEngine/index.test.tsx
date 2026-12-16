@@ -435,4 +435,22 @@ describe("RuleEngine", () => {
       })
     })
   })
+
+  it("keeps the focus outline of the header buttons", () => {
+    const { container } = render(
+      <RuleEngine
+        schemaType="order-rules"
+        defaultValue={JSON.stringify({
+          rules: [{ name: "Sample Rule", actions: [], conditions: [] }],
+        })}
+      />,
+    )
+    const headerButtons = Array.from(
+      container.querySelectorAll("button.w-6.h-7"),
+    )
+    expect(headerButtons.length).toBeGreaterThan(0)
+    for (const button of headerButtons) {
+      expect(button).not.toHaveClass("outline-hidden")
+    }
+  })
 })
