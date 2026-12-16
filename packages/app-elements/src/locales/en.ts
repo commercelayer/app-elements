@@ -302,6 +302,7 @@ const en = {
     parcel_weight: "Weight",
     parcel_item: "{{count}} item",
     parcel_item_other: "{{count}} items",
+    remove_parcel: "Remove parcel",
     stock_transfer_cancelled: "Stock transfer cancelled",
     stock_transfer_cancelled_other: "Stock transfers cancelled",
     print_shipping_label: "Print shipping label",

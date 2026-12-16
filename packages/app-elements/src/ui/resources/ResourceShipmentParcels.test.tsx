@@ -46,6 +46,21 @@ describe("ResourceShipmentParcels", () => {
     expect(getByTestId("parcel-box-parcel-without-tracking-2")).toBeVisible()
   })
 
+  it("Should name the remove button of each parcel", () => {
+    const { getByTestId } = render(
+      <ResourceShipmentParcels
+        shipment={shipmentWithoutTracking}
+        onRemoveParcel={() => {}}
+      />,
+    )
+
+    const parcel = getByTestId("parcel-box-parcel-without-tracking-1")
+    const removeButton = within(parcel).getByRole("button", {
+      name: "common.remove_parcel",
+    })
+    expect(removeButton).toHaveAttribute("title", "common.remove_parcel")
+  })
+
   it("Should be rendered with a single parcel and a single tracking information", () => {
     const { getByTestId } = render(
       <ResourceShipmentParcels
