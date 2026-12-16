@@ -53,7 +53,7 @@ To open inside the Dashboard, the app needs:
 
 1. **App Elements `10.1.1` or later**, which adds the Dashboard connection. With `createApp` and `<TokenProvider>`, there is nothing else to write: the app connects to the Dashboard as soon as it loads.
 1. **An `https` URL.**
-1. **Hosting that lets the Dashboard show it in a frame.** Netlify and Vercel allow it by default. If your app sends a `Content-Security-Policy` with `frame-ancestors`, or an `X-Frame-Options` header, allow the Dashboard. A `frame-ancestors` directive takes precedence over `X-Frame-Options`.
+1. **Hosting that lets the Dashboard show it in a frame.** Netlify and Vercel allow it by default. If your app sends a `Content-Security-Policy` with `frame-ancestors`, add `https://dashboard.commercelayer.io` to it. If it sends `X-Frame-Options`, also send `frame-ancestors` with the Dashboard in it: `X-Frame-Options` cannot allow another site, and browsers ignore it when `frame-ancestors` is present.
 
 <Source
   language="toml"
