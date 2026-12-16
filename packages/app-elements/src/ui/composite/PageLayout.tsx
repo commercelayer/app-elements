@@ -133,6 +133,8 @@ export const PageLayout = withSkeletonTemplate<PageLayoutProps>(
     // a provider — a story, a test — as test data.
     const resolvedMode = mode ?? (accessToken !== "" ? tokenMode : undefined)
 
+    const MainColumn = getMainColumnTag(isInDashboard, overlay)
+
     const { overlayFooter, ...rest } =
       "overlayFooter" in props ? props : { ...props, overlayFooter: undefined }
 
@@ -172,7 +174,7 @@ export const PageLayout = withSkeletonTemplate<PageLayoutProps>(
           // sidebar out of the viewport. Stacked, the source order reads
           // children → sidebar, so the sidebar lands below the main content.
           <div className="grid lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-x-16 print:block mt-14">
-            <main>{children}</main>
+            <MainColumn>{children}</MainColumn>
             <aside>
               {/* The sidebar's box lives here rather than in each page: from `lg` up
                   — the width at which this grid splits in two — the column is a card,
@@ -223,3 +225,20 @@ export const PageLayout = withSkeletonTemplate<PageLayoutProps>(
 )
 
 PageLayout.displayName = "PageLayout"
+
+/**
+ * The column beside the sidebar is the page's `<main>` only when nothing else
+ * provides one. Inside the dashboard the shell wraps every app in its own
+ * `<main>`, and a page in an overlay sits in a dialog: a `<main>` in either
+ * place would be nested in another landmark, which a page must not have.
+ */
+function getMainColumnTag(
+  isInDashboard: boolean | undefined,
+  overlay: boolean,
+): "main" | "div" {
+  if (isInDashboard === true || overlay) {
+    return "div"
+  }
+
+  return "main"
+}
