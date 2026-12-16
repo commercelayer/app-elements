@@ -159,6 +159,11 @@ const it: typeof en = {
       required_field: "Campo richiesto",
     },
     generic_select_autocomplete_hint: "Digita per cercare più opzioni.",
+    rule_engine: {
+      rule_options: "Opzioni di {{rule}}",
+      add_rule: "Aggiungi regola",
+      json_editor: "Editor JSON",
+    },
     routes: {
       page_not_found: "Pagina non trovata",
       invalid_resource: "Risorsa {{resource}} non valida",

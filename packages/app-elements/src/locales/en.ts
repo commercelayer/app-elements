@@ -384,6 +384,11 @@ const en = {
       browse_files: "browse files",
       required_field: "Required field",
     },
+    rule_engine: {
+      rule_options: "Options for {{rule}}",
+      add_rule: "Add rule",
+      json_editor: "JSON editor",
+    },
     routes: {
       page_not_found: "Page not found",
       invalid_resource: "Invalid {{resource}}",
