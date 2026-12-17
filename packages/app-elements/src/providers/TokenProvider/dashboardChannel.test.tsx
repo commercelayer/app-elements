@@ -65,6 +65,7 @@ beforeEach(() => {
 })
 
 afterEach(() => {
+  vi.restoreAllMocks()
   resetDashboardChannel()
   Object.defineProperty(window, "parent", { value: window, configurable: true })
   vi.useRealTimers()
@@ -318,6 +319,39 @@ describe("layout and overlay", () => {
 
     unlockBodyScroll()
     expect(sent()).toEqual([overlay(true), overlay(false)])
+  })
+
+  test("hides the page under the header and sidebar while an overlay is open", () => {
+    connectToDashboard({ origin: dashboard, dashboardUrl, version: 1 })
+    sendFromDashboard(layout)
+    // the page scrolled by 300px: its body starts above the window
+    vi.spyOn(document.body, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(0, -300, 1024, 2000),
+    )
+    vi.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(
+      1024,
+    )
+    vi.spyOn(document.documentElement, "clientHeight", "get").mockReturnValue(
+      768,
+    )
+    expect(document.body.style.getPropertyValue("clip-path")).toBe("")
+
+    lockBodyScroll()
+    expect(document.body.style.getPropertyValue("clip-path")).toBe(
+      "polygon(220px 365px, 1024px 365px, 1024px 1068px, 220px 1068px)",
+    )
+
+    // the Dashboard lowers the frame later: the clip stays until the page scrolls
+    unlockBodyScroll()
+    expect(document.body.style.getPropertyValue("clip-path")).not.toBe("")
+    window.dispatchEvent(new Event("scroll"))
+    expect(document.body.style.getPropertyValue("clip-path")).toBe("")
+  })
+
+  test("leaves the page alone outside the Dashboard", () => {
+    lockBodyScroll()
+    expect(document.body.style.getPropertyValue("clip-path")).toBe("")
+    unlockBodyScroll()
   })
 
   test("reports an overlay already open when it connects", () => {
