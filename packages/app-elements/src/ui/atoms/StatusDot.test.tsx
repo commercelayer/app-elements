@@ -20,6 +20,15 @@ describe("StatusDot", () => {
   test("Should be rendered", () => {
     const { element } = setup({ variant: "success" })
     expect(element).toBeInTheDocument()
-    expect(element.className).toContain("bg-green")
+  })
+
+  // the light fills were below the 3:1 of a graphic on white (WCAG 1.4.11)
+  test.each([
+    ["success", "bg-green-700"],
+    ["warning", "bg-orange-800"],
+    ["danger", "bg-red-700"],
+  ] as const)("Should fill the %s dot with %s", (variant, fill) => {
+    const { element } = setup({ variant })
+    expect(element.classList).toContain(fill)
   })
 })
