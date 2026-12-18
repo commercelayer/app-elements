@@ -31,7 +31,7 @@ export function InputNumberRange({
           }}
         />
       </div>
-      <span className="text-gray-300">to</span>
+      <span className="text-gray-400">to</span>
       <div className="grow">
         <Input
           type="number"

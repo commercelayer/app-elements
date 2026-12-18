@@ -37,6 +37,13 @@ describe("Text", () => {
     expect(element.tagName).toBe("SPAN")
   })
 
+  // the "—" of an empty value is content: gray-300 was 1.87:1 on white (WCAG 1.4.3)
+  test("Should render the disabled variant in gray-400", () => {
+    const { element } = setup({ variant: "disabled" })
+    expect(element).toHaveClass("text-gray-400")
+    expect(element).not.toHaveClass("text-gray-300")
+  })
+
   test("Should be as div", () => {
     const { element } = setup({ tag: "div", variant: "success" })
     expect(element.tagName).toBe("DIV")

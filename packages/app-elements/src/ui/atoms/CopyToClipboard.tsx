@@ -100,7 +100,7 @@ export const CopyToClipboard: React.FC<CopyToClipboardProps> = ({
         onClick={() => {
           void handleCopy(value)
         }}
-        className="flex items-center text-xl cursor-pointer text-gray-500 hover:text-gray-300 relative"
+        className="flex items-center text-xl cursor-pointer text-gray-500 hover:text-gray-600 relative"
         data-testid="copy-value-button"
       >
         {!copied ? (
