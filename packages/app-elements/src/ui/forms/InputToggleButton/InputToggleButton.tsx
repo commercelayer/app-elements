@@ -27,7 +27,7 @@ function ToggleItem({
           "opacity-50 pointer-events-none touch-none": isDisabled,
           "focus-within:ring-0 focus-within:outline-solid focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary":
             !isDisabled,
-          "bg-gray-100 text-gray-500": isChecked !== true,
+          "bg-gray-100 text-gray-600": isChecked !== true,
           "bg-primary text-white": isChecked === true,
         },
       )}

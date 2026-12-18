@@ -65,7 +65,7 @@ function expectChecked(el: HTMLElement): void {
   expect(el.getElementsByTagName("input")[0]).toBeChecked()
 }
 function expectNotChecked(el: HTMLElement): void {
-  expect(el).toHaveClass("bg-gray-100 text-gray-500")
+  expect(el).toHaveClass("bg-gray-100 text-gray-600")
   expect(el.getElementsByTagName("input")[0]).not.toBeChecked()
 }
 function expectDisabled(el: HTMLElement): void {
