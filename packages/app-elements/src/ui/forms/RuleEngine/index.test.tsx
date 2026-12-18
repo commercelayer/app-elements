@@ -70,6 +70,37 @@ describe("RuleEngine", () => {
     )
   })
 
+  // Rendered without `I18NProvider`: `t()` yields the raw keys.
+  it("names the icon buttons of the header", () => {
+    const { getAllByRole, getByRole } = render(
+      <RuleEngine
+        schemaType="order-rules"
+        defaultValue={JSON.stringify({
+          rules: [
+            { name: "Rule for EUR", actions: [], conditions: [] },
+            { actions: [], conditions: [] },
+          ],
+        })}
+      />,
+    )
+
+    const ruleMenus = getAllByRole("button", {
+      name: "common.rule_engine.rule_options",
+    })
+    expect(ruleMenus).toHaveLength(2)
+    expect(ruleMenus[0]).toHaveAttribute("aria-haspopup", "menu")
+    expect(
+      getByRole("button", { name: "common.rule_engine.add_rule" }),
+    ).toBeVisible()
+
+    const editorToggle = getByRole("button", {
+      name: "common.rule_engine.json_editor",
+    })
+    expect(editorToggle).toHaveAttribute("aria-pressed", "false")
+    fireEvent.click(editorToggle)
+    expect(editorToggle).toHaveAttribute("aria-pressed", "true")
+  })
+
   describe("Action component", () => {
     it("renders percentage action with correct value", () => {
       const { container } = render(

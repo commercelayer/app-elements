@@ -10,6 +10,7 @@ import {
   useState,
 } from "react"
 import type { SetOptional } from "type-fest"
+import { t } from "#providers/i18n"
 import { useTokenProvider } from "#providers/TokenProvider/TokenProvider"
 import { Button } from "#ui/atoms/Button"
 import { Icon, type IconProps } from "#ui/atoms/Icon"
@@ -316,6 +317,9 @@ function RuleEditorComponent(props: RuleEngineProps): React.JSX.Element {
                           <button
                             type="button"
                             className={headerButtonClassName}
+                            aria-label={t("common.rule_engine.rule_options", {
+                              rule: label,
+                            })}
                           >
                             <Icon
                               name="dotsThreeVertical"
@@ -368,6 +372,7 @@ function RuleEditorComponent(props: RuleEngineProps): React.JSX.Element {
                 <button
                   type="button"
                   className={classNames(headerButtonClassName, "mx-4")}
+                  aria-label={t("common.rule_engine.add_rule")}
                   onClick={() => {
                     setPath(`rules.${value.rules?.length ?? 0}`, {
                       name: `Rule ${(value.rules?.length ?? 0) + 1}`,
@@ -386,6 +391,8 @@ function RuleEditorComponent(props: RuleEngineProps): React.JSX.Element {
               <button
                 type="button"
                 className={headerButtonClassName}
+                aria-label={t("common.rule_engine.json_editor")}
+                aria-pressed={editorVisible}
                 onClick={() => {
                   setEditorVisible(!editorVisible)
                 }}
