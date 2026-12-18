@@ -140,7 +140,7 @@ function StackCell({ label, children, size }: StackCellProps): JSX.Element {
         size={isSmall ? "small" : "regular"}
         tag="div"
         weight="semibold"
-        className={isEmpty ? "text-gray-300" : undefined}
+        className={isEmpty ? "text-gray-400" : undefined}
       >
         {isEmpty ? "\u2014" : children}
       </Text>

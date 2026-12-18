@@ -115,7 +115,7 @@ export const CodeBlock = withSkeletonTemplate<CodeBlockProps>(
                 >
                   <Icon
                     name={hideValue ? "eye" : "eyeSlash"}
-                    className="text-gray-500 hover:text-gray-300"
+                    className="text-gray-500 hover:text-gray-600"
                     size={20}
                   />
                 </button>

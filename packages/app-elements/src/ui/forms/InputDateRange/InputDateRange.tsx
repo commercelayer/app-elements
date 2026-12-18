@@ -123,7 +123,7 @@ export const InputDateRange = forwardRef<HTMLDivElement, InputDateRangeProps>(
             hint={fromHint}
             fixedPopper={fixedPopper}
           />
-          <div className="px-4 text-gray-300">
+          <div className="px-4 text-gray-400">
             {hasSingleLabels ? null : <ArrowRightIcon size={24} />}
           </div>
           <InputDate

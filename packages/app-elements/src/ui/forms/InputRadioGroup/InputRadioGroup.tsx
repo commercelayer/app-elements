@@ -120,7 +120,7 @@ export const InputRadioGroup = withSkeletonTemplate<Props>(
                       setSelectedValue(event.currentTarget.value)
                     }}
                     className={cn(
-                      "border border-gray-300 rounded-full w-[18px] h-[18px] text-primary focus:ring-primary",
+                      "border border-gray-400 rounded-full w-[18px] h-[18px] text-primary focus:ring-primary",
                       { hidden: !showInput },
                     )}
                   />
