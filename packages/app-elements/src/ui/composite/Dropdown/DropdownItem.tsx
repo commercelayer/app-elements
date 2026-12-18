@@ -87,7 +87,7 @@ export const DropdownItem = withSkeletonTemplate<DropdownItemProps>(
         className={cn(
           "w-[calc(100%-1rem)]  bg-white",
           getTextColorClassName(variant),
-          "py-1.5 pl-2.5 mx-2 text-sm font-medium flex items-center focus:outline-hidden!",
+          "py-1.5 pl-2.5 mx-2 text-sm font-medium flex items-center focus-ring-inset",
           {
             "pr-8": info == null,
             "min-w-[170px] pr-6": info != null,

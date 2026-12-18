@@ -269,6 +269,29 @@ describe("useResourceFilters with tableSettings", () => {
     ).toHaveLength(2)
   })
 
+  test("draws the focus ring inside the column items and their drag handles", async () => {
+    mockOrdersList()
+    const { getByText, getByRole } = renderPage()
+    await waitFor(() => {
+      expect(getByText("#1001")).toBeVisible()
+    })
+
+    fireEvent.click(
+      getByRole("button", { name: "common.table_settings.columns" }),
+    )
+    const menu = getByText("common.table_settings.edit_columns").parentElement
+    assertToBeDefined(menu)
+    const items = within(menu).getAllByRole("menuitemcheckbox")
+    const handles = within(menu).getAllByRole("button", {
+      name: "common.table_settings.reorder_column",
+    })
+    expect(handles.length).toBeGreaterThan(0)
+    for (const control of [...items, ...handles]) {
+      expect(control).toHaveClass("focus-ring-inset")
+      expect(control).not.toHaveClass("outline-hidden")
+    }
+  })
+
   test("right-aligns an amount only while the user's order leaves it last", async () => {
     const amountColumns: Array<ResourceTableColumn<"orders">> = [
       { header: "Order", cell: ({ resource }) => `#${resource.number}` },

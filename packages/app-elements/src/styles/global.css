@@ -198,6 +198,20 @@
   @apply rounded px-1.5 -mx-1.5;
 }
 
+/*
+  The focus ring drawn inside the control rather than around it, for one that
+  sits flush with something that would hide an outer ring: an item that fills
+  a menu row, a handle as tall as its row, with the next row painted over
+  anything past its edge. A background alone is not enough to tell the focus,
+  so this goes with it.
+*/
+@utility focus-ring-inset {
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+}
+
 @utility container {
   @media (width >= --theme(--breakpoint-md)) {
     max-width: none;

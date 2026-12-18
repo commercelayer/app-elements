@@ -276,7 +276,7 @@ function SortableColumnItem({
           // being moved, and for a keyboard user who lands here on Tab.
           "opacity-0 focus-visible:opacity-100",
           { "opacity-100!": isDragging },
-          "outline-hidden focus-visible:text-gray-800 focus-visible:bg-gray-100",
+          "focus-ring-inset focus-visible:text-gray-800 focus-visible:bg-gray-100",
         )}
       >
         <Icon name="dotsSixVertical" size={16} />

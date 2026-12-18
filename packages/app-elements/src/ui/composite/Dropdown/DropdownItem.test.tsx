@@ -94,4 +94,13 @@ describe("DropdownItem", () => {
     )
     expect(getByRole("menuitemradio", { name: "Newest first" })).toBeVisible()
   })
+
+  test("Should draw its focus ring inside the item, which fills the menu row", () => {
+    const { getByRole } = render(
+      <DropdownItem label="Edit item" onClick={mockedOnClick} />,
+    )
+    const item = getByRole("menuitem", { name: "Edit item" })
+    expect(item).toHaveClass("focus-ring-inset")
+    expect(item).not.toHaveClass("focus:outline-hidden!")
+  })
 })

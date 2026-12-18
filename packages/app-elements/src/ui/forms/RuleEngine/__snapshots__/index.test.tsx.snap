@@ -32,7 +32,7 @@ exports[`RuleEngine > renders empty without any error 1`] = `
               >
                 <button
                   aria-label="common.rule_engine.add_rule"
-                  class="flex items-center justify-center shrink-0 w-6 h-7 rounded text-black outline-hidden hover:bg-gray-100 focus-visible:bg-gray-100 mx-4"
+                  class="flex items-center justify-center shrink-0 w-6 h-7 rounded text-black hover:bg-gray-100 focus-visible:bg-gray-100 mx-4"
                   type="button"
                 >
                   <svg
@@ -57,7 +57,7 @@ exports[`RuleEngine > renders empty without any error 1`] = `
               <button
                 aria-label="common.rule_engine.json_editor"
                 aria-pressed="false"
-                class="flex items-center justify-center shrink-0 w-6 h-7 rounded text-black outline-hidden hover:bg-gray-100 focus-visible:bg-gray-100"
+                class="flex items-center justify-center shrink-0 w-6 h-7 rounded text-black hover:bg-gray-100 focus-visible:bg-gray-100"
                 type="button"
               >
                 <svg
