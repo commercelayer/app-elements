@@ -87,6 +87,19 @@ describe("CopyToClipboard click", () => {
       expect(navigator.clipboard.readText()).toBe(value)
     })
   })
+
+  // the light `green` was 1.83:1 on white, below the 3:1 of a graphic (WCAG 1.4.11)
+  test("Should confirm the copy with a dark green check", async () => {
+    const { container, getByTestId } = render(
+      <CopyToClipboard value="abc-123" />,
+    )
+
+    fireEvent.click(getByTestId("copy-value-button"))
+    await waitFor(() => {
+      expect(container.querySelector("svg.text-green-700")).not.toBeNull()
+    })
+    expect(container.querySelector("svg.text-green")).toBeNull()
+  })
 })
 
 describe("CopyToClipboard button", () => {

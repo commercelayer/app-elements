@@ -124,7 +124,7 @@ export const CopyToClipboard: React.FC<CopyToClipboardProps> = ({
                 repeatCount="1"
               />
             </CopyIcon>
-            <CheckIcon className="text-green opacity-0 absolute">
+            <CheckIcon className="text-green-700 opacity-0 absolute">
               <animate
                 attributeName="opacity"
                 values="0;1"

@@ -8,9 +8,9 @@ export interface StatusDotProps {
 }
 
 const variantCss: Record<DotVariant, string> = {
-  warning: "bg-orange",
-  danger: "bg-red",
-  success: "bg-green",
+  warning: "bg-orange-800",
+  danger: "bg-red-700",
+  success: "bg-green-700",
 }
 
 export function StatusDot({ variant, ...rest }: StatusDotProps): JSX.Element {
