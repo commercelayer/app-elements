@@ -27,8 +27,8 @@ importers:
         specifier: 3.1.0
         version: 3.1.0
       '@commercelayer/sdk':
-        specifier: 8.1.0
-        version: 8.1.0
+        specifier: 8.1.1
+        version: 8.1.1
       '@date-fns/tz':
         specifier: ^1.5.0
         version: 1.5.0
@@ -969,8 +969,8 @@ packages:
     resolution: {integrity: sha512-djgQ8GXelBeoESRPZbrtPnVw3M0QycDAjejvDguILoB0GHuz9lVlSYzFkbWPWDZ60720exsOoriHtwNDih8Zlg==}
     engines: {node: '>=20'}
 
-  '@commercelayer/sdk@8.1.0':
-    resolution: {integrity: sha512-m6i8yh0DBhNLbKpYY9xEem/8z80DHBFh6aoCDFsnX53XPKDRU4ObjtD47FeG8+RfwQcT4NyygyGgscFTkyGzVg==}
+  '@commercelayer/sdk@8.1.1':
+    resolution: {integrity: sha512-twTN6tzmELXL8tH6VWcC8UdcR1ZILbwoOx5L0DG3Ov/TCU0aWMl60zax27Kr9NQwZgVG8jRdHyiNlkzynDsYPA==}
     engines: {node: '>=20'}
 
   '@csstools/color-helpers@6.1.2':
@@ -5088,7 +5088,7 @@ snapshots:
 
   '@commercelayer/provisioning-sdk@3.1.0': {}
 
-  '@commercelayer/sdk@8.1.0': {}
+  '@commercelayer/sdk@8.1.1': {}
 
   '@csstools/color-helpers@6.1.2': {}
 
