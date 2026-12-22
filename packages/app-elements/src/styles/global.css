@@ -261,7 +261,17 @@
     -webkit-box-shadow: inset 0 0 0 1px var(--color-gray-200);
     -moz-box-shadow: inset 0 0 0 1px var(--color-gray-200);
   }
-  
+
+  /* iOS Safari zooms the page in when a field under 16px takes the focus */
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select,
+    [contenteditable] {
+      font-size: max(16px, 1em) !important;
+    }
+  }
+
   input:focus-visible:not(.no-focus),
   textarea:focus-visible,
   div[role="textbox"]:focus,
