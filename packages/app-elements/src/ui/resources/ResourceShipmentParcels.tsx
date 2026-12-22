@@ -26,6 +26,7 @@ import { StatusIcon } from "#ui/atoms/StatusIcon"
 import { Text } from "#ui/atoms/Text"
 import { CardDialog } from "#ui/composite/CardDialog"
 import { Modal } from "#ui/composite/Modal"
+import { ModalFooterButtons } from "#ui/composite/ModalFooterButtons"
 import { Input } from "#ui/forms/Input"
 import { FlexRow } from "#ui/internals/FlexRow"
 import { ResourceLineItems } from "./ResourceLineItems"
@@ -349,6 +350,7 @@ const AddTrackingNumberModal: FC<{
   parcel: ParcelResource
   onTrackingNumberUpdate: OnTrackingNumberUpdate
 }> = ({ parcel, onTrackingNumberUpdate }) => {
+  const { t } = useTranslation()
   const [show, setShow] = useState(false)
   const [isUpdating, setIsUpdating] = useState(false)
   const [trackingNumber, setTrackingNumber] = useState(
@@ -369,23 +371,39 @@ const AddTrackingNumberModal: FC<{
           />
         </Modal.Body>
         <Modal.Footer>
-          <Button
-            type="button"
-            variant="primary"
-            fullWidth
-            disabled={isUpdating}
-            onClick={async () => {
-              setIsUpdating(true)
-              try {
-                await onTrackingNumberUpdate(parcel.id, trackingNumber)
-              } finally {
+          <ModalFooterButtons>
+            <Button
+              type="button"
+              variant="secondary"
+              size="small"
+              disabled={isUpdating}
+              onClick={() => {
+                // drops what was typed, so the next opening starts from the
+                // saved tracking number
+                setTrackingNumber(parcel.tracking_number ?? "")
                 setShow(false)
-                setIsUpdating(false)
-              }
-            }}
-          >
-            Save
-          </Button>
+              }}
+            >
+              {t("common.cancel")}
+            </Button>
+            <Button
+              type="button"
+              variant="primary"
+              size="small"
+              disabled={isUpdating}
+              onClick={async () => {
+                setIsUpdating(true)
+                try {
+                  await onTrackingNumberUpdate(parcel.id, trackingNumber)
+                } finally {
+                  setShow(false)
+                  setIsUpdating(false)
+                }
+              }}
+            >
+              Save
+            </Button>
+          </ModalFooterButtons>
         </Modal.Footer>
       </Modal>
       <Button variant="link" onClick={() => setShow(true)}>
