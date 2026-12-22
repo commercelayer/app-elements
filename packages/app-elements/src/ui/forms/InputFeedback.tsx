@@ -19,13 +19,28 @@ export function InputFeedback({
 }: InputFeedbackProps): JSX.Element {
   const icons: Record<FeedbackVariant, JSX.Element> = {
     danger: (
-      <WarningCircleIcon size={20} weight="bold" data-testid="icon-danger" />
+      <WarningCircleIcon
+        size={20}
+        weight="bold"
+        className="shrink-0"
+        data-testid="icon-danger"
+      />
     ),
     success: (
-      <CheckCircleIcon size={20} weight="bold" data-testid="icon-success" />
+      <CheckCircleIcon
+        size={20}
+        weight="bold"
+        className="shrink-0"
+        data-testid="icon-success"
+      />
     ),
     warning: (
-      <WarningCircleIcon size={20} weight="bold" data-testid="icon-warning" />
+      <WarningCircleIcon
+        size={20}
+        weight="bold"
+        className="shrink-0"
+        data-testid="icon-warning"
+      />
     ),
   }
 
@@ -33,7 +48,7 @@ export function InputFeedback({
     <div
       className={cn([
         className,
-        "flex items-center gap-1",
+        "flex items-start gap-1",
         {
           "text-red-700": variant === "danger",
           "text-green-700": variant === "success",
