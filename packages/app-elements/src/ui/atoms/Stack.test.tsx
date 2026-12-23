@@ -128,6 +128,6 @@ describe("StackCell", () => {
     )
 
     expect(container.textContent).toBe("Apply to\u2014")
-    expect(container.querySelector(".text-gray-300")).not.toBeNull()
+    expect(container.querySelector(".text-gray-400")).not.toBeNull()
   })
 })

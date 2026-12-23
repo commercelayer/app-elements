@@ -49,4 +49,14 @@ describe("Badge", () => {
       expect(element).toHaveClass("text-white", fill)
     },
   )
+
+  // text-brand on bg-brand-50 was 4.44:1, below 4.5:1 (WCAG 1.4.3)
+  test("Should render brand with brand-500 text on its light fill", () => {
+    const { element } = setup({
+      id: "my-badge",
+      children: "New",
+      variant: "brand",
+    })
+    expect(element).toHaveClass("text-brand-500", "bg-brand-50")
+  })
 })

@@ -70,7 +70,7 @@ export const InputCheckbox = forwardRef<HTMLInputElement, InputCheckboxProps>(
         data-testid="checkbox-input"
         className={cn(
           "w-5 h-5 text-primary focus:ring-primary",
-          "border! border-solid! border-gray-300! rounded-sm",
+          "border! border-solid! border-gray-400! rounded-sm",
           "[box-shadow:none]! checked:border-primary!",
           { "cursor-pointer": rest.disabled !== true },
           getFeedbackStyle(feedback),

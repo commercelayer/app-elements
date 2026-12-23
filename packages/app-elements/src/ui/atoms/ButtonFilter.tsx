@@ -76,7 +76,7 @@ function ButtonFilter({
   return (
     <div
       className={cn(
-        "flex flex-nowrap text-xs text-gray-500 transition duration-300 ease-in-out",
+        "flex flex-nowrap text-xs text-gray-600 transition duration-300 ease-in-out",
         "hover:bg-gray-200 bg-gray-100 rounded",
         className,
       )}

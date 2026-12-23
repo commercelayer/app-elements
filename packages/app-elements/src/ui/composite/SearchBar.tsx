@@ -158,7 +158,7 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(
           )}
           <input
             className={cn(
-              "rounded-[8px] font-medium text-xs w-full pr-11 transition placeholder:text-gray-400",
+              "rounded-[8px] font-medium text-xs w-full pr-11 transition placeholder:text-placeholder",
               "ring-0 outline-0",
               "focus:caret-primary focus:bg-white",
               {
@@ -166,9 +166,9 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(
                 "pl-11": !hideIcon,
                 "pl-4": hideIcon,
                 "bg-gray-100 border-0 shadow-none py-2": variant !== "outline", // default variant
-                "bg-white py-1.5 shadow-[inset_0_0_0_1px_rgb(229,229,229)]":
+                "bg-white py-1.5 shadow-[inset_0_0_0_1px_var(--color-gray-400)]":
                   variant === "outline", // outline variant with explicit inset box-shadow border
-                "animate-pulse bg-gray-50! placeholder:text-gray-50":
+                "animate-pulse bg-gray-50! placeholder:text-gray-50!":
                   isLoading === true,
               },
             )}

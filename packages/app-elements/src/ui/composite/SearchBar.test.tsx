@@ -99,6 +99,19 @@ describe("SearchBar", () => {
     expect(getByTestId("SearchBar-input")).not.toHaveClass("text-sm")
   })
 
+  // gray-400 on the gray-100 background was 4.12:1, below 4.5:1 (WCAG 1.4.3)
+  it("should use the placeholder color, and the gray-400 border in the outline variant", () => {
+    const { getByTestId, rerender } = render(<SearchBar onSearch={() => {}} />)
+    expect(getByTestId("SearchBar-input")).toHaveClass(
+      "placeholder:text-placeholder",
+    )
+
+    rerender(<SearchBar onSearch={() => {}} variant="outline" />)
+    expect(getByTestId("SearchBar-input")).toHaveClass(
+      "shadow-[inset_0_0_0_1px_var(--color-gray-400)]",
+    )
+  })
+
   it("should trigger onClear", () => {
     const handleClear = vi.fn()
     const { getByTestId, queryByTestId } = render(

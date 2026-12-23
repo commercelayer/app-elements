@@ -13,6 +13,14 @@ describe("ButtonFilter", () => {
     expect(container).toBeVisible()
   })
 
+  // gray-500 on the gray-100 background was 4.47:1, below 4.5:1 (WCAG 1.4.3)
+  test("Should use gray-600 text on its gray background", () => {
+    const { getByTestId } = render(<ButtonFilter label="Filter" />)
+    const wrapper = getByTestId("ButtonFilter-main").parentElement
+    expect(wrapper).toHaveClass("text-gray-600")
+    expect(wrapper).not.toHaveClass("text-gray-500")
+  })
+
   test("Should render only the main button", () => {
     const { getByTestId, queryByTestId } = render(
       <ButtonFilter

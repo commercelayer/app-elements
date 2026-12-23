@@ -109,7 +109,7 @@ const RelationshipRow: FC<{
             aria-hidden="true"
             className={cn("shrink-0", {
               "text-black": isOpen,
-              "text-gray-300": !isOpen,
+              "text-gray-400": !isOpen,
             })}
           />
           <Text

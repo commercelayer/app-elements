@@ -51,12 +51,15 @@
   --color-gray-100: #edeeee;
   --color-gray-200: #e5e5e5;
   --color-gray-300: #bbbebe;
-  --color-gray-400: #878888;
+  --color-gray-400: #707373;
   --color-gray-500: #686e6e;
   --color-gray-600: #404141;
   --color-gray-700: #343535;
   --color-gray-800: #282929;
   --color-gray-900: #1d1e1e;
+
+  /* placeholder text: 4.5:1 also on gray-100, where gray-400 and gray-500 are just below it */
+  --color-placeholder: #646a6a;
 
   --color-green-50: #f0fdf7;
   --color-green-100: #dbfdee;
@@ -257,9 +260,9 @@
   .form-input,
   .form-textarea {
     border: none;
-    box-shadow: inset 0 0 0 1px var(--color-gray-200);
-    -webkit-box-shadow: inset 0 0 0 1px var(--color-gray-200);
-    -moz-box-shadow: inset 0 0 0 1px var(--color-gray-200);
+    box-shadow: inset 0 0 0 1px var(--color-gray-400);
+    -webkit-box-shadow: inset 0 0 0 1px var(--color-gray-400);
+    -moz-box-shadow: inset 0 0 0 1px var(--color-gray-400);
   }
 
   /* iOS Safari zooms the page in when a field under 16px takes the focus */
