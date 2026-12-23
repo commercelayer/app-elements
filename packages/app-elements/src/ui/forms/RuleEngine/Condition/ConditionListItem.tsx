@@ -1,8 +1,8 @@
 import { isEmpty } from "lodash-es"
-import React from "react"
+import type React from "react"
 import { Icon } from "#ui/atoms/Icon"
 import { Text } from "#ui/atoms/Text"
-import { Dropdown, DropdownDivider, DropdownItem } from "#ui/composite/Dropdown"
+import { Dropdown, DropdownItem } from "#ui/composite/Dropdown"
 import { InputResourcePath } from "../InputResourcePath"
 import { ListItemContainer } from "../layout/ListItemContainer"
 import { ConditionOptions } from "../Options"
@@ -30,13 +30,14 @@ export function ConditionListItem({
     optionsConfig.conditions,
   )
 
-  const dropdownItems: React.ReactNode[][] = []
+  const dropdownItems: React.ReactNode[] = []
 
   if (nestingLevel < 2) {
-    dropdownItems[0] ??= []
-    dropdownItems[0].push(
+    dropdownItems.push(
       <DropdownItem
+        key="nest"
         label="Nest conditions"
+        icon="treeView"
         onClick={() => {
           setPath(
             `${pathPrefix}.nested.conditions.${(item?.nested?.conditions ?? []).length}`,
@@ -48,10 +49,12 @@ export function ConditionListItem({
   }
 
   if (onDelete != null) {
-    dropdownItems[1] ??= []
-    dropdownItems[1].push(
+    dropdownItems.push(
       <DropdownItem
+        key="delete"
         label="Delete"
+        icon="trash"
+        variant="danger"
         onClick={() => {
           setPath(`${pathPrefix}`, null)
           setRenderOption(`${pathPrefix}`, null)
@@ -65,16 +68,7 @@ export function ConditionListItem({
     <div>
       <ListItemContainer
         pathPrefix={pathPrefix}
-        dropdownItems={dropdownItems.map((items, index, arr) => (
-          // biome-ignore lint/suspicious/noArrayIndexKey: Using index as key is acceptable here since items are static
-          <React.Fragment key={index}>
-            {items.map((item, itemIndex) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: Using index as key is acceptable here since items are static
-              <React.Fragment key={itemIndex}>{item}</React.Fragment>
-            ))}
-            {index < arr.length - 1 && <DropdownDivider />}
-          </React.Fragment>
-        ))}
+        dropdownItems={dropdownItems}
         options={
           !isEmpty(item?.field) &&
           !isEmpty(item?.matcher) && (

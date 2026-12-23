@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Button } from "#ui/atoms/Button"
 import { Icon } from "#ui/atoms/Icon"
-import { Dropdown, DropdownDivider, DropdownItem } from "#ui/composite/Dropdown"
+import { Dropdown, DropdownItem } from "#ui/composite/Dropdown"
 import { InputSelect, isSingleValueSelected } from "#ui/forms/InputSelect"
 import { useAvailableGroups } from "../Condition/hooks"
 import { useRuleEngine } from "../RuleEngineContext"
@@ -117,6 +117,7 @@ function AggregationsOption({
               dropdownItems={[
                 <DropdownItem
                   label="Add aggregation"
+                  icon="plusCircle"
                   key={`${key}-"add-aggregation"`}
                   onClick={() => {
                     setPath(
@@ -127,6 +128,7 @@ function AggregationsOption({
                 />,
                 <DropdownItem
                   label="Duplicate"
+                  icon="copy"
                   key={`${key}-"duplicate"`}
                   onClick={() => {
                     setPath(
@@ -135,9 +137,10 @@ function AggregationsOption({
                     )
                   }}
                 />,
-                <DropdownDivider key={`${key}-"divider"`} />,
                 <DropdownItem
                   label="Remove"
+                  icon="trash"
+                  variant="danger"
                   disabled={item.aggregations?.length === 1}
                   key={`${key}-"remove-aggregation"`}
                   onClick={() => {

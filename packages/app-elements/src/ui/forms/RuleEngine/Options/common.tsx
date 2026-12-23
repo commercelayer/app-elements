@@ -82,6 +82,8 @@ export function useOptionRow({
                     setPath(`${pathPrefix}.${optionName}`, null)
                   }}
                   label="Remove"
+                  icon="trash"
+                  variant="danger"
                   disabled={optionConfig?.required === true}
                 />,
               ]}

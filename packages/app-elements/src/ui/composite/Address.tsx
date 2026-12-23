@@ -234,6 +234,7 @@ export const Address = withSkeletonTemplate<AddressProps>(
                   <DropdownItem
                     icon="trash"
                     label={t("common.delete")}
+                    variant="danger"
                     onClick={onDelete}
                   />
                 </>

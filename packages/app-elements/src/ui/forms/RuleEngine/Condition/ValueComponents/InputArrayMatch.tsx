@@ -4,7 +4,7 @@ import { Hr } from "#ui/atoms/Hr"
 import { Icon } from "#ui/atoms/Icon"
 import { Spacer } from "#ui/atoms/Spacer"
 import { Text } from "#ui/atoms/Text"
-import { Dropdown, DropdownDivider, DropdownItem } from "#ui/composite/Dropdown"
+import { Dropdown, DropdownItem } from "#ui/composite/Dropdown"
 import { InputSelect, isMultiValueSelected } from "#ui/forms/InputSelect"
 import { OptionRow } from "../../layout/OptionRow"
 import { useRuleEngine } from "../../RuleEngineContext"
@@ -164,13 +164,10 @@ function InputArrayMatchItem({
                   setPath(`${pathPrefix}.${initialMatcher}`, null)
                 }}
                 label={arrayMatcherDictionary[key].label}
+                icon="arrowsLeftRight"
                 key={key}
               />
             )),
-            <DropdownDivider
-              key="divider"
-              hidden={remainingKeys.length === 0}
-            />,
             <DropdownItem
               key="remove"
               disabled={
@@ -181,6 +178,8 @@ function InputArrayMatchItem({
                 setPath(`${pathPrefix}.${initialMatcher}`, null)
               }}
               label="Remove"
+              icon="trash"
+              variant="danger"
             />,
           ]}
           dropdownLabel={
