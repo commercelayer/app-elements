@@ -88,7 +88,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             <Text
               size="small"
               weight="medium"
-              className="suffix shrink-0 border-l-0! border-y border-r h-[44px] border-gray-400 -left-[4px] pl-2 pr-3 flex items-center bg-white relative rounded-e"
+              className="suffix shrink-0 border-l-0! border-y border-r h-[44px] border-gray-400 -ml-[4px] pl-2 pr-3 flex items-center bg-white relative rounded-e"
             >
               {suffix}
             </Text>

@@ -425,7 +425,7 @@ function RuleEditorComponent(props: RuleEngineProps): React.JSX.Element {
                         }}
                         value={selectedRule?.conditions_logic ?? "all"}
                         className={classNames(
-                          "pl-4 pr-8 py-2 font-bold focus:ring-0 focus:outline-hidden appearance-none bg-gray-50 border border-gray-200 rounded-md text-sm leading-4",
+                          "pl-4 pr-8 py-2 font-bold focus:ring-0 focus:outline-hidden appearance-none bg-gray-50 border border-gray-400 rounded-md text-sm leading-4",
                           "ml-1 mr-1.5",
                         )}
                       >

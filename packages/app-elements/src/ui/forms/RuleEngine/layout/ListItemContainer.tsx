@@ -25,7 +25,7 @@ export const ListItemContainer: React.FC<{
             {children}
 
             {/* Actions */}
-            <div className="border border-gray-200 rounded self-stretch flex">
+            <div className="border border-gray-400 rounded self-stretch flex">
               <button
                 type="button"
                 aria-label={t("common.rule_engine.options")}
@@ -39,7 +39,7 @@ export const ListItemContainer: React.FC<{
               </button>
               {dropdownItems != null && (
                 <Dropdown
-                  className="flex self-stretch border-gray-100 border-l"
+                  className="flex self-stretch border-gray-200 border-l"
                   dropdownLabel={
                     <button
                       type="button"

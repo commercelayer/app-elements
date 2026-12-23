@@ -45,7 +45,7 @@ export function Condition({
                 )
               }}
               defaultValue={conditionsLogin}
-              className="pl-4 pr-8 py-2 font-bold focus:ring-0 focus:outline-hidden appearance-none bg-gray-50 border border-gray-200 rounded-md text-sm leading-4"
+              className="pl-4 pr-8 py-2 font-bold focus:ring-0 focus:outline-hidden appearance-none bg-gray-50 border border-gray-400 rounded-md text-sm leading-4"
             >
               <option value="and">Nested in AND</option>
               <option value="or">Nested in OR</option>

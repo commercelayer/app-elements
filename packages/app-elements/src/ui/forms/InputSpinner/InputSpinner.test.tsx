@@ -16,6 +16,17 @@ describe("InputSpinner", () => {
     const inputEl = getByTestId("InputSpinner-input") as HTMLInputElement
     expect(inputEl.value).toBe("5")
   })
+
+  // the old #e6e7e7 border was below 3:1 (WCAG 1.4.11)
+  test("Should have the gray-400 border of the other fields", () => {
+    const { container } = render(
+      <InputSpinner defaultValue={0} onChange={() => {}} />,
+    )
+    const field = Array.from(container.querySelectorAll("div")).find((div) =>
+      div.classList.contains("w-[122px]"),
+    )
+    expect(field).toHaveClass("shadow-[0_0_0_1px_var(--color-gray-400)_inset]")
+  })
 })
 
 describe("InputSpinner manually updated", () => {

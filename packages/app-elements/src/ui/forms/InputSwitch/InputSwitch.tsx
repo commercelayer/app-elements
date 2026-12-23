@@ -47,7 +47,7 @@ export const InputSwitch = forwardRef<HTMLInputElement, InputSwitchProps>(
             />
             <span
               className={cn(
-                "w-[29px] h-[18px] flex items-center shrink-0 p-[2.5px] bg-gray-300 rounded-full duration-300 ease-in-out peer-checked:bg-primary after:w-[14px] after:h-[14px] after:bg-white after:rounded-full after:shadow-md after:duration-300 peer-checked:after:translate-x-[9.5px]",
+                "w-[29px] h-[18px] flex items-center shrink-0 p-[2.5px] bg-gray-400 rounded-full duration-300 ease-in-out peer-checked:bg-primary after:w-[14px] after:h-[14px] after:bg-white after:rounded-full after:shadow-md after:duration-300 peer-checked:after:translate-x-[9.5px]",
                 getFeedbackStyle(feedback),
               )}
             />
