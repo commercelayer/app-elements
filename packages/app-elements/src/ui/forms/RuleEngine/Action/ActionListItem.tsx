@@ -124,6 +124,8 @@ export function ActionListItem({
           onDelete != null ? (
             <DropdownItem
               label="Delete"
+              icon="trash"
+              variant="danger"
               onClick={() => {
                 setPath(`${pathPrefix}`, null)
                 setRenderOption(`${pathPrefix}`, null)

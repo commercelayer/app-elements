@@ -15,7 +15,7 @@ import { useTokenProvider } from "#providers/TokenProvider/TokenProvider"
 import { Button } from "#ui/atoms/Button"
 import { Icon, type IconProps } from "#ui/atoms/Icon"
 import { Tooltip } from "#ui/atoms/Tooltip"
-import { Dropdown, DropdownDivider, DropdownItem } from "#ui/composite/Dropdown"
+import { Dropdown, DropdownItem } from "#ui/composite/Dropdown"
 import { CodeEditor, type CodeEditorProps } from "#ui/forms/CodeEditor"
 import {
   InputWrapper,
@@ -341,8 +341,8 @@ function RuleEditorComponent(props: RuleEngineProps): React.JSX.Element {
                                 setSelectedRuleIndex(ruleIndex)
                               }}
                               label="Duplicate"
+                              icon="copy"
                             />
-                            <DropdownDivider />
                             <DropdownItem
                               disabled={rules.length === 1}
                               onClick={() => {
@@ -352,6 +352,8 @@ function RuleEditorComponent(props: RuleEngineProps): React.JSX.Element {
                                 }
                               }}
                               label="Delete"
+                              icon="trash"
+                              variant="danger"
                             />
                           </>
                         }
