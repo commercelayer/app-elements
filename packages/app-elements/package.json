@@ -48,7 +48,7 @@
   },
   "dependencies": {
     "@commercelayer/js-auth": "^8.0.2",
-    "@commercelayer/provisioning-sdk": "3.1.0",
+    "@commercelayer/provisioning-sdk": "https://pkg.pr.new/@commercelayer/provisioning-sdk@f364f31",
     "@commercelayer/sdk": "8.1.1",
     "@date-fns/tz": "^1.5.0",
     "@dnd-kit/core": "^6.3.1",
