@@ -348,7 +348,8 @@ export function getFeedbackCssInJs(
 
     default:
       return {
-        boxShadow: "inset 0 0 0 1px #E6E7E7",
+        // the same border as the other fields (`styles/global.css`)
+        boxShadow: "inset 0 0 0 1px var(--color-gray-400)",
         "&:focus-within": {
           boxShadow: "inset 0 0 0 2px #101111",
         },

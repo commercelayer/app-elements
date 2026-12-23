@@ -36,4 +36,14 @@ describe("Input", () => {
     fireEvent.change(element, { target: { value: "I love Commerce Layer" } })
     expect(element.value).toBe("I love Commerce Layer")
   })
+
+  // the suffix continues the input: same border, and no rounded corner where they meet
+  test("Should join the suffix to the input with the same border", () => {
+    const { getByTestId, getByText } = render(
+      <Input data-testid="my-input" suffix="%" />,
+    )
+    expect(getByTestId("my-input")).toHaveClass("rounded-e-none")
+    expect(getByText("%")).toHaveClass("border-gray-400")
+    expect(getByText("%")).not.toHaveClass("border-gray-200")
+  })
 })

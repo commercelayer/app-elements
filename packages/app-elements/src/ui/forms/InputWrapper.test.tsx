@@ -277,4 +277,11 @@ describe("feedback border", () => {
       )
     },
   )
+
+  // react-select fields: below 3:1 with the old #E6E7E7 (WCAG 1.4.11)
+  test("Should give a select with no feedback the gray-400 border of the other fields", () => {
+    expect(getFeedbackCssInJs().boxShadow).toBe(
+      "inset 0 0 0 1px var(--color-gray-400)",
+    )
+  })
 })
