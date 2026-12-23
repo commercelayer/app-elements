@@ -540,7 +540,7 @@ function RuleTabLabel({
 
 function CardConnector({ children }: { children: string }): React.JSX.Element {
   return (
-    <div className="text-gray-500 flex items-center justify-center flex-col">
+    <div className="text-gray-600 flex items-center justify-center flex-col">
       <div className="h-6 w-[2px] bg-gray-200" />
       <span className="font-bold my-1 bg-gray-200 px-3 relative uppercase rounded h-[25px] items-center flex text-sm">
         {children}
