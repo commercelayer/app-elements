@@ -58,6 +58,9 @@
   --color-gray-800: #282929;
   --color-gray-900: #1d1e1e;
 
+  /* placeholder text: 4.5:1 also on gray-100, where gray-400 and gray-500 are just below it */
+  --color-placeholder: #646a6a;
+
   --color-green-50: #f0fdf7;
   --color-green-100: #dbfdee;
   --color-green-200: #b9f9dc;
