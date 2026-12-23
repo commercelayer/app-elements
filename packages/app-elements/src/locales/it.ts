@@ -70,6 +70,7 @@ const it: typeof en = {
     pagination_range: "{{first}}-{{last}} di {{total}}",
     previous_page: "Pagina precedente",
     next_page: "Pagina successiva",
+    pagination: "Paginazione",
     parcel_total: "Totale",
     parcel_weight: "Peso",
     parcel_item: "{{count}} prodotto",
@@ -163,6 +164,7 @@ const it: typeof en = {
       rule_options: "Opzioni di {{rule}}",
       add_rule: "Aggiungi regola",
       json_editor: "Editor JSON",
+      options: "Opzioni",
     },
     routes: {
       page_not_found: "Pagina non trovata",

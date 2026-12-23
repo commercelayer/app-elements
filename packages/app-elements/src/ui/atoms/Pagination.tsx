@@ -1,6 +1,7 @@
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react"
 import cn from "classnames"
 import type { JSX } from "react"
+import { t } from "#providers/i18n"
 import { makeSomeAdjacentPages } from "#utils/pagination"
 
 export interface PaginationProps {
@@ -57,7 +58,8 @@ function Pagination({
   }
 
   return (
-    <div
+    <nav
+      aria-label={t("common.pagination")}
       className={cn([
         "flex gap-2",
         className,
@@ -70,6 +72,7 @@ function Pagination({
       {currentPage > 1 ? (
         <PaginationButton
           data-testid="pagination-btn-back"
+          aria-label={t("common.previous_page")}
           onClick={() => {
             onChangePageRequest(currentPage - 1)
           }}
@@ -116,6 +119,7 @@ function Pagination({
       {currentPage < pageCount ? (
         <PaginationButton
           data-testid="pagination-btn-next"
+          aria-label={t("common.next_page")}
           onClick={() => {
             onChangePageRequest(currentPage + 1)
           }}
@@ -123,7 +127,7 @@ function Pagination({
           <CaretRightIcon />
         </PaginationButton>
       ) : null}
-    </div>
+    </nav>
   )
 }
 
@@ -140,6 +144,7 @@ function PaginationButton({
   return (
     <button
       {...props}
+      aria-current={getAriaCurrent(isActive)}
       className={cn([
         "text-sm rounded w-[46px] h-[38px] flex items-center justify-center transition ease-in duration-200 hover:bg-gray-50",
         {
@@ -152,6 +157,14 @@ function PaginationButton({
       {children}
     </button>
   )
+}
+
+/** The current page is announced as such, not only drawn with a black border. */
+function getAriaCurrent(isActive: boolean): "page" | undefined {
+  if (isActive) {
+    return "page"
+  }
+  return undefined
 }
 
 Pagination.displayName = "Pagination"
