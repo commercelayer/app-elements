@@ -91,6 +91,55 @@ export function hasBeenPurchased(shipment: Shipment): boolean {
   return shipment.purchase_started_at != null
 }
 
+export type ShipmentPurchaseStatus =
+  | "idle"
+  | "purchasing"
+  | "purchased"
+  | "failed"
+
+/**
+ * Where the label purchase of the `shipment` stands.
+ *
+ * A purchase runs in the background: `_purchase` sets `purchase_started_at`, and
+ * the outcome arrives later as `purchase_completed_at` or `purchase_failed_at`.
+ * A purchase can be retried, and those two keep the values of an earlier
+ * attempt, so an outcome counts only when it is later than the last start.
+ * @param shipment Shipment
+ */
+export function getShipmentPurchaseStatus(
+  shipment: Pick<
+    Shipment,
+    "purchase_started_at" | "purchase_completed_at" | "purchase_failed_at"
+  >,
+): ShipmentPurchaseStatus {
+  const startedAt = toTime(shipment.purchase_started_at)
+
+  if (startedAt == null) {
+    return "idle"
+  }
+
+  const completedAt = toTime(shipment.purchase_completed_at)
+  if (completedAt != null && completedAt >= startedAt) {
+    return "purchased"
+  }
+
+  const failedAt = toTime(shipment.purchase_failed_at)
+  if (failedAt != null && failedAt >= startedAt) {
+    return "failed"
+  }
+
+  return "purchasing"
+}
+
+function toTime(isoDate: string | null | undefined): number | null {
+  if (isoDate == null) {
+    return null
+  }
+
+  const time = new Date(isoDate).getTime()
+  return Number.isNaN(time) ? null : time
+}
+
 /**
  * @docs https://www.easypost.com/docs/api#tracking-detail-object
  */
