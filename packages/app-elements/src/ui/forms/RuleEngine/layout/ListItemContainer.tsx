@@ -1,5 +1,6 @@
 import { get } from "lodash-es"
 import type React from "react"
+import { t } from "#providers/i18n"
 import { Icon } from "#ui/atoms/Icon"
 import { Dropdown } from "#ui/composite/Dropdown"
 import { useRuleEngine } from "../RuleEngineContext"
@@ -27,6 +28,8 @@ export const ListItemContainer: React.FC<{
             <div className="border border-gray-200 rounded self-stretch flex">
               <button
                 type="button"
+                aria-label={t("common.rule_engine.options")}
+                aria-expanded={Boolean(isOpen)}
                 onClick={() => {
                   setRenderOption(`${openPrefix}`, !isOpen)
                 }}
@@ -40,6 +43,7 @@ export const ListItemContainer: React.FC<{
                   dropdownLabel={
                     <button
                       type="button"
+                      aria-label={t("common.more_actions")}
                       className="w-11 flex self-stretch justify-center items-center"
                     >
                       <Icon name="dotsThreeVertical" size={16} weight="bold" />

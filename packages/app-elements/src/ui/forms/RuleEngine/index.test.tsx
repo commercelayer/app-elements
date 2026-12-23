@@ -362,6 +362,36 @@ describe("RuleEngine", () => {
       })
     })
 
+    // Rendered without `I18NProvider`: `t()` yields the raw keys.
+    it("names the expand and menu buttons of a condition row", async () => {
+      const { findByRole, getByRole } = render(
+        <RuleEngine
+          schemaType="order-rules"
+          defaultValue={JSON.stringify({
+            rules: [
+              {
+                name: "Test Rule",
+                actions: [],
+                conditions: [
+                  { field: "order.currency_code", matcher: "eq", value: "USD" },
+                ],
+              },
+            ],
+          })}
+        />,
+      )
+
+      const expand = await findByRole("button", {
+        name: "common.rule_engine.options",
+      })
+      expect(expand).toHaveAttribute("aria-expanded", "true")
+      fireEvent.click(expand)
+      expect(expand).toHaveAttribute("aria-expanded", "false")
+      expect(
+        getByRole("button", { name: "common.more_actions" }),
+      ).toHaveAttribute("aria-haspopup", "menu")
+    })
+
     it("renders condition with a number value", async () => {
       const { container } = render(
         <RuleEngine

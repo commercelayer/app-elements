@@ -298,6 +298,7 @@ const en = {
     pagination_range: "{{first}}-{{last}} of {{total}}",
     previous_page: "Previous page",
     next_page: "Next page",
+    pagination: "Pagination",
     parcel_total: "Total",
     parcel_weight: "Weight",
     parcel_item: "{{count}} item",
@@ -388,6 +389,7 @@ const en = {
       rule_options: "Options for {{rule}}",
       add_rule: "Add rule",
       json_editor: "JSON editor",
+      options: "Options",
     },
     routes: {
       page_not_found: "Page not found",
