@@ -16,8 +16,8 @@ export function Hint({
   ...rest
 }: HintProps): JSX.Element {
   return (
-    <div className={cn("flex gap-1 items-center", className)} {...rest}>
-      {icon != null && <Icon name={icon} size={20} />}
+    <div className={cn("flex gap-1 items-start", className)} {...rest}>
+      {icon != null && <Icon name={icon} size={20} className="shrink-0" />}
       <div className="text-xs text-gray-500">{children}</div>
     </div>
   )

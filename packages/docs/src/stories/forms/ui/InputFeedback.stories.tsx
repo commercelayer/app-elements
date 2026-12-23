@@ -27,3 +27,11 @@ Warning.args = {
   variant: "warning",
   message: `Please check your app configuration`,
 }
+
+/** A message that wraps keeps the icon on its first line. */
+export const LongMessage = Template.bind({})
+LongMessage.args = {
+  variant: "warning",
+  message:
+    "The integration has the admin role: it can export all data, change payment and market settings, manage webhooks, and cancel or refund orders.",
+}

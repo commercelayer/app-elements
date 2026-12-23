@@ -24,3 +24,11 @@ WithIcon.args = {
   ),
   icon: "lightbulbFilament",
 }
+
+/** A text that wraps keeps the icon on its first line. */
+export const WithIconAndLongText = Template.bind({})
+WithIconAndLongText.args = {
+  children:
+    "Admin can also export all data, change payment and market settings, manage webhooks, and cancel or refund orders. Choose Operations unless this integration needs one of these actions.",
+  icon: "warning",
+}
