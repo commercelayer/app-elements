@@ -42,8 +42,11 @@ export type ModalProps = {
   onClose: () => void
   /** Modal content */
   children: React.ReactNode
-  /** Max width preset */
-  size?: "large" | "medium" | "small" | "x-small"
+  /**
+   * Max width preset. `full` fills the viewport but for a small margin, with a fixed
+   * height and the body scrolling inside it: for wide content, such as plans side by side.
+   */
+  size?: "full" | "large" | "medium" | "small" | "x-small"
   /**
    * Fixed height of the modal, as any CSS length (e.g. `clamp(480px, 70vh, 760px)`),
    * with the body scrolling inside it. For content that changes while the modal
@@ -177,8 +180,8 @@ const ModalRoot = (
   )
 
   const contentClassName = cn(
-    "bg-white rounded shadow-xl",
-    "max-h-[min(90vh,800px)] flex flex-col",
+    "bg-white rounded shadow-xl flex flex-col",
+    size === "full" ? "h-[calc(100dvh-2rem)]" : "max-h-[min(90vh,800px)]",
   )
 
   const content = (
@@ -249,6 +252,7 @@ const ModalRoot = (
           tabIndex={-1}
           className={cn(
             "relative z-70 w-full outline-none",
+            size === "full" && "max-w-300",
             size === "large" && "max-w-155 md:w-155",
             size === "medium" && "max-w-125 md:w-125",
             size === "small" && "max-w-105 md:w-105",

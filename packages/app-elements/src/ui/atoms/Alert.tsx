@@ -18,13 +18,24 @@ export interface AlertProps {
    * `"default"` — so pass it only to force the other rendering.
    */
   surface?: "default" | "modal"
+  /**
+   * Whether the status icon shows. Turn it off for a banner, where the title says the
+   * status and the color is enough.
+   * @default true
+   */
+  icon?: boolean
   children: React.ReactNode
 }
 
 /**
  * Alerts are visual representations used to communicate a state that affects the page or the interactive element.
  */
-export const Alert: React.FC<AlertProps> = ({ children, status, surface }) => {
+export const Alert: React.FC<AlertProps> = ({
+  children,
+  status,
+  surface,
+  icon = true,
+}) => {
   const Icon = icons[status]
   // the hook runs unconditionally; the prop only wins afterwards
   const inferredSurface = useSurfaceVariant()
@@ -44,8 +55,8 @@ export const Alert: React.FC<AlertProps> = ({ children, status, surface }) => {
       })}
     >
       <div className="flex gap-3">
-        <Icon className="shrink-0" focusable={false} size={24} />
-        <div>{children}</div>
+        {icon && <Icon className="shrink-0" focusable={false} size={24} />}
+        <div className="flex-1 min-w-0">{children}</div>
       </div>
     </div>
   )

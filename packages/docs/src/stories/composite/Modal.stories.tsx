@@ -124,6 +124,29 @@ export const Medium: StoryFn = () => {
 }
 
 /**
+ * Modal with the `full` size: the viewport but for a small margin, up to 1200px wide,
+ * with a fixed height. For wide content, such as plans side by side.
+ */
+export const Full: StoryFn = () => {
+  const [show, setShow] = useState(false)
+
+  const handleClose = () => setShow(false)
+  const handleShow = () => setShow(true)
+
+  return (
+    <div>
+      <Button onClick={handleShow}>Open modal</Button>
+      <Modal size="full" show={show} onClose={handleClose}>
+        <Modal.Header>Full modal</Modal.Header>
+        <Modal.Body>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        </Modal.Body>
+      </Modal>
+    </div>
+  )
+}
+
+/**
  * Modal that can be dismissed by clicking the backdrop or pressing Esc.
  */
 export const Dismissible: StoryFn = () => {

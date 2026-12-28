@@ -14,6 +14,16 @@ describe("Alert", () => {
     expect(alert.querySelector("svg")).toBeVisible()
   })
 
+  test("Should hide the icon with `icon={false}`", () => {
+    const { getByRole } = render(
+      <Alert status="info" icon={false}>
+        Self-Service ends on 9 Jan 2027
+      </Alert>,
+    )
+
+    expect(getByRole("alert").querySelector("svg")).toBeNull()
+  })
+
   test("Should infer the modal surface when rendered inside a Modal", () => {
     const { getByRole } = render(
       <Modal show onClose={() => {}}>

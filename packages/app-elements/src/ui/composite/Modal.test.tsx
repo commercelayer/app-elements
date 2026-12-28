@@ -75,6 +75,18 @@ describe("Modal", () => {
     ).toBe("500px")
   })
 
+  test("Should fill the viewport with the `full` size", () => {
+    const { getByTestId } = render(
+      <Modal show onClose={vi.fn()} size="full">
+        <Modal.Body>Plans</Modal.Body>
+      </Modal>,
+    )
+    expect(getByTestId("modal")).toHaveClass("max-w-300")
+    const content = getByTestId("modal").firstElementChild as HTMLElement
+    expect(content).toHaveClass("h-[calc(100dvh-2rem)]")
+    expect(content).not.toHaveClass("max-h-[min(90vh,800px)]")
+  })
+
   test("Should move focus to the modal panel on open, not to the close button", () => {
     const { closeButton, getByTestId } = setup()
 
