@@ -107,6 +107,7 @@ export const iconMapping = {
   playCircle: phosphor.PlayCircleIcon,
   plus: phosphor.PlusIcon,
   plusCircle: phosphor.PlusCircleIcon,
+  power: phosphor.PowerIcon,
   presentationChart: phosphor.PresentationChartIcon,
   printer: phosphor.PrinterIcon,
   pulse: phosphor.PulseIcon,

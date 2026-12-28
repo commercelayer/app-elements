@@ -103,4 +103,14 @@ describe("DropdownItem", () => {
     expect(item).toHaveClass("focus-ring-inset")
     expect(item).not.toHaveClass("focus:outline-hidden!")
   })
+
+  test("Should show a badge and read it after the label", () => {
+    const { getByRole, getByText } = render(
+      <DropdownItem label="ACME US" badge="Expired" onClick={mockedOnClick} />,
+    )
+    expect(getByText("Expired")).toBeVisible()
+    expect(getByRole("menuitem").getAttribute("aria-label")).toBe(
+      "ACME US, Expired",
+    )
+  })
 })

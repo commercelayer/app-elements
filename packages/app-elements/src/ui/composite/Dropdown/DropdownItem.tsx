@@ -1,5 +1,6 @@
 import cn from "classnames"
 import { type FC, useMemo } from "react"
+import { Badge } from "#ui/atoms/Badge"
 import { Icon, type IconProps } from "#ui/atoms/Icon/Icon"
 import { withSkeletonTemplate } from "#ui/atoms/SkeletonTemplate"
 import { enforceAllowedTags } from "#utils/htmltags"
@@ -9,6 +10,11 @@ export type DropdownItemVariant = "danger"
 export type DropdownItemProps = React.HTMLAttributes<HTMLElement> & {
   label: string
   info?: string
+  /**
+   * A grey badge at the end of the item, for a state of what it points to, such as
+   * "Expired". It is read after the label by assistive technologies.
+   */
+  badge?: string
   icon?: IconProps["name"] | "keep-space"
   /**
    * Makes the item checkable. `true` shows a check mark in the icon slot,
@@ -47,6 +53,7 @@ export const DropdownItem = withSkeletonTemplate<DropdownItemProps>(
   ({
     label,
     info,
+    badge,
     icon: iconProp,
     checked,
     variant,
@@ -89,8 +96,8 @@ export const DropdownItem = withSkeletonTemplate<DropdownItemProps>(
           getTextColorClassName(variant),
           "py-1.5 pl-2.5 mx-2 text-sm font-medium flex items-center focus-ring-inset",
           {
-            "pr-8": info == null,
-            "min-w-[170px] pr-6": info != null,
+            "pr-8": info == null && badge == null,
+            "min-w-[170px] pr-6": info != null || badge != null,
           },
           className,
           {
@@ -102,7 +109,7 @@ export const DropdownItem = withSkeletonTemplate<DropdownItemProps>(
             "opacity-50 pointer-events-none": isDisabled,
           },
         )}
-        aria-label={label}
+        aria-label={badge != null ? `${label}, ${badge}` : label}
       >
         {icon != null ? (
           <div className="mr-2">
@@ -124,6 +131,15 @@ export const DropdownItem = withSkeletonTemplate<DropdownItemProps>(
           <span className="ml-auto pl-1 text-xs text-gray-500 font-semibold group-hover:text-gray-600">
             {info}
           </span>
+        )}
+        {badge != null && (
+          <Badge
+            variant="secondary"
+            className={cn("shrink-0", info == null ? "ml-auto" : "ml-2")}
+            aria-hidden
+          >
+            {badge}
+          </Badge>
         )}
       </JsxTag>
     )

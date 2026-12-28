@@ -130,6 +130,26 @@ WithInfo.args = {
 }
 
 /**
+ * A `badge` tells the state of what an item points to, such as an organization that expired.
+ */
+export const WithBadge = Template.bind({})
+WithBadge.args = {
+  menuWidth: "wide",
+  dropdownItems: (
+    <>
+      <DropdownItem label="ACME US" icon="check" badge="Expired" />
+      <DropdownItem
+        onClick={() => {}}
+        label="ACME Europe"
+        icon="keep-space"
+        badge="Expired"
+      />
+      <DropdownItem onClick={() => {}} label="Brezza" icon="keep-space" />
+    </>
+  ),
+}
+
+/**
  * Dropdown menu has a fixed maximum height. When content exceeds this height, it will be scrollable.
  **/
 export const WithScrollbar = Template.bind({})
