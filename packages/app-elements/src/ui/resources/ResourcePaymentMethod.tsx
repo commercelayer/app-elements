@@ -61,7 +61,7 @@ export const ResourcePaymentMethod: FC<ResourcePaymentMethodProps> = ({
   const details = getPaymentInstrumentDetails(resource)
   const { paymentMethodName } = details
 
-  const avatarSrc = getPaymentMethodLogoSrc(
+  const avatarSrc = paymentMethodLogoSrc(
     resource.payment_method?.payment_source_type ??
       resource.payment_source?.type,
   )
@@ -233,7 +233,7 @@ const paymentInstrumentType = z.object({
 /**
  * Retrieve the logo URL based on the payment source type.
  */
-export function getPaymentMethodLogoSrc(
+function paymentMethodLogoSrc(
   type?: PaymentMethod["payment_source_type"],
 ): string {
   const assetsUrl =
@@ -258,6 +258,12 @@ export function getPaymentMethodLogoSrc(
   }
   return logos[type] ?? defaultLogo
 }
+
+/**
+ * @deprecated `ResourcePaymentMethod` shows the logo, and no dashboard app needs
+ * the url on its own. It will be removed in a future major release.
+ */
+export const getPaymentMethodLogoSrc = paymentMethodLogoSrc
 
 /**
  * Extracts the payment method name from a customer payment source.
