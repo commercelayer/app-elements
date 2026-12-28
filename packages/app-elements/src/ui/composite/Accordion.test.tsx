@@ -116,4 +116,20 @@ describe("Accordion", () => {
     const chevron = getByRole("button", { name: "First" }).querySelector("svg")
     expect(chevron).toHaveAttribute("aria-hidden", "true")
   })
+
+  it("Should always show a non-collapsible item, with no button", () => {
+    const { getByText, getByRole, queryByRole } = render(
+      <Accordion headingLevel={4}>
+        <Accordion.Item header="To pick" collapsible={false}>
+          To pick content
+        </Accordion.Item>
+        <Accordion.Item header="Arriving">Arriving content</Accordion.Item>
+      </Accordion>,
+    )
+
+    expect(getByText("To pick content")).toBeVisible()
+    expect(getByRole("heading", { level: 4, name: "To pick" })).toBeVisible()
+    expect(queryByRole("button", { name: "To pick" })).toBeNull()
+    expect(getByRole("button", { name: "Arriving" })).toBeVisible()
+  })
 })

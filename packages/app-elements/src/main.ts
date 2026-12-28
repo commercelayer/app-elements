@@ -61,11 +61,13 @@ export {
   getAvatarSrcFromRate,
   getParcelTrackingDetail,
   getParcelTrackingDetails,
+  getShipmentPurchaseStatus,
   getShipmentRate,
   getShipmentRates,
   hasBeenPurchased,
   hasSingleTracking,
   type Rate,
+  type ShipmentPurchaseStatus,
   type TrackingDetail,
 } from "#helpers/tracking"
 export { orderTransactionIsAnAsyncCapture } from "#helpers/transactions"
@@ -143,6 +145,11 @@ export {
   CopyToClipboard,
   type CopyToClipboardProps,
 } from "#ui/atoms/CopyToClipboard"
+export {
+  DescriptionList,
+  type DescriptionListItem,
+  type DescriptionListProps,
+} from "#ui/atoms/DescriptionList"
 export { EmptyState, type EmptyStateProps } from "#ui/atoms/EmptyState"
 export { Grid, type GridProps } from "#ui/atoms/Grid"
 export { Hint, type HintProps } from "#ui/atoms/Hint"
@@ -484,6 +491,11 @@ export {
   useResourceTagsForm,
   useResourceTagsModal,
 } from "#ui/resources/ResourceTags"
+export {
+  getTrackableParcels,
+  ShipmentTrackingModal,
+  type ShipmentTrackingModalProps,
+} from "#ui/resources/ShipmentTrackingModal"
 export {
   type FiltersInstructions,
   type FormFullValues,

@@ -439,7 +439,8 @@ const CustomsInfo = withSkeletonTemplate<{ parcel: ParcelResource }>(
         !isEmpty(parcel.restriction_type) ||
         !isEmpty(parcel.restriction_comments) ||
         !isEmpty(parcel.customs_signer) ||
-        !isEmpty(parcel.customs_certify),
+        // a boolean: `isEmpty` is always true for it
+        parcel.customs_certify != null,
       [parcel],
     )
 
@@ -542,7 +543,7 @@ const CustomsInfo = withSkeletonTemplate<{ parcel: ParcelResource }>(
           </Spacer>
         )}
 
-        {!isEmpty(parcel.customs_certify) && (
+        {parcel.customs_certify != null && (
           <Spacer top="4">
             <FlexRow>
               <Text variant="info" wrap="nowrap">

@@ -45,6 +45,12 @@ export interface AccordionItemProps {
    * @default false
    */
   defaultOpen?: boolean
+  /**
+   * Set it to `false` for an item that is always open: its header is a plain
+   * heading, with no button and no chevron, and `defaultOpen` is ignored.
+   * @default true
+   */
+  collapsible?: boolean
 }
 
 const HeadingLevelContext = createContext<HeadingLevel>(3)
@@ -78,10 +84,39 @@ function Accordion({
 }
 
 function AccordionItem({
+  collapsible = true,
+  ...props
+}: AccordionItemProps): JSX.Element {
+  return collapsible ? (
+    <CollapsibleItem {...props} />
+  ) : (
+    <StaticItem {...props} />
+  )
+}
+
+const itemClassName =
+  "py-6 border-t border-dashed border-gray-200 first:border-t-0"
+
+function StaticItem({
+  header,
+  children,
+}: Omit<AccordionItemProps, "collapsible">): JSX.Element {
+  const headingLevel = useContext(HeadingLevelContext)
+  const Heading = `h${headingLevel}` as const
+
+  return (
+    <div className={itemClassName}>
+      <Heading className="block">{header}</Heading>
+      <div className="pt-4">{children}</div>
+    </div>
+  )
+}
+
+function CollapsibleItem({
   header,
   children,
   defaultOpen = false,
-}: AccordionItemProps): JSX.Element {
+}: Omit<AccordionItemProps, "collapsible">): JSX.Element {
   const [isOpen, setIsOpen] = useState(defaultOpen)
   // open and done animating: only then the content may overflow the item
   const [isSettled, setIsSettled] = useState(defaultOpen)
@@ -91,7 +126,7 @@ function AccordionItem({
   const contentId = `${id}-content`
 
   return (
-    <div className="py-6 border-t border-dashed border-gray-200 first:border-t-0">
+    <div className={itemClassName}>
       <Heading>
         <button
           type="button"
