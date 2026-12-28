@@ -168,7 +168,7 @@ const BoxedCTATemplate: StoryFn<typeof ListItem> = (args) => (
     <Text>
       Enable flexible price adjustments based on the quantities purchased.
     </Text>
-    <Button variant="secondary" size="small" alignItems="center">
+    <Button variant="secondary" size="small">
       <Icon name="plus" size={16} />
       Volume tier
     </Button>

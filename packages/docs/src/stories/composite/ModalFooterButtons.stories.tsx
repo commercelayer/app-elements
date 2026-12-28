@@ -79,7 +79,7 @@ Default.args = {}
 export const WithStartAction = Template.bind({})
 WithStartAction.args = {
   start: (
-    <Button variant="secondary" type="button" size="small" alignItems="center">
+    <Button variant="secondary" type="button" size="small">
       <Icon name="plus" /> Add another
     </Button>
   ),

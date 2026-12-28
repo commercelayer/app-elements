@@ -145,13 +145,12 @@ export const VariantSecondaryMini: StoryFn = () => (
         target="_blank"
         variant="secondary"
         size="mini"
-        alignItems="center"
       >
         <Icon name="plus" size={16} /> Rule
       </A>
     </Spacer>
     <Spacer top="4">
-      <Button variant="secondary" size="mini" alignItems="center">
+      <Button variant="secondary" size="mini">
         <Icon name="plus" size={16} /> Rule
       </Button>
     </Spacer>

@@ -24,9 +24,6 @@ import { worker } from "../../mocks/browser"
 import { marketsWithSearch } from "../../mocks/data/markets"
 
 const mockedOrder = presetResourceListItem.orderAwaitingApproval
-const navigate = (qs: string): void => {
-  alert(`New query string: ${qs}`)
-}
 
 const ToggleInstructions: React.FC<{
   instructions: FiltersInstructions
@@ -69,7 +66,7 @@ const ToggleInstructions: React.FC<{
  * - `render` — an object that contains details on which component to use to render the field in the filter form.
  *
  * <span title="Defaults and restricted values" type="info">
- * - Default values can be configured within the instructions by setting `sdk.defaultValue` property in the relative instruction item. In this way that specific filter predicate will be applied by default when no other value is provided.
+ * - Default options can be configured within the instructions by setting the `sdk.defaultOptions` property of an `options` instruction. That filter predicate is then applied by default when no other value is provided.
  * <br />
  * - When the `render` property includes a set of options, it means that the filter only accepts those values. Any other value will be ignored.
  * </span>
@@ -78,15 +75,17 @@ const ToggleInstructions: React.FC<{
  *
  * Once you have set the instructions array, you can pass it to the `useResourceFilters` hook.
  *
- * <span title="Where to mount the hook" type="info">
+ * <span title="What the dashboard apps render" type="info">
  * <br />
- * Usually you want to have the hook in two pages:
- * 1. A page that renders a form to allow the user to configure and interact with the active filters (`<FiltersForm />` component).
- * 1. A page that renders the resource list with the applied filters (`<FilteredList />` component). You can enhance the filtered list with a text search bar and filters navigation buttons (`<SearchWithNav />` component).
+ * Every list page in the dashboard apps renders three of the components the hook returns, on the same page:
+ * 1. `<FiltersBar />` — the search bar, the filters button and the active filters as removable pills.
+ * 1. `<FilteredTable />` — the resource table with the active filters applied (see `useResourceTable`).
+ * 1. `<FiltersDrawer />` — the filters form, opened by the button in the bar.
+ *
+ * See the List Imports and List Orders examples for whole pages built this way.
  * </span>
  *
- * Active filters state will persist as URL query string.
- * This allows to set filters in a `/filter-form` page and read them from a `/filtered-list` page.
+ * Active filters state persists as URL query string, so a filtered page can be refreshed or shared.
  *
  **/
 const setup: Meta = {
@@ -195,37 +194,6 @@ export const FilteredList: StoryFn = () => {
           }}
           query={{}}
           emptyState={<div>empty</div>}
-        />
-      </CoreSdkProvider>
-    </TokenProvider>
-  )
-}
-
-/**
- * The example below shows how to render a search bar with filters navigation buttons.
- * <span type="info">
- * While typing in the search bar, a debounced (500ms) `onUpdate` prop is triggered.
- * It can be used to update the query string in the URL with your routing library of choice.
- * Once `window.location.search` has been updated, it triggers a new API request to render a fresh `FilteredList`.
- * </span>
- **/
-export const SearchWithNav: StoryFn = () => {
-  const { SearchWithNav } = useResourceFilters({
-    instructions,
-  })
-
-  return (
-    <TokenProvider kind="integration" appSlug="orders" devMode>
-      <CoreSdkProvider>
-        <SearchWithNav
-          onFilterClick={(_qs, filterPredicate) => {
-            alert(`Filter ${filterPredicate ?? ""} button clicked`)
-          }}
-          onUpdate={(qs) => {
-            navigate(`?${qs}`)
-          }}
-          searchBarPlaceholder="Type to search..."
-          queryString="?name_eq=Ehi there&status_in=placed&status_in=approved&payment_status_eq=authorized&fulfillment_status_in=unfulfilled&timeFrom=2023-09-03T22%3A00%3A00.000Z&timePreset=custom&timeTo=2023-09-05T22%3A00%3A00.000Z"
         />
       </CoreSdkProvider>
     </TokenProvider>

@@ -74,7 +74,7 @@ export const Default: StoryFn = () => {
     <ResourceTable
       title="Orders"
       actionButton={
-        <Button variant="secondary" size="mini" alignItems="center">
+        <Button variant="secondary" size="mini">
           <Icon name="plus" /> Order
         </Button>
       }
@@ -365,7 +365,7 @@ export const OrdersMockup: StoryFn = () => {
     <ResourceTable
       title={() => "Orders"}
       actionButton={
-        <Button variant="primary" size="small" alignItems="center">
+        <Button variant="primary" size="small">
           <Icon name="plus" /> New order
         </Button>
       }

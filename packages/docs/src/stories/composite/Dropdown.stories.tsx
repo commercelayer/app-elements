@@ -415,7 +415,7 @@ export const WithinASection: StoryFn<typeof Dropdown> = (args) => {
 }
 WithinASection.args = {
   dropdownLabel: (
-    <Button variant="secondary" size="mini" alignItems="center">
+    <Button variant="secondary" size="mini">
       <Icon name="plus" />
       Add
     </Button>
