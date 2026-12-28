@@ -137,7 +137,7 @@ export const AsTableVariant: StoryFn = () => {
         { label: "TOTAL", align: "right" },
       ]}
       actionButton={
-        <Button variant="secondary" size="mini" alignItems="center">
+        <Button variant="secondary" size="mini">
           <Icon name="plus" /> Order
         </Button>
       }
@@ -176,7 +176,7 @@ export const AsTableWithEmptyList: StoryFn = () => {
         { label: "TOTAL", align: "right" },
       ]}
       actionButton={
-        <Button variant="secondary" size="mini" alignItems="center">
+        <Button variant="secondary" size="mini">
           <Icon name="plus" /> Order
         </Button>
       }
@@ -322,7 +322,7 @@ export const WithPaginationAsTable: StoryFn = () => {
           { label: "TOTAL", align: "right" },
         ]}
         actionButton={
-          <Button variant="secondary" size="mini" alignItems="center">
+          <Button variant="secondary" size="mini">
             <Icon name="plus" /> Order
           </Button>
         }

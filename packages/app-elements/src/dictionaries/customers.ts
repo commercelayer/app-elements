@@ -4,6 +4,11 @@ import type { DisplayStatus } from "./types"
 
 export interface CustomerDisplayStatus extends DisplayStatus {}
 
+/**
+ * @deprecated No dashboard app uses it since customers are listed in a table:
+ * use `getCustomerStatusName` for the status label. It will be removed in a
+ * future major release.
+ */
 export function getCustomerDisplayStatus(
   customerObj: Customer,
 ): CustomerDisplayStatus {

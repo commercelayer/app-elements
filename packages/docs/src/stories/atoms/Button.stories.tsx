@@ -43,7 +43,6 @@ export const SecondaryMini = Template.bind({})
 SecondaryMini.args = {
   size: "mini",
   variant: "secondary",
-  alignItems: "center",
   children: (
     <>
       <Icon name="plus" size={16} /> Rule

@@ -13,6 +13,11 @@ const variantCss: Record<DotVariant, string> = {
   success: "bg-green-700",
 }
 
+/**
+ * @deprecated No dashboard app uses it: a status is shown as a badge, with
+ * `ResourceStatusBadge` for a resource's display status or `Badge` otherwise.
+ * It will be removed in a future major release.
+ */
 export function StatusDot({ variant, ...rest }: StatusDotProps): JSX.Element {
   return (
     <div

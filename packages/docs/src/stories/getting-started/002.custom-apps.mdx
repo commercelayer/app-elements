@@ -6,10 +6,12 @@ import { Meta, Source } from '@storybook/addon-docs/blocks'
 
 All applications showcased on the Dashboard provide extensive customization options. You can enhance their functionality by adding new features, extending existing ones, and integrating with third-party APIs, among other possibilities.
 
-After you made your changes and thoroughly tested your custom app, you can seamlessly integrate it into the Dashboard, making it accessible to your entire team. Admins find every custom app in _Developers › Custom apps_, and the ones that open inside the Dashboard also in the _Apps_ menu of the sidebar. To make an app visible to the other members of your organization, the administrator enables it for each of them in the _Team_ section.
+After you made your changes and thoroughly tested your custom app, you can seamlessly integrate it into the Dashboard, making it accessible to your entire team. Admins find every custom app in _Developers › Custom apps_, and the ones that open inside the Dashboard also in the _Apps_ menu of the sidebar.
+
+To make an app available to the other members of your organization, an admin enables it in the _Team_ section: on a role, in the _Roles_ tab, for everyone with that role, or on a single user who has no role. Members then find the app in their sidebar, and it opens inside the Dashboard or in a new tab, as the admin chose.
 
 <img
-  alt="A new custom app called 'My Order APP' is visible in the Dashboard's 'custom apps' section."
+  alt="The Custom apps page in Developers lists three apps. The two that open inside the Dashboard are also in the Apps menu of the sidebar; the third opens in a new tab."
   src="dashboard-custom-apps.jpg"
   className='rounded'
   style={{ marginBottom: '24px' }}
@@ -29,16 +31,14 @@ Here is a step-by-step guide:
 1. Customize the applications to meet your specific requirements.
 1. Thoroughly test the applications on your local environment.
 1. Proceed to host and deploy your customized apps. This can be done swiftly using platforms like Netlify or Vercel.
-1. As a final step, add the app in the Dashboard, in _Developers › Custom apps_: its name, its type, its deployment URL and whether it [opens inside the Dashboard](#open-inside-the-dashboard). The type must match the kind of app you built (for example, _Orders_ for a customized Orders app), since it sets the app's permissions.
+1. As a final step, add the app in the Dashboard: in _Developers › Custom apps_, click _New custom app_ and fill in its _Name_, its _Type_, the _Destination URL_ where it is deployed, and whether it should [_Open inside the dashboard_](#open-inside-the-dashboard). The type must match the kind of app you built (for example, _Orders_ for a customized Orders app), since it sets the app's permissions.
 
-<div className='rounded' style={{ backgroundColor: '#f8f8f8', marginBottom: '24px', padding: '20px 0px 10px' }}>
-  <img
-    alt="The last step for a new custom app: name, type, deployment URL and whether it opens inside the Dashboard."
-    src="dashboard-new-custom-app.png"
-    className='rounded'
-    style={{ margin: '0 auto', maxWidth: '500px', width: '100%' }}
-    />
-</div>
+<img
+  alt="The New custom app form: Name, Type, Destination URL and the Open inside the dashboard checkbox, ticked by default."
+  src="dashboard-new-custom-app.jpg"
+  className='rounded'
+  style={{ display: 'block', margin: '0 auto 24px', maxWidth: '680px', width: '100%' }}
+  />
 
 <span type="warning">
   By default, all applications can run on each organization.

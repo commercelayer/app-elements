@@ -2,6 +2,7 @@ import "#styles/global.css"
 
 // Dictionaries
 export {
+  /** @deprecated Use `getCustomerStatusName` for the status label. */
   getCustomerDisplayStatus,
   getCustomerStatusName,
 } from "#dictionaries/customers"
@@ -189,6 +190,7 @@ export {
   type StackProps,
   type StackSize,
 } from "#ui/atoms/Stack"
+/** @deprecated Use `ResourceStatusBadge` or `Badge` instead. */
 export { StatusDot, type StatusDotProps } from "#ui/atoms/StatusDot"
 export { StatusIcon, type StatusIconProps } from "#ui/atoms/StatusIcon"
 export { Steps, type StepsProps } from "#ui/atoms/Steps"
@@ -469,6 +471,7 @@ export {
 } from "#ui/resources/ResourceOrderTimeline"
 export {
   getPaymentInstrumentDetails,
+  /** @deprecated `ResourcePaymentMethod` shows the logo. */
   getPaymentMethodLogoSrc,
   ResourcePaymentMethod,
   type ResourcePaymentMethodProps,
