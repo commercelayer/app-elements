@@ -1,6 +1,10 @@
 packages:
   # all packages in direct subdirs of packages/
   - 'packages/*'
+overrides:
+  semver@>=7.0.0 <7.8.6: ^7.8.6
+  minimatch@>=7.0.0 <11.0.8: ^11.0.8
+  glob@>=13.0.5 <14.0.6: ^14.0.6
 allowBuilds:
   esbuild: true
   msw: true
