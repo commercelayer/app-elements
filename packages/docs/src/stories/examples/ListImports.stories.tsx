@@ -1,5 +1,5 @@
 import type { Meta, StoryFn } from "@storybook/react-vite"
-import { useState } from "react"
+import { useStoryQueryString } from "src/components/useStoryQueryString"
 import { formatDate } from "#helpers/date"
 import { formatNumber } from "#helpers/numbers"
 import { formatResourceName } from "#helpers/resources"
@@ -25,9 +25,8 @@ import type { ResourceTableColumn } from "#ui/resources/useResourceTable"
  * instructions and the columns change.
  *
  * <span type="info">
- * Filters live in the url query string. This story keeps it in React state so
- * it works without a router: in an app, read it from your router and write it
- * back in `onUpdate`.
+ * Filters live in the url query string. In an app, read it from your router
+ * and write it back in `onUpdate`.
  * </span>
  */
 const setup: Meta = {
@@ -176,7 +175,7 @@ const columns: Array<ResourceTableColumn<"imports">> = [
 ]
 
 export const Default: StoryFn = () => {
-  const [queryString, setQueryString] = useState("")
+  const [queryString, setQueryString] = useStoryQueryString()
   const { FilteredTable, FiltersBar, FiltersDrawer, hasActiveFilter } =
     useResourceFilters({ instructions })
 
