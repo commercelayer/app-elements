@@ -4,6 +4,7 @@ import { useLocation, useRouter, useSearch } from "wouter"
 import { useTokenProvider } from "#providers/TokenProvider"
 import { postToDashboard } from "#providers/TokenProvider/dashboardChannel"
 import type { TokenProviderClAppSlug } from "#providers/TokenProvider/types"
+import { isMockedId } from "./mocks"
 
 type Layout = Record<TokenProviderClAppSlug, object | undefined>
 interface AppsConfig {
@@ -21,7 +22,8 @@ interface UseAppLinkingHook {
    * Navigate to internal app path, to different app (outside router base), or to an external URL.
    * Current path is saved in session storage to allow going back to it (when using `goBack`).
    * Inside the Dashboard's iframe, another app is opened by the Dashboard (`href` is its Dashboard URL).
-   * Returns `null` when no link can be shown, e.g. a custom app opened in a new tab linking to another app.
+   * Returns `null` when no link can be shown, e.g. a custom app opened in a new tab linking to another app,
+   * or a placeholder resource drawn as a skeleton while the real one loads.
    */
   navigateTo: (param: { app: TokenProviderClAppSlug; resourceId?: string }) => {
     href: string
@@ -74,6 +76,12 @@ export function useAppLinking(): UseAppLinkingHook {
 
   const navigateTo: UseAppLinkingHook["navigateTo"] = useCallback(
     ({ app, resourceId }) => {
+      if (resourceId != null && isMockedId(resourceId)) {
+        // A skeleton only blocks the pointer: a link would still be reachable
+        // with the keyboard, and open a resource that does not exist.
+        return null
+      }
+
       const path = resourceId != null ? `/list/${resourceId}` : `/list`
 
       const customInstruction =
