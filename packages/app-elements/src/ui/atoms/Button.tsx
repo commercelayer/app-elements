@@ -20,6 +20,7 @@ export function Button({
   disabled,
   fullWidth,
   size = "regular",
+  tone,
   variant = "primary",
   ...rest
 }: ButtonProps): JSX.Element {
@@ -33,6 +34,7 @@ export function Button({
           disabled,
           fullWidth,
           size,
+          tone,
           variant,
         }),
       )}

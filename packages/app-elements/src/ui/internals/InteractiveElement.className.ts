@@ -29,6 +29,11 @@ export interface InteractiveElementProps {
    */
   fullWidth?: boolean
   /**
+   * Set the _link color_: `subtle` is gray, for a way out that should not draw the eye. It only works when the `variant` prop is `link`.
+   * @default "primary"
+   */
+  tone?: "primary" | "subtle"
+  /**
    * Flex content alignment with a standard gap
    * @deprecated This prop is actually useless as we always have centered items inside buttons.
    */
@@ -44,6 +49,7 @@ export function getInteractiveElementClassName({
   disabled,
   fullWidth,
   size,
+  tone = "primary",
   variant,
 }: InteractiveElementProps) {
   /*
@@ -78,7 +84,9 @@ export function getInteractiveElementClassName({
       "opacity-50 pointer-events-none touch-none": disabled,
       "w-full": fullWidth === true && variant !== "link",
     },
-    getVariantCss(variant),
+    variant === "link" && tone === "subtle"
+      ? "font-medium text-gray-500 hover:text-gray-700 cursor-pointer"
+      : getVariantCss(variant),
   ])
 }
 

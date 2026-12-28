@@ -23,6 +23,29 @@ describe("Button", () => {
     expect(getByRole("button").className).toContain("text-primary")
   })
 
+  it("Should render as a gray link with the subtle tone", () => {
+    const { getByRole } = render(
+      <Button variant="link" tone="subtle">
+        Cancel subscription
+      </Button>,
+    )
+    const { className } = getByRole("button")
+    expect(className).toContain("text-gray-500")
+    expect(className).toContain("underline")
+    expect(className).not.toContain("text-primary")
+    expect(className).not.toContain("h-")
+  })
+
+  it("Should ignore the tone on a variant other than link", () => {
+    const { getByRole } = render(
+      <Button variant="secondary" tone="subtle">
+        click me
+      </Button>,
+    )
+    expect(getByRole("button").className).toContain("bg-white")
+    expect(getByRole("button").className).not.toContain("text-gray-500")
+  })
+
   it("Should render as secondary variant", () => {
     const { getByRole } = render(<Button variant="secondary">click me</Button>)
     expect(getByRole("button").className).toContain("bg-white")

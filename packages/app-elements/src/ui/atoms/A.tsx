@@ -23,6 +23,7 @@ export const A: React.FC<AProps> = ({
   fullWidth,
   href,
   size = "regular",
+  tone,
   variant = "link",
   ...rest
 }) => {
@@ -36,6 +37,7 @@ export const A: React.FC<AProps> = ({
           disabled,
           fullWidth,
           size,
+          tone,
           variant,
         }),
       )}

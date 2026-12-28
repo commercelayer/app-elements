@@ -70,6 +70,13 @@ export const Link: StoryFn = (_args) => (
   </div>
 )
 
+/** A link with the `subtle` tone is gray, for a way out that should not draw the eye, such as "Cancel subscription". */
+export const LinkSubtle: StoryFn = (_args) => (
+  <Button variant="link" tone="subtle">
+    Cancel subscription
+  </Button>
+)
+
 export const WithText: StoryFn = () => (
   <div>
     A <Button variant="link">button</Button> in between other text.
