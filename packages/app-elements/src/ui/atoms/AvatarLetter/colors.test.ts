@@ -1,4 +1,4 @@
-import { BG_COLORS, getWhiteContrastRatio } from "./colors"
+import { BG_COLORS, getInitialsColor, getWhiteContrastRatio } from "./colors"
 
 describe("getWhiteContrastRatio", () => {
   test("Should be 1 against white itself", () => {
@@ -20,13 +20,30 @@ describe("BG_COLORS", () => {
     expect(new Set(BG_COLORS).size).toBe(BG_COLORS.length)
   })
 
-  // Not an assertion that every colour is legible: three pastels are in the
-  // palette by choice and carry white initials at under 2.5:1. This only pins the
-  // majority, so a batch of new low-contrast colours does not slip in unnoticed.
+  // three pastels are in the palette by choice and get dark initials; this pins
+  // the majority, so a batch of new low-contrast colours does not slip in unnoticed
   test("Should keep most backgrounds able to carry white initials", () => {
     const readable = BG_COLORS.filter(
       (color) => getWhiteContrastRatio(color) >= 4.5,
     )
     expect(readable.length).toBeGreaterThanOrEqual(BG_COLORS.length - 3)
+  })
+})
+
+describe("getInitialsColor", () => {
+  test("Should give dark initials to the pastels that cannot carry white", () => {
+    expect(getInitialsColor("#FFCC80")).toBe("#282929")
+    expect(getInitialsColor("#9CB1FF")).toBe("#282929")
+    expect(getInitialsColor("#BBBEBE")).toBe("#282929")
+  })
+
+  test("Should keep white initials where white clears 4.5:1", () => {
+    const white = BG_COLORS.filter(
+      (color) => getInitialsColor(color) === "white",
+    )
+    expect(white.length).toBe(BG_COLORS.length - 3)
+    white.forEach((color) => {
+      expect(getWhiteContrastRatio(color)).toBeGreaterThanOrEqual(4.5)
+    })
   })
 })
