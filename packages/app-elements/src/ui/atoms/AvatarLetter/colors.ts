@@ -3,11 +3,9 @@ import { asUniqueArray } from "#utils/array"
 /**
  * The backgrounds an avatar picks from, deterministically, by the text it renders.
  *
- * The initials are always white, so a background's contrast against white decides
- * whether they can be read. Most of these clear 4.5:1; three pastels are kept
- * deliberately for variety and sit well below it — `#FFCC80` (1.5:1), `#9CB1FF`
- * (2.1:1), `#BBBEBE` (1.9:1) — where the initials read as a watermark rather than
- * as text.
+ * Most of these clear 4.5:1 against white and carry white initials. Three pastels
+ * are kept for variety and sit well below it — `#FFCC80` (1.5:1), `#9CB1FF`
+ * (2.1:1), `#BBBEBE` (1.9:1) — so `getInitialsColor` gives them dark initials.
  *
  * `getWhiteContrastRatio` measures it, if a new colour needs checking.
  */
@@ -66,4 +64,26 @@ export function getWhiteContrastRatio(backgroundColor: string): number {
 
   // white's own luminance is 1, so the ratio is `(1 + 0.05) / (L + 0.05)`
   return 1.05 / (relativeLuminance(hexToRgb(backgroundColor)) + 0.05)
+}
+
+/**
+ * The minimum contrast for text (WCAG 1.4.3).
+ */
+const MIN_TEXT_CONTRAST = 4.5
+
+/**
+ * `gray-800`: from 7.05:1 to 9.87:1 on the pastels that cannot carry white.
+ */
+const DARK_INITIALS_COLOR = "#282929"
+
+/**
+ * The colour of the initials on a background: white when it clears 4.5:1,
+ * `gray-800` otherwise.
+ */
+export function getInitialsColor(backgroundColor: string): string {
+  if (getWhiteContrastRatio(backgroundColor) >= MIN_TEXT_CONTRAST) {
+    return "white"
+  }
+
+  return DARK_INITIALS_COLOR
 }

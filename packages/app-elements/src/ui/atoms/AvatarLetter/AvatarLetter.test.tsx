@@ -33,4 +33,30 @@ describe("AvatarLetter", () => {
       "min-h-[36px]",
     )
   })
+
+  // "U" falls on `#FFCC80` and "Doe" on `#3963FF` (see `getDeterministicValue`)
+  it("renders dark initials on a pastel background.", () => {
+    const { getByText } = render(<AvatarLetter text="U" />)
+    expect(getByText("U")).toHaveStyle({
+      backgroundColor: "#FFCC80",
+      color: "#282929",
+    })
+  })
+
+  it("renders white initials on a dark background.", () => {
+    const { getByText } = render(<AvatarLetter text="Doe" />)
+    expect(getByText("DO")).toHaveStyle({
+      backgroundColor: "#3963FF",
+      color: "rgb(255, 255, 255)",
+    })
+  })
+
+  it("passes the initials color to `children`.", () => {
+    const { getByText } = render(
+      <AvatarLetter text="U">
+        {({ textColor }) => <span>{textColor}</span>}
+      </AvatarLetter>,
+    )
+    expect(getByText("#282929")).toBeInTheDocument()
+  })
 })
