@@ -3,13 +3,12 @@ import { asUniqueArray } from "#utils/array"
 /**
  * The backgrounds an avatar picks from, deterministically, by the text it renders.
  *
- * The initials are always white, so a background's contrast against white decides
- * whether they can be read. Most of these clear 4.5:1; three pastels are kept
- * deliberately for variety and sit well below it — `#FFCC80` (1.5:1), `#9CB1FF`
- * (2.1:1), `#BBBEBE` (1.9:1) — where the initials read as a watermark rather than
- * as text.
+ * The initials are white where white clears 4.5:1 against the background, and
+ * gray-800 (`#282929`) on the three pastels that white cannot be read on —
+ * `#FFCC80` (1.5:1), `#9CB1FF` (2.1:1), `#BBBEBE` (1.9:1) — so the initials stay
+ * readable on every background while keeping the palette's variety (#1427).
  *
- * `getWhiteContrastRatio` measures it, if a new colour needs checking.
+ * `getWhiteContrastRatio` measures a background's contrast against white.
  */
 export const BG_COLORS = asUniqueArray([
   "#FFCC80",

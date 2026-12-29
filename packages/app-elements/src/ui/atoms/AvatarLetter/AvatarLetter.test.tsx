@@ -1,5 +1,6 @@
 import { render } from "@testing-library/react"
 import { AvatarLetter } from "./AvatarLetter"
+import { getWhiteContrastRatio } from "./colors"
 
 describe("AvatarLetter", () => {
   it("when the `text` is composed of more than one word, it will use the initials from the first two words.", () => {
@@ -32,5 +33,47 @@ describe("AvatarLetter", () => {
       "min-w-[36px]",
       "min-h-[36px]",
     )
+  })
+
+  // #1427: white initials are unreadable on the three pastel backgrounds, so the
+  // component must switch to gray-800 there and keep white elsewhere.
+  it("uses gray-800 initials on the pastel backgrounds.", () => {
+    const cases: Array<[string, string]> = [
+      ["Ada Lovelace", "#FFCC80"],
+      ["Diana", "#9CB1FF"],
+      ["Alice", "#BBBEBE"],
+    ]
+    for (const [text, backgroundColor] of cases) {
+      let captured: { backgroundColor: string; textColor: string } | undefined
+      render(
+        <AvatarLetter text={text}>
+          {(values) => {
+            captured = values
+            return <span>{values.initials}</span>
+          }}
+        </AvatarLetter>,
+      )
+      expect(captured?.backgroundColor).toBe(backgroundColor)
+      expect(captured?.textColor).toBe("#282929")
+    }
+  })
+
+  it("keeps white initials where white clears 4.5:1.", () => {
+    let captured: { backgroundColor: string; textColor: string } | undefined
+    render(
+      <AvatarLetter text="Doe">
+        {(values) => {
+          captured = values
+          return <span>{values.initials}</span>
+        }}
+      </AvatarLetter>,
+    )
+    expect(getWhiteContrastRatio(captured!.backgroundColor)).toBeGreaterThanOrEqual(4.5)
+    expect(captured?.textColor).toBe("white")
+  })
+
+  it("applies the readable colour to the rendered initials.", () => {
+    const { getByText } = render(<AvatarLetter text="Ada Lovelace" />)
+    expect(getByText("AL")).toHaveStyle({ color: "#282929" })
   })
 })
