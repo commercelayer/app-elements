@@ -1,7 +1,7 @@
 import classNames from "classnames"
 import { type JSX, useMemo } from "react"
 import { getDeterministicValue, getInitials } from "#utils/text"
-import { BG_COLORS } from "./colors"
+import { getWhiteContrastRatio, BG_COLORS } from "./colors"
 
 export interface AvatarLetterProps {
   /**
@@ -44,9 +44,13 @@ export function AvatarLetter({
     () => getDeterministicValue(text, BG_COLORS) ?? "#FFFFFF",
     [text],
   )
-  // every colour in `BG_COLORS` clears 4.5:1 against white, so the initials are
-  // always white rather than picked per background
-  const textColor = "white"
+  // White initials only where white clears WCAG AA (4.5:1) against the background;
+  // on the three pastel backgrounds white is unreadable, so use gray-800 (#282929)
+  // there to keep the initials readable while preserving the palette (#1427).
+  const textColor = useMemo(
+    () => (getWhiteContrastRatio(backgroundColor) >= 4.5 ? "white" : "#282929"),
+    [backgroundColor],
+  )
 
   if (children != null) {
     return children({
@@ -62,7 +66,7 @@ export function AvatarLetter({
         className,
         "rounded-full",
         "flex items-center justify-center",
-        "font-bold text-white",
+        "font-bold",
         {
           // `min-*` as in `Avatar`: without it the circle is squashed when used
           // as a flex child next to text that wants the room. The initials shrink
@@ -75,6 +79,7 @@ export function AvatarLetter({
       )}
       style={{
         backgroundColor,
+        color: textColor,
         ...style,
       }}
       {...rest}
