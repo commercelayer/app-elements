@@ -1,11 +1,10 @@
 import cn from "classnames"
-import type { ComponentProps } from "react"
+import { type ComponentProps, useId } from "react"
 import { t } from "#providers/i18n"
 import { withSkeletonTemplate } from "#ui/atoms/SkeletonTemplate"
 import { ListItem } from "#ui/composite/ListItem"
 import { InputCheckbox, type InputCheckboxProps } from "#ui/forms/InputCheckbox"
 import { InputSpinner } from "#ui/forms/InputSpinner"
-import { getInnerText } from "#utils/children"
 
 export interface InputCheckboxGroupOption
   extends Pick<
@@ -66,6 +65,8 @@ export const InputCheckboxGroupItem = withSkeletonTemplate<Props>(
     icon,
     checkboxPosition = "left",
   }) => {
+    const contentId = useId()
+    const quantityLabelId = useId()
     return (
       // Ensure the alternating and hover backgrounds apply to the entire row, including the checkedElement section if present
       <div className="odd:bg-gray-50">
@@ -89,17 +90,19 @@ export const InputCheckboxGroupItem = withSkeletonTemplate<Props>(
               onChange(value)
             }}
           >
-            <div>{content}</div>
+            <div id={contentId}>{content}</div>
           </InputCheckbox>
 
           {quantity != null && (
             // positioned to sit above the stretched label
             <div className="relative">
+              <span id={quantityLabelId} hidden>
+                {t("common.quantity")}
+              </span>
               <InputSpinner
                 name={`${name}_quantity`}
-                aria-label={t("common.quantity_of", {
-                  item: getInnerText(content),
-                })}
+                // the name is "Quantity" followed by the text of the row content
+                aria-labelledby={`${quantityLabelId} ${contentId}`}
                 defaultValue={defaultQuantity}
                 min={quantity.min}
                 max={quantity.max}

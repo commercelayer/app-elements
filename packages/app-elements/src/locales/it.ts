@@ -80,7 +80,7 @@ const it: typeof en = {
     stock_transfer_cancelled: "Stock transfer cancellato",
     stock_transfer_cancelled_other: "Stock transfer cancellati",
     print_shipping_label: "Stampa etichetta di spedizione",
-    quantity_of: "Quantità di {{item}}",
+    quantity: "Quantità",
     reference: "Referenza",
     reference_origin: "Origine referenza",
     remove: "Rimuovi",
