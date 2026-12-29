@@ -96,6 +96,11 @@ export interface ResourceAddressFormFieldsProps {
    */
   showNameOrCompany?: boolean
   /**
+   * Label of the `company` field, for a form where it holds another kind of name, such as the full name of a person.
+   * @default "Company"
+   */
+  companyLabel?: string
+  /**
    * Optional setting to define if given `Address` `email` data is editable.
    * @default false
    */
@@ -117,6 +122,7 @@ export const ResourceAddressFormFields =
       showBillingInfo = false,
       showNotes = true,
       showNameOrCompany = false,
+      companyLabel,
       showEmail = false,
       menuPortalTarget,
     }) => {
@@ -149,7 +155,9 @@ export const ResourceAddressFormFields =
             <FieldRow columns="1">
               <HookedInput
                 name={`${namePrefix}company`}
-                label={t("resources.addresses.attributes.company")}
+                label={
+                  companyLabel ?? t("resources.addresses.attributes.company")
+                }
               />
             </FieldRow>
           )}
