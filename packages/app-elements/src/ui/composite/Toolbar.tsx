@@ -1,5 +1,6 @@
 import cn from "classnames"
 import type { JSX } from "react"
+import { t } from "#providers/i18n"
 import { Button, type ButtonProps } from "#ui/atoms/Button"
 import { Icon, type IconProps } from "#ui/atoms/Icon"
 import { withSkeletonTemplate } from "#ui/atoms/SkeletonTemplate"
@@ -23,6 +24,12 @@ export interface ToolbarItem {
    * accessible name. Has no effect on an item without both `icon` and `label`.
    */
   hideLabelOnMobile?: boolean
+  /**
+   * Names the button for assistive technologies. Needed when the item shows
+   * only its `icon`; an icon-only item with `dropdownItems` falls back to
+   * "More actions".
+   */
+  "aria-label"?: string
   /**
    * Dropdown items nested into current item.
    * If they are set, the current item will be rendered as a `Dropdown` that can be opened by clicking the `Button` configure using current item's props.
@@ -90,6 +97,7 @@ export const Toolbar = withSkeletonTemplate<ToolbarProps>(({ items }) => {
                 disabled={item.disabled}
                 onClick={handleClick}
                 className={item.className}
+                aria-label={getDropdownButtonLabel(item)}
                 data-testid="toolbar-dropdown-button"
               >
                 {item.icon != null && (
@@ -122,7 +130,7 @@ export const Toolbar = withSkeletonTemplate<ToolbarProps>(({ items }) => {
           // without its label the button keeps its height and `min-w-*`, so
           // dropping the horizontal padding is enough to make it square
           className={cn(item.className, { "max-md:px-0": isIconOnlyOnMobile })}
-          aria-label={isIconOnlyOnMobile ? item.label : undefined}
+          aria-label={getButtonLabel(item, isIconOnlyOnMobile)}
           data-testid="toolbar-button"
         >
           {item.icon != null && <Icon name={item.icon} size={16} />}
@@ -146,3 +154,34 @@ export const Toolbar = withSkeletonTemplate<ToolbarProps>(({ items }) => {
     </div>
   )
 })
+
+/**
+ * The accessible name of a button: the one set on the item, else the label
+ * when it is hidden on mobile.
+ */
+function getButtonLabel(
+  item: ToolbarItem,
+  isIconOnlyOnMobile: boolean,
+): string | undefined {
+  if (item["aria-label"] != null) {
+    return item["aria-label"]
+  }
+  if (isIconOnlyOnMobile) {
+    return item.label
+  }
+  return undefined
+}
+
+/**
+ * The accessible name of a dropdown trigger: the one set on the item, else
+ * "More actions" when the trigger shows no label.
+ */
+function getDropdownButtonLabel(item: ToolbarItem): string | undefined {
+  if (item["aria-label"] != null) {
+    return item["aria-label"]
+  }
+  if (item.label == null || item.label === "") {
+    return t("common.more_actions")
+  }
+  return undefined
+}

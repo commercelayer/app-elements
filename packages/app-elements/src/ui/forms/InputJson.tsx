@@ -13,6 +13,10 @@ export interface InputJsonProps<JsonType> extends InputWrapperBaseProps {
   onDataResetRequest: () => void
   errorMessageText?: string
   className?: string
+  /**
+   * Names the field for assistive technologies when it shows no `label`.
+   */
+  "aria-label"?: string
 }
 
 export function InputJson<JsonType extends object>({
@@ -25,6 +29,7 @@ export function InputJson<JsonType extends object>({
   label,
   feedback,
   hint,
+  "aria-label": ariaLabel,
   ...rest
 }: InputJsonProps<JsonType>): JSX.Element {
   const [value, setValue] = useState("")
@@ -68,6 +73,7 @@ export function InputJson<JsonType extends object>({
     >
       <textarea
         {...inputProps}
+        aria-label={ariaLabel}
         data-gramm="false"
         placeholder={preparePlaceholder(placeholder)}
         value={value}

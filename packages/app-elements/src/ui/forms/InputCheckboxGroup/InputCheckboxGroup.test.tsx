@@ -327,4 +327,18 @@ describe("InputCheckboxGroup without quantity", () => {
       { value: "BABYBIBXA19D9D000000XXXX", quantity: 5 },
     ])
   })
+
+  test("Should name each quantity input", () => {
+    const { getAllByRole } = render(
+      <InputCheckboxGroup
+        options={options}
+        onChange={() => {}}
+        defaultValues={[]}
+      />,
+    )
+    // translations are not loaded in tests: the name is the translation key
+    expect(
+      getAllByRole("spinbutton", { name: "common.quantity_of" }),
+    ).toHaveLength(options.length)
+  })
 })

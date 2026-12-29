@@ -1,9 +1,11 @@
 import cn from "classnames"
 import type { ComponentProps } from "react"
+import { t } from "#providers/i18n"
 import { withSkeletonTemplate } from "#ui/atoms/SkeletonTemplate"
 import { ListItem } from "#ui/composite/ListItem"
 import { InputCheckbox, type InputCheckboxProps } from "#ui/forms/InputCheckbox"
 import { InputSpinner } from "#ui/forms/InputSpinner"
+import { getInnerText } from "#utils/children"
 
 export interface InputCheckboxGroupOption
   extends Pick<
@@ -95,6 +97,9 @@ export const InputCheckboxGroupItem = withSkeletonTemplate<Props>(
             <div className="relative">
               <InputSpinner
                 name={`${name}_quantity`}
+                aria-label={t("common.quantity_of", {
+                  item: getInnerText(content),
+                })}
                 defaultValue={defaultQuantity}
                 min={quantity.min}
                 max={quantity.max}
