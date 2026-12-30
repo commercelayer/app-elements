@@ -29,8 +29,8 @@ importers:
         specifier: ^8.0.2
         version: 8.0.2
       '@commercelayer/provisioning-sdk':
-        specifier: https://pkg.pr.new/@commercelayer/provisioning-sdk@f364f31
-        version: https://pkg.pr.new/@commercelayer/provisioning-sdk@f364f31
+        specifier: https://pkg.pr.new/@commercelayer/provisioning-sdk@6b23407
+        version: https://pkg.pr.new/@commercelayer/provisioning-sdk@6b23407
       '@commercelayer/sdk':
         specifier: 8.1.1
         version: 8.1.1
@@ -982,8 +982,8 @@ packages:
     resolution: {integrity: sha512-xwQWXuYtW6PBehzJoeI8fgmSnE79xPR4yK/SrevZwBERG0xLaCDPsihw684Ri1m5PMbHH/k1AwqncXpyu45OiQ==}
     engines: {node: '>=20.0.0'}
 
-  '@commercelayer/provisioning-sdk@https://pkg.pr.new/@commercelayer/provisioning-sdk@f364f31':
-    resolution: {integrity: sha512-EI4yOGKLzjty05wMtfVDXZFsozaMCo6/RS6BUePinJEPWGh7KWSOR+W7qBXVkOcGLvO7FaazDBzFap7s15nPjg==, tarball: https://pkg.pr.new/@commercelayer/provisioning-sdk@f364f31}
+  '@commercelayer/provisioning-sdk@https://pkg.pr.new/@commercelayer/provisioning-sdk@6b23407':
+    resolution: {integrity: sha512-Y/f7tnPuBrlRcNW55cLYYmEtxH/YQhU4RqDHtaXCZjFHQA3cF60E/gemYfzz8G5AKyUBro2GVXxF5Q5WrnK7RA==, tarball: https://pkg.pr.new/@commercelayer/provisioning-sdk@6b23407}
     version: 3.1.1
     engines: {node: '>=20'}
 
@@ -5133,7 +5133,7 @@ snapshots:
 
   '@commercelayer/js-auth@8.0.2': {}
 
-  '@commercelayer/provisioning-sdk@https://pkg.pr.new/@commercelayer/provisioning-sdk@f364f31': {}
+  '@commercelayer/provisioning-sdk@https://pkg.pr.new/@commercelayer/provisioning-sdk@6b23407': {}
 
   '@commercelayer/sdk@8.1.1': {}
 
