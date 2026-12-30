@@ -113,7 +113,14 @@ export const InputRadioGroup = withSkeletonTemplate<Props>(
                     "flex gap-4 cursor-pointer h-full text-sm leading-5",
                     {
                       "rounded-md px-4 py-4": viewMode !== "simple",
+                      "rounded-sm": viewMode === "simple",
                       "items-center": ["list", "simple"].includes(viewMode),
+                      // the radio is only visually hidden, so the option shows where the focus is
+                      "has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-primary":
+                        !showInput,
+                      // inside the card, whose overflow would clip an outer ring
+                      "has-[input:focus-visible]:ring-inset":
+                        !showInput && viewMode !== "simple",
                     },
                   )}
                   data-testid="InputRadioGroup-item"
@@ -128,7 +135,8 @@ export const InputRadioGroup = withSkeletonTemplate<Props>(
                     }}
                     className={cn(
                       "border border-gray-300 rounded-full w-[18px] h-[18px] text-primary focus:ring-primary",
-                      { hidden: !showInput },
+                      // visually hidden but still a radio: it keeps the name, the focus and the arrow keys
+                      { "sr-only": !showInput },
                     )}
                   />
 
@@ -156,18 +164,6 @@ export const InputRadioGroup = withSkeletonTemplate<Props>(
                   "border-primary-500 border-2 p-[calc(theme(space.1)-1px)]!":
                     isSelected,
                 })}
-                tabIndex={showInput ? undefined : 0}
-                onKeyDown={
-                  showInput
-                    ? undefined
-                    : (event) => {
-                        if (event.code === "Enter" || event.code === "Space") {
-                          setSelectedValue(optionItem.value)
-                        }
-                      }
-                }
-                role="radio"
-                aria-checked={isSelected}
               >
                 {option}
               </Card>
