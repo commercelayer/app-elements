@@ -143,4 +143,46 @@ describe("InputRadioGroup", () => {
     )
     expect(getByRole("radiogroup", { name: "Shipping method" })).toBeVisible()
   })
+
+  test.each([true, false])(
+    "Should render one radio per option, named by its content, when showInput is %s",
+    (showInput) => {
+      const { getAllByRole } = render(
+        <InputRadioGroup
+          name="unique-name"
+          options={options}
+          showInput={showInput}
+          defaultValue="BASEBHAT000000FFFFFFXXXX"
+          onChange={() => {}}
+        />,
+      )
+      const radios = getAllByRole("radio")
+      expect(radios).toHaveLength(3)
+      radios.forEach((radio) => {
+        expect(radio.tagName).toBe("INPUT")
+        // no wrapper announces itself as a second radio around the native one
+        expect(radio.parentElement?.closest("[role=radio]")).toBeNull()
+      })
+      const checked = getAllByRole("radio", {
+        name: "Black Baseball Hat with White Logo",
+      })
+      expect(checked).toHaveLength(1)
+      expect(checked[0]).toBeChecked()
+    },
+  )
+
+  test("Should keep the radios focusable when showInput is false", () => {
+    const { getByRole } = render(
+      <InputRadioGroup
+        name="unique-name"
+        options={options}
+        showInput={false}
+        onChange={() => {}}
+      />,
+    )
+    const radio = getByRole("radio", { name: "Gray Baby Bib with Black Logo" })
+    expect(radio).not.toHaveClass("hidden")
+    radio.focus()
+    expect(radio).toHaveFocus()
+  })
 })
