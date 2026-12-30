@@ -160,3 +160,13 @@
 .react-datepicker__year-text--keyboard-selected:not([aria-disabled=true]):hover {
   background-color: #101111;
 }
+
+/*
+  Unavailable days: lighter and at regular weight, so they do not look like the
+  selectable ones (semibold, gray-500) by color alone.
+*/
+.react-datepicker__day[aria-disabled="true"] {
+  color: #bbbebe;
+  font-weight: 400;
+  cursor: default;
+}
