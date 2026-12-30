@@ -121,7 +121,7 @@ describe("Inputs built on InputWrapper", () => {
     },
     {
       name: "InputDate",
-      role: "textbox",
+      role: "combobox",
       render: (props) => (
         <InputDateComponent
           name="code"
