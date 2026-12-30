@@ -5,9 +5,12 @@ import {
   type FC,
   forwardRef,
   type JSX,
+  type KeyboardEvent,
   type ReactNode,
   useId,
+  useImperativeHandle,
   useMemo,
+  useRef,
 } from "react"
 import DatePicker from "react-datepicker"
 import { createPortal } from "react-dom"
@@ -125,6 +128,10 @@ export const InputDateComponent = forwardRef<DatePicker, InputDateProps>(
     },
     ref,
   ): JSX.Element => {
+    const pickerRef = useRef<DatePicker>(null)
+    // the forwarded ref still gets the picker; the component needs it too
+    useImperativeHandle(ref, () => pickerRef.current as DatePicker)
+
     const selectedDateInTimezone = useMemo(
       () => (value == null ? null : toPickerDate(value, timezone)),
       [value, timezone],
@@ -175,7 +182,10 @@ export const InputDateComponent = forwardRef<DatePicker, InputDateProps>(
             </span>
           )}
           <DatePicker
-            ref={ref}
+            ref={pickerRef}
+            onKeyDown={(event) => {
+              keepFocusOnEnter(event, pickerRef.current)
+            }}
             id={inputProps.id}
             name={name}
             ariaLabelledBy={labelledBy}
@@ -312,4 +322,23 @@ function detectDateTimeFormat(showTime: boolean): string {
   const timeFormat = ", h:mm aa"
 
   return `${dateFormat}${showTime ? timeFormat : ""}`
+}
+
+/**
+ * On Enter in the input, with the calendar open, `react-datepicker` blurs the
+ * input and leaves no element focused. The focus goes back to the input, as the
+ * library already does on Escape, without reopening the calendar.
+ */
+function keepFocusOnEnter(
+  event: KeyboardEvent<HTMLElement>,
+  picker: DatePicker | null,
+): void {
+  if (event.key !== "Enter" || picker == null || !picker.isCalendarOpen()) {
+    return
+  }
+  // after the library has handled the key: it blurs the input and closes the
+  // calendar right after this handler returns
+  setTimeout(() => {
+    picker.sendFocusBackToInput()
+  })
 }

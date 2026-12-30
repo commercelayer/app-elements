@@ -95,6 +95,40 @@ describe("InputDateComponent", () => {
     expect(setDate).toHaveBeenCalledWith("2022-01-05T00:00:00.000Z")
   })
 
+  test("Should keep the focus in the input after Enter", () => {
+    vi.setSystemTime(new Date(2027, 0, 1))
+    const { element } = setup({
+      id: "date-picker",
+      format: "dd/MM/yyyy",
+      onChange: () => {},
+    })
+    const input = element.getElementsByTagName("input")[0] as HTMLInputElement
+
+    act(() => {
+      input.focus()
+    })
+    expect(screen.getByRole("dialog")).toBeInTheDocument()
+
+    fireEvent.change(input, { target: { value: "15/01/2027" } })
+    fireEvent.keyDown(input, { key: "Enter" })
+    // Two separate flushes are needed, one is not enough:
+    // 1. runs the component's setTimeout, which calls the library's
+    //    `sendFocusBackToInput`. That method only does a `setState` and
+    //    schedules its own focus timer in the state callback, so the timer
+    //    does not exist yet while this first `act` runs.
+    act(() => {
+      vi.runAllTimers()
+    })
+    // 2. React has applied the state when the first `act` ended: this runs
+    //    the library's timer that moves the focus back to the input.
+    act(() => {
+      vi.runAllTimers()
+    })
+
+    expect(document.activeElement).toBe(input)
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+  })
+
   describe("with a timezone other than the browser's (UTC in tests)", () => {
     const pickDay = (
       element: HTMLElement,
