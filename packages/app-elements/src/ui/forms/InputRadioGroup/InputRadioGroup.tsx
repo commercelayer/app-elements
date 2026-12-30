@@ -134,7 +134,10 @@ export const InputRadioGroup = withSkeletonTemplate<Props>(
                       setSelectedValue(event.currentTarget.value)
                     }}
                     className={cn(
-                      "border border-gray-300 rounded-full w-[18px] h-[18px] text-primary focus:ring-primary",
+                      "border border-gray-300 rounded-full w-[18px] h-[18px] text-primary",
+                      // an outline around the circle: the global inset ring of inputs
+                      // vanishes on a checked radio, filled with the same color
+                      "no-focus focus:ring-0 focus:ring-offset-0 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-2",
                       // visually hidden but still a radio: it keeps the name, the focus and the arrow keys
                       { "sr-only": !showInput },
                     )}
