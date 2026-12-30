@@ -2,6 +2,7 @@ import cn from "classnames"
 import type React from "react"
 import type { ReactNode } from "react"
 import { withSkeletonTemplate } from "#ui/atoms/SkeletonTemplate"
+import { SectionTitleContext } from "#ui/internals/headingContext"
 import { useSurfaceVariant } from "#ui/internals/overlayContext"
 import { getInnerText } from "#utils/children"
 
@@ -104,7 +105,9 @@ export const Section = withSkeletonTemplate<SectionProps>(
             )}
           </header>
         )}
-        <div>{children}</div>
+        <SectionTitleContext.Provider value={title != null}>
+          <div>{children}</div>
+        </SectionTitleContext.Provider>
       </Tag>
     )
   },

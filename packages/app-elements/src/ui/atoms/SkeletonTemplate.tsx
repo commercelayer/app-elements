@@ -223,6 +223,7 @@ const SkeletonTemplate: SkeletonTemplateComponent<
     <div
       className="select-none pointer-events-none inline"
       style={{ opacity: show ? undefined : 0 }}
+      aria-busy="true"
     >
       {newChildren}
     </div>

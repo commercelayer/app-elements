@@ -1,5 +1,6 @@
 import cn from "classnames"
 import type { JSX, ReactNode } from "react"
+import { t } from "#providers/i18n"
 import { Section } from "#ui/atoms/Section"
 import { Skeleton, SkeletonItem } from "#ui/atoms/Skeleton"
 
@@ -40,11 +41,9 @@ function ListDetails({
 }: ListDetailsProps): JSX.Element {
   if (isLoading === true) {
     return (
-      <section aria-label="Loading ..." className={className}>
+      <section aria-label={t("common.loading")} className={className}>
         <Skeleton>
-          <h4 className="text-[18px] font-semibold mb-4">
-            <SkeletonItem className="h-7 w-32" />
-          </h4>
+          <SkeletonItem className="h-7 w-32 mb-4" />
           <div data-testid="details-list-loading-rows">
             {[...Array(loadingLines).keys()].map((_, idx) => (
               <SkeletonItem

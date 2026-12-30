@@ -1,5 +1,9 @@
 import cn from "classnames"
 import type { JSX, ReactNode } from "react"
+import {
+  type HeadingTag,
+  useNextHeadingTag,
+} from "#ui/internals/headingContext"
 import { Icon, type IconProps } from "./Icon"
 
 export interface EmptyStateProps {
@@ -11,6 +15,11 @@ export interface EmptyStateProps {
    * Small icon shown above the title.
    */
   icon?: IconProps["name"]
+  /**
+   * Heading tag of the title. By default it follows where the empty state sits:
+   * `h3` inside a `Section` with a title, `h2` otherwise.
+   */
+  titleTag?: HeadingTag
 }
 
 function EmptyState({
@@ -19,8 +28,12 @@ function EmptyState({
   action,
   icon,
   className,
+  titleTag,
   ...rest
 }: EmptyStateProps): JSX.Element {
+  // the hook runs unconditionally; the prop only wins afterwards
+  const nextHeadingTag = useNextHeadingTag()
+  const Title = titleTag ?? nextHeadingTag
   return (
     <div
       className={cn(
@@ -33,7 +46,7 @@ function EmptyState({
         {icon != null && (
           <Icon name={icon} size={32} className="text-gray-300 mb-4" />
         )}
-        <h4 className="text-black text-sm font-semibold">{title}</h4>
+        <Title className="text-black text-sm font-semibold">{title}</Title>
 
         {description != null ? (
           <div className="text-gray-500 text-[13px] text-balance mt-1 max-w-md">
