@@ -22,7 +22,12 @@ function Skeleton({
 }: SkeletonProps): JSX.Element {
   const [show] = useDelayShow(delayMs)
   return (
-    <div data-testid="skeleton" className="animate-pulse" {...rest}>
+    <div
+      data-testid="skeleton"
+      className="animate-pulse"
+      aria-busy="true"
+      {...rest}
+    >
       <div style={{ opacity: show ? 1 : 0 }}>{children}</div>
     </div>
   )

@@ -31,4 +31,14 @@ describe("ListDetails", () => {
     expect(queryByText(title)).not.toBeInTheDocument()
     expect(queryByTestId("details-list-rows")).not.toBeInTheDocument()
   })
+
+  it("Should not render an empty heading while loading", () => {
+    const { getByRole, queryByRole } = render(
+      <ListDetails title="This is a title" isLoading />,
+    )
+
+    expect(queryByRole("heading")).not.toBeInTheDocument()
+    // translations are not loaded in tests: the name is the translation key
+    expect(getByRole("region", { name: "common.loading" })).toBeInTheDocument()
+  })
 })

@@ -122,4 +122,20 @@ describe("SkeletonTemplate", () => {
       "bg-gray-50!",
     )
   })
+
+  test("Should be busy only while loading", () => {
+    const { container, rerender } = render(
+      <SkeletonTemplate isLoading>
+        <div>Element #1</div>
+      </SkeletonTemplate>,
+    )
+    expect(container.querySelector('[aria-busy="true"]')).not.toBeNull()
+
+    rerender(
+      <SkeletonTemplate isLoading={false}>
+        <div>Element #1</div>
+      </SkeletonTemplate>,
+    )
+    expect(container.querySelector('[aria-busy="true"]')).toBeNull()
+  })
 })

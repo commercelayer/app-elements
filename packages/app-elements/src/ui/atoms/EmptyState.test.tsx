@@ -1,5 +1,6 @@
 import { type RenderResult, render } from "@testing-library/react"
 import { EmptyState, type EmptyStateProps } from "./EmptyState"
+import { Section } from "./Section"
 
 interface SetupProps {
   id: string
@@ -52,8 +53,40 @@ describe("EmptyState", () => {
     expect(element).toBeInTheDocument()
     expect(getByText("No custom apps yet")).toBeInTheDocument()
     expect(getByText("Build tailored views")).toBeInTheDocument()
-    expect(element.querySelector("svg + h4")).toHaveTextContent(
+    expect(element.querySelector("svg + h2")).toHaveTextContent(
       "No custom apps yet",
     )
+  })
+
+  test("Should use an h2 title outside a titled Section", () => {
+    const { getByRole } = render(<EmptyState title="No orders yet" />)
+    expect(getByRole("heading", { name: "No orders yet" }).tagName).toBe("H2")
+  })
+
+  test("Should use an h3 title inside a titled Section", () => {
+    const { getByRole } = render(
+      <Section title="Orders">
+        <EmptyState title="No orders yet" />
+      </Section>,
+    )
+    expect(getByRole("heading", { name: "No orders yet" }).tagName).toBe("H3")
+  })
+
+  test("Should keep an h2 title inside a Section without title", () => {
+    const { getByRole } = render(
+      <Section>
+        <EmptyState title="No orders yet" />
+      </Section>,
+    )
+    expect(getByRole("heading", { name: "No orders yet" }).tagName).toBe("H2")
+  })
+
+  test("Should use the titleTag when set", () => {
+    const { getByRole } = render(
+      <Section title="Orders">
+        <EmptyState title="No orders yet" titleTag="h2" />
+      </Section>,
+    )
+    expect(getByRole("heading", { name: "No orders yet" }).tagName).toBe("H2")
   })
 })

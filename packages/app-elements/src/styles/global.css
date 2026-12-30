@@ -303,6 +303,23 @@
     --tw-shadow-color: var(--color-gray-200);
   } */
   
+  /*
+    For users who asked the OS for less motion: animations and transitions run
+    in almost no time instead of being removed, so that the code waiting for
+    their `animationend` or `transitionend` still runs. A looping animation,
+    such as the skeleton pulse, plays once and stops.
+  */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
   select:focus-visible {
     border-radius: 2px;
     outline: 2px solid var(--color-primary) !important;

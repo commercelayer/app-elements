@@ -66,4 +66,9 @@ describe("SkeletonItems", () => {
     expect(computedStyle.width).toBe("")
     expect(computedStyle.height).toBe("")
   })
+
+  test("Should tell assistive technologies that it is loading", () => {
+    const { element } = setup()
+    expect(element).toHaveAttribute("aria-busy", "true")
+  })
 })
