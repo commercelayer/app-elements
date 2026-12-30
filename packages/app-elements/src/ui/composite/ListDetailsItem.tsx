@@ -41,10 +41,15 @@ export interface ListDetailsItemProps {
    *   enough for two columns and the gaps read better than lines. Below that it is a
    *   full-width row like any other, so it renders as `"default"`.
    *
+   * - `"card"` — a row of a list framed in a card: from `md` up a 220px label
+   *   column, the label centred against the value, and a regular-weight label; a
+   *   little tighter, and no divider under the last row, where the card's own
+   *   border closes the list. Never inferred: pass it.
+   *
    * Inferred from where the row sits — `PageLayout`'s sidebar slot reports
    * `"sidebar"` — so pass it only to force the other rendering.
    */
-  surface?: "default" | "sidebar"
+  surface?: "default" | "sidebar" | "card"
 }
 
 export function ListDetailsItem({
@@ -74,7 +79,10 @@ export function ListDetailsItem({
         // the padding is the row's own, not the divider's: without this a
         // `border="none"` row lost it and sat flush against whatever followed —
         // visible on the last row of a card, where the value nearly touched the edge
-        "border-gray-100 md:gap-4! py-4 grid md:grid-cols-[1fr_1.4fr]! print:inline-grid",
+        "border-gray-100 md:gap-4! grid print:inline-grid",
+        resolvedSurface === "card"
+          ? "py-3.5 md:grid-cols-[220px_1fr]! md:items-center last:border-b-0"
+          : "py-4 md:grid-cols-[1fr_1.4fr]!",
         {
           "px-4": gutter !== "none",
           "border-b": border !== "none",
@@ -91,7 +99,8 @@ export function ListDetailsItem({
     >
       <div
         className={classNames(
-          "text-gray-500 text-sm font-medium flex-none w-full",
+          "text-gray-500 text-sm flex-none w-full",
+          resolvedSurface === "card" ? "font-normal" : "font-medium",
           { "lg:py-0!": resolvedSurface === "sidebar" },
         )}
       >

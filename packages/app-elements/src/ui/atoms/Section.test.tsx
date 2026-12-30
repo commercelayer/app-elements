@@ -194,4 +194,22 @@ describe("Legend", () => {
     expect(getByText("Details")).toHaveClass("text-lg")
     expect(getByText("Details")).not.toHaveClass("lg:text-base")
   })
+
+  it("Should show the description under the title, and keep the section named by its title", () => {
+    const { getByRole, getByText } = render(
+      <Section
+        title="Plan details"
+        description="What the plan includes."
+        actionButton={<button type="button">Edit</button>}
+      >
+        My section content!
+      </Section>,
+    )
+
+    const heading = getByRole("heading", { name: "Plan details" })
+    expect(heading.nextElementSibling).toBe(
+      getByText("What the plan includes."),
+    )
+    expect(getByRole("region", { name: "Plan details" })).toBeInTheDocument()
+  })
 })

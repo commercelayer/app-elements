@@ -68,3 +68,16 @@ MultipleActions.args = {
     </>
   ),
 }
+
+/** A line under the title says what the section holds; the action aligns with the title. */
+export const WithDescription = Template.bind({})
+WithDescription.args = {
+  title: "Sandbox limits",
+  description: "What Brezza can use in test mode.",
+  border: "none",
+  actionButton: (
+    <Button size="mini" variant="secondary">
+      Edit
+    </Button>
+  ),
+}

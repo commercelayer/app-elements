@@ -32,4 +32,16 @@ describe("ListDetailsItem", () => {
     expect(getByText("Foo")).toBeVisible()
     expect(getByText("Bar")).toBeVisible()
   })
+
+  test('Should lay the row out for a card with `surface="card"`', () => {
+    const { getByTestId, getByText } = render(
+      <ListDetailsItem label="Billing cycle" surface="card">
+        Monthly
+      </ListDetailsItem>,
+    )
+    const row = getByTestId("list-details-item-Billing cycle")
+    expect(row).toHaveClass("md:grid-cols-[220px_1fr]!", "last:border-b-0")
+    expect(row).not.toHaveClass("md:grid-cols-[1fr_1.4fr]!")
+    expect(getByText("Billing cycle")).toHaveClass("font-normal")
+  })
 })

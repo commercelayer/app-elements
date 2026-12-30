@@ -16,6 +16,11 @@ export interface SectionProps {
   /** Size for the title prop. */
   titleSize?: "normal" | "small"
   /**
+   * A line under the title, saying what the section holds. With it, the action
+   * button aligns with the title rather than with the middle of the header.
+   */
+  description?: ReactNode
+  /**
    * Where the section is rendered, which sets how compact its header is.
    *
    * - `"default"` — a page or a drawer: the title at its full size, with room
@@ -50,6 +55,7 @@ export const Section = withSkeletonTemplate<SectionProps>(
     children,
     title,
     titleSize = "normal",
+    description,
     surface,
     actionButton,
     border,
@@ -62,6 +68,22 @@ export const Section = withSkeletonTemplate<SectionProps>(
     const inferredSurface = useSurfaceVariant()
     const resolvedSurface = surface ?? inferredSurface
     const Tag = title != null ? "section" : "div"
+    const heading =
+      title != null ? (
+        <h2
+          className={cn({
+            // titleSize
+            "text-gray-600": titleSize === "small",
+            // `"modal"` has no rendering of its own and reads as `"default"`
+            "text-lg": titleSize === "normal" && resolvedSurface !== "sidebar",
+            // full size until the sidebar becomes its own column
+            "text-lg lg:text-base":
+              titleSize === "normal" && resolvedSurface === "sidebar",
+          })}
+        >
+          {title}
+        </h2>
+      ) : null
     return (
       <Tag
         {...rest}
@@ -71,7 +93,8 @@ export const Section = withSkeletonTemplate<SectionProps>(
         {(title != null || actionButton != null) && (
           <header
             className={cn(
-              "font-semibold border-b pb-4 flex justify-between items-center",
+              "font-semibold border-b pb-4 flex justify-between",
+              description != null ? "items-start gap-4" : "items-center",
               {
                 "border-gray-100": border == null,
                 "border-transparent": border === "none",
@@ -81,22 +104,18 @@ export const Section = withSkeletonTemplate<SectionProps>(
               },
             )}
           >
-            {title != null && (
-              <h2
-                className={cn({
-                  // titleSize
-                  "text-gray-600": titleSize === "small",
-                  // `"modal"` has no rendering of its own and reads as `"default"`
-                  "text-lg":
-                    titleSize === "normal" && resolvedSurface !== "sidebar",
-                  // full size until the sidebar becomes its own column
-                  "text-lg lg:text-base":
-                    titleSize === "normal" && resolvedSurface === "sidebar",
-                })}
-              >
-                {title}
-              </h2>
-            )}
+            {heading != null &&
+              (description != null ? (
+                // the wrapper only with a description, so a plain title keeps its markup
+                <div>
+                  {heading}
+                  <p className="mt-0.5 text-sm font-normal text-gray-500">
+                    {description}
+                  </p>
+                </div>
+              ) : (
+                heading
+              ))}
             {actionButton != null && (
               <nav className="grow text-right flex justify-end gap-2">
                 {actionButton}

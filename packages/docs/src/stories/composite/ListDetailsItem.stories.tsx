@@ -151,3 +151,25 @@ export const ListWithCopyToClipboardAndLongContent: StoryFn<
     </ListDetailsItem>
   </>
 )
+
+/**
+ * Rows of a list framed in a card, with `surface="card"`: a 220px label column from
+ * `md` up, the label centred against the value, and no divider under the last row.
+ * The card's frame is the caller's.
+ */
+export const InACard: StoryFn<typeof ListDetailsItem> = (_args) => (
+  <div className="rounded border border-gray-200 px-6 py-1">
+    <ListDetailsItem label="Billing cycle" gutter="none" surface="card">
+      <Text tag="div">Monthly</Text>
+      <Text tag="div" variant="info" size="x-small" weight="regular">
+        Renews on 9 Jan 2027, orders billed at the end of each period
+      </Text>
+    </ListDetailsItem>
+    <ListDetailsItem label="Managed by" gutter="none" surface="card">
+      Anna Rossi and Marco Bianchi
+    </ListDetailsItem>
+    <ListDetailsItem label="Billed by" gutter="none" surface="card">
+      Commerce Layer Inc. (US)
+    </ListDetailsItem>
+  </div>
+)
