@@ -66,19 +66,24 @@ export function InputJson<JsonType extends object>({
       {...wrapperProps}
       {...rest}
     >
-      <textarea
-        {...inputProps}
-        data-gramm="false"
-        placeholder={preparePlaceholder(placeholder)}
-        value={value}
-        onChange={(e) => {
-          setValue(e.currentTarget.value)
-        }}
-        onBlur={() => {
-          setValue(prettifyJson)
-        }}
-        className="bg-black text-white font-medium text-xs font-mono h-72 p-3 w-full rounded-md outline-hidden"
-      />
+      {/* The global focus ring of a textarea is drawn inside it in the primary
+      color, which does not show on this black field: the ring is drawn around
+      the field instead, by its wrapper. */}
+      <div className="rounded-md has-[textarea:focus-visible]:outline-solid has-[textarea:focus-visible]:outline-2 outline-offset-2 outline-primary">
+        <textarea
+          {...inputProps}
+          data-gramm="false"
+          placeholder={preparePlaceholder(placeholder)}
+          value={value}
+          onChange={(e) => {
+            setValue(e.currentTarget.value)
+          }}
+          onBlur={() => {
+            setValue(prettifyJson)
+          }}
+          className="block bg-black text-white font-medium text-xs font-mono h-72 p-3 w-full rounded-md outline-hidden"
+        />
+      </div>
     </InputWrapper>
   )
 }
