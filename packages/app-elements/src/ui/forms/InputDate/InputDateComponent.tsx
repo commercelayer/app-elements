@@ -2,17 +2,21 @@ import { TZDateMini as TZDate } from "@date-fns/tz"
 import { CalendarBlankIcon, XIcon } from "@phosphor-icons/react"
 import cn from "classnames"
 import {
+  type ComponentProps,
+  createContext,
   type FC,
   forwardRef,
   type JSX,
   type KeyboardEvent,
   type ReactNode,
+  useContext,
   useId,
   useImperativeHandle,
   useMemo,
   useRef,
+  useState,
 } from "react"
-import DatePicker from "react-datepicker"
+import DatePicker, { CalendarContainer } from "react-datepicker"
 import { createPortal } from "react-dom"
 import { isDateValid } from "#helpers/date"
 import { t } from "#providers/i18n"
@@ -153,6 +157,11 @@ export const InputDateComponent = forwardRef<DatePicker, InputDateProps>(
       [dialog],
     )
 
+    // the input says it opens the calendar and whether it is open, as in the
+    // date picker combobox pattern: react-datepicker sets none of this itself
+    const [isCalendarOpen, setIsCalendarOpen] = useState(false)
+    const calendarId = useId()
+
     const { wrapperProps, inputProps } = useInputWrapperField({
       id,
       name,
@@ -181,48 +190,73 @@ export const InputDateComponent = forwardRef<DatePicker, InputDateProps>(
               {ariaLabel}
             </span>
           )}
-          <DatePicker
-            ref={pickerRef}
-            onKeyDown={(event) => {
-              keepFocusOnEnter(event, pickerRef.current)
-            }}
-            id={inputProps.id}
-            name={name}
-            ariaLabelledBy={labelledBy}
-            ariaDescribedBy={inputProps["aria-describedby"]}
-            ariaInvalid={toAriaString(inputProps["aria-invalid"])}
-            popperProps={
-              fixedPopper || dialog != null
-                ? {
-                    strategy: "fixed",
-                  }
-                : undefined
-            }
-            popperContainer={popperContainer}
-            popperClassName={
-              dialog != null ? "react-datepicker-popper--in-dialog" : undefined
-            }
-            selected={selectedDateInTimezone}
-            onChange={(date) => {
-              onChange(date == null ? null : fromPickerDate(date, timezone))
-            }}
-            dateFormat={dateFormat}
-            showTimeSelect={showTimeSelect}
-            placeholderText={
-              autoPlaceholder === true ? dateFormat.toLowerCase() : placeholder
-            }
-            minDate={minDateInTimezone}
-            openToDate={selectedDateInTimezone ?? minDateInTimezone}
-            className={cn(
-              "block w-full px-4 py-2.5 placeholder:text-gray-400 font-normal text-sm",
-              "rounded outline-0",
-              "transition duration-500 ease-in-out focus:outline-0 focus:border-primary-light",
-              getFeedbackStyle(feedback),
-              inputClassName,
-            )}
-            preventOpenOnFocus={preventOpenOnFocus}
-            fixedHeight
-          />
+          <CalendarIdContext.Provider value={calendarId}>
+            <DatePicker
+              ref={pickerRef}
+              customInput={
+                <input
+                  type="text"
+                  role="combobox"
+                  aria-haspopup="dialog"
+                  aria-expanded={isCalendarOpen}
+                  aria-controls={getCalendarControls(
+                    isCalendarOpen,
+                    calendarId,
+                  )}
+                />
+              }
+              calendarContainer={CalendarContainerWithId}
+              onCalendarOpen={() => {
+                setIsCalendarOpen(true)
+              }}
+              onCalendarClose={() => {
+                setIsCalendarOpen(false)
+              }}
+              onKeyDown={(event) => {
+                keepFocusOnEnter(event, pickerRef.current)
+              }}
+              id={inputProps.id}
+              name={name}
+              ariaLabelledBy={labelledBy}
+              ariaDescribedBy={inputProps["aria-describedby"]}
+              ariaInvalid={toAriaString(inputProps["aria-invalid"])}
+              popperProps={
+                fixedPopper || dialog != null
+                  ? {
+                      strategy: "fixed",
+                    }
+                  : undefined
+              }
+              popperContainer={popperContainer}
+              popperClassName={
+                dialog != null
+                  ? "react-datepicker-popper--in-dialog"
+                  : undefined
+              }
+              selected={selectedDateInTimezone}
+              onChange={(date) => {
+                onChange(date == null ? null : fromPickerDate(date, timezone))
+              }}
+              dateFormat={dateFormat}
+              showTimeSelect={showTimeSelect}
+              placeholderText={
+                autoPlaceholder === true
+                  ? dateFormat.toLowerCase()
+                  : placeholder
+              }
+              minDate={minDateInTimezone}
+              openToDate={selectedDateInTimezone ?? minDateInTimezone}
+              className={cn(
+                "block w-full px-4 py-2.5 placeholder:text-gray-400 font-normal text-sm",
+                "rounded outline-0",
+                "transition duration-500 ease-in-out focus:outline-0 focus:border-primary-light",
+                getFeedbackStyle(feedback),
+                inputClassName,
+              )}
+              preventOpenOnFocus={preventOpenOnFocus}
+              fixedHeight
+            />
+          </CalendarIdContext.Provider>
           <div className="absolute top-0 bottom-0 right-4 flex items-center pointer-events-none touch-none">
             <CalendarBlankIcon />
           </div>
@@ -258,6 +292,42 @@ function getLabelledBy(
     return undefined
   }
   return hiddenLabelId
+}
+
+/**
+ * The id of the calendar, for the input's `aria-controls`. It reaches the
+ * calendar through context since the container takes no id of its own, and
+ * even when the calendar is portalled into a dialog.
+ */
+const CalendarIdContext = createContext<string | undefined>(undefined)
+
+/**
+ * The library's calendar container, inside an element with the id the input
+ * points to.
+ */
+function CalendarContainerWithId(
+  props: ComponentProps<typeof CalendarContainer>,
+): JSX.Element {
+  const calendarId = useContext(CalendarIdContext)
+  return (
+    <div id={calendarId}>
+      <CalendarContainer {...props} />
+    </div>
+  )
+}
+
+/**
+ * The calendar exists only while it is open: an `aria-controls` pointing to a
+ * missing element is invalid.
+ */
+function getCalendarControls(
+  isCalendarOpen: boolean,
+  calendarId: string,
+): string | undefined {
+  if (!isCalendarOpen) {
+    return undefined
+  }
+  return calendarId
 }
 
 /**

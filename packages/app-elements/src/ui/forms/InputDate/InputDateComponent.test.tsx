@@ -129,6 +129,34 @@ describe("InputDateComponent", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
   })
 
+  test("Should say that the input opens the calendar and whether it is open", () => {
+    const { element } = setup({
+      id: "date-picker",
+      format: "dd/MM/yyyy",
+      onChange: () => {},
+    })
+    const input = element.getElementsByTagName("input")[0] as HTMLInputElement
+
+    expect(input).toHaveAttribute("role", "combobox")
+    expect(input).toHaveAttribute("aria-haspopup", "dialog")
+    expect(input).toHaveAttribute("aria-expanded", "false")
+    expect(input).not.toHaveAttribute("aria-controls")
+
+    act(() => {
+      input.focus()
+    })
+    expect(input).toHaveAttribute("aria-expanded", "true")
+    const calendar = document.getElementById(
+      input.getAttribute("aria-controls") ?? "",
+    )
+    expect(calendar).toContainElement(screen.getByRole("dialog"))
+
+    fireEvent.keyDown(input, { key: "Escape" })
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+    expect(input).toHaveAttribute("aria-expanded", "false")
+    expect(input).not.toHaveAttribute("aria-controls")
+  })
+
   describe("with a timezone other than the browser's (UTC in tests)", () => {
     const pickDay = (
       element: HTMLElement,
@@ -310,7 +338,7 @@ describe("InputDate clear button", () => {
       "aria-label": "Expiration date",
       onChange: () => {},
     })
-    expect(getByRole("textbox", { name: "Expiration date" }).tagName).toBe(
+    expect(getByRole("combobox", { name: "Expiration date" }).tagName).toBe(
       "INPUT",
     )
   })
