@@ -131,4 +131,16 @@ describe("InputRadioGroup", () => {
     expect(thirdItem.getElementsByTagName("input")[0]).toBeChecked()
     expect(mockedOnChange).lastCalledWith("HOODIEUL000000FFFFFFLXXX")
   })
+
+  test("Should name the group with aria-label", () => {
+    const { getByRole } = render(
+      <InputRadioGroup
+        name="unique-name"
+        aria-label="Shipping method"
+        options={options}
+        onChange={() => {}}
+      />,
+    )
+    expect(getByRole("radiogroup", { name: "Shipping method" })).toBeVisible()
+  })
 })

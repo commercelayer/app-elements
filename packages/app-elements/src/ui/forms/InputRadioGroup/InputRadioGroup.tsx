@@ -39,6 +39,10 @@ interface Props extends Pick<InputWrapperBaseProps, "feedback" | "hint"> {
    */
   title?: string
   /**
+   * Names the group for assistive technologies when it shows no `title`.
+   */
+  "aria-label"?: string
+  /**
    * Input name, will be used to set the html name for all radios
    */
   name: string
@@ -76,6 +80,7 @@ export const InputRadioGroup = withSkeletonTemplate<Props>(
     viewMode = "list",
     feedback,
     hint,
+    "aria-label": ariaLabel,
   }) => {
     const [selectedValue, setSelectedValue] = useState(defaultValue)
 
@@ -89,6 +94,8 @@ export const InputRadioGroup = withSkeletonTemplate<Props>(
     return (
       <InputWrapper fieldset label={title} feedback={feedback} hint={hint}>
         <div
+          role="radiogroup"
+          aria-label={ariaLabel}
           className={cn("flex gap-2 wrap", {
             "flex-col": ["list", "simple"].includes(viewMode),
             "gap-4": ["inline", "grid"].includes(viewMode),

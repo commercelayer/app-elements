@@ -1,7 +1,14 @@
 import { TZDateMini as TZDate } from "@date-fns/tz"
 import { CalendarBlankIcon, XIcon } from "@phosphor-icons/react"
 import cn from "classnames"
-import { type FC, forwardRef, type JSX, type ReactNode, useMemo } from "react"
+import {
+  type FC,
+  forwardRef,
+  type JSX,
+  type ReactNode,
+  useId,
+  useMemo,
+} from "react"
 import DatePicker from "react-datepicker"
 import { createPortal } from "react-dom"
 import { isDateValid } from "#helpers/date"
@@ -86,6 +93,10 @@ export interface InputDateProps extends InputWrapperBaseProps {
    * @default false
    */
   fixedPopper?: boolean
+  /**
+   * Names the field for assistive technologies when it shows no `label`.
+   */
+  "aria-label"?: string
 }
 
 export const InputDateComponent = forwardRef<DatePicker, InputDateProps>(
@@ -109,6 +120,7 @@ export const InputDateComponent = forwardRef<DatePicker, InputDateProps>(
       fixedPopper = false,
       id,
       name,
+      "aria-label": ariaLabel,
       ...rest
     },
     ref,
@@ -141,6 +153,11 @@ export const InputDateComponent = forwardRef<DatePicker, InputDateProps>(
       hint,
     })
 
+    // react-datepicker passes no `aria-label` to its input, only an
+    // `aria-labelledby`: the name is held by a hidden element
+    const hiddenLabelId = useId()
+    const labelledBy = getLabelledBy(ariaLabel, hiddenLabelId)
+
     const dateFormat = format ?? detectDateTimeFormat(showTimeSelect)
     return (
       <InputWrapper
@@ -152,10 +169,16 @@ export const InputDateComponent = forwardRef<DatePicker, InputDateProps>(
         {...wrapperProps}
       >
         <div className="relative w-full">
+          {labelledBy != null && (
+            <span id={labelledBy} className="sr-only">
+              {ariaLabel}
+            </span>
+          )}
           <DatePicker
             ref={ref}
             id={inputProps.id}
             name={name}
+            ariaLabelledBy={labelledBy}
             ariaDescribedBy={inputProps["aria-describedby"]}
             ariaInvalid={toAriaString(inputProps["aria-invalid"])}
             popperProps={
@@ -212,6 +235,20 @@ export const InputDateComponent = forwardRef<DatePicker, InputDateProps>(
 )
 
 InputDateComponent.displayName = "InputDateComponent"
+
+/**
+ * The id of the hidden element that names the input, only when there is a name
+ * to hold.
+ */
+function getLabelledBy(
+  ariaLabel: string | undefined,
+  hiddenLabelId: string,
+): string | undefined {
+  if (ariaLabel == null || ariaLabel === "") {
+    return undefined
+  }
+  return hiddenLabelId
+}
 
 /**
  * react-datepicker takes its ARIA states as strings.

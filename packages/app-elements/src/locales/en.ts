@@ -308,6 +308,7 @@ const en = {
     stock_transfer_cancelled: "Stock transfer cancelled",
     stock_transfer_cancelled_other: "Stock transfers cancelled",
     print_shipping_label: "Print shipping label",
+    quantity: "Quantity",
     reference: "Reference",
     reference_origin: "Reference origin",
     retry: "Retry",

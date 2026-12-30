@@ -114,4 +114,28 @@ describe("Tooltip", () => {
     expect(getByText("Shipping info")).not.toHaveAttribute("tabindex")
     expect(ref.current?.open).toBeTypeOf("function")
   })
+
+  test("names an icon-only label as a button", () => {
+    const { getByRole } = render(
+      <Tooltip
+        label={<span>i</span>}
+        aria-label="Shipping info"
+        content="Shipped in 2 days"
+      />,
+    )
+    const anchor = getByRole("button", { name: "Shipping info" })
+    expect(anchor).toHaveAttribute("tabindex", "0")
+  })
+
+  test("leaves the name to a focusable label", () => {
+    const { getByRole, queryByRole } = render(
+      <Tooltip
+        label={<button type="button">Help</button>}
+        aria-label="Shipping info"
+        content="Shipped in 2 days"
+      />,
+    )
+    expect(getByRole("button", { name: "Help" })).toBeVisible()
+    expect(queryByRole("button", { name: "Shipping info" })).toBeNull()
+  })
 })

@@ -269,4 +269,15 @@ describe("InputDate clear button", () => {
       screen.getByRole("button", { name: "common.clear_value" }),
     ).toBeInTheDocument()
   })
+
+  test("Should name the input with aria-label", () => {
+    const { getByRole } = setup({
+      id: "date-picker",
+      "aria-label": "Expiration date",
+      onChange: () => {},
+    })
+    expect(getByRole("textbox", { name: "Expiration date" }).tagName).toBe(
+      "INPUT",
+    )
+  })
 })

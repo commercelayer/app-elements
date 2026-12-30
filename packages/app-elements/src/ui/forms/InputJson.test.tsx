@@ -67,4 +67,16 @@ describe("InputJson", () => {
     expect(onDataReadyMock).toBeCalledTimes(1)
     expect(onDataReadyMock).toHaveBeenCalledWith({ foo: "bar" })
   })
+
+  test("Should name the field with aria-label", () => {
+    const { getByRole } = setup({
+      id: "my-input-json",
+      "aria-label": "Inputs",
+      onDataReady: () => undefined,
+      onDataResetRequest: () => undefined,
+      placeholder: { foo: "bar" },
+      validateFn: (v) => v,
+    })
+    expect(getByRole("textbox", { name: "Inputs" }).tagName).toBe("TEXTAREA")
+  })
 })

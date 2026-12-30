@@ -23,6 +23,11 @@ export interface TooltipProps {
   id?: string
   /** Label that triggers the opening of the tooltip  */
   label: ReactNode
+  /**
+   * Names the label for assistive technologies when it shows no text, such as
+   * an icon. The label is then announced as a button.
+   */
+  "aria-label"?: string
   /** Content to be rendered inside the tooltip box */
   content: ReactNode
   /**
@@ -54,7 +59,15 @@ export interface TooltipProps {
  */
 export const Tooltip = forwardRef<TooltipRefProps, TooltipProps>(
   (
-    { label, content, direction = "top", minWidth = false, id, className },
+    {
+      label,
+      content,
+      direction = "top",
+      minWidth = false,
+      id,
+      className,
+      "aria-label": ariaLabel,
+    },
     ref,
   ): JSX.Element => {
     const generatedId = useId()
@@ -80,6 +93,7 @@ export const Tooltip = forwardRef<TooltipRefProps, TooltipProps>(
             className,
           )}
           tabIndex={getAnchorTabIndex(isControlled, hasFocusableLabel)}
+          {...getAnchorNameProps(ariaLabel, hasFocusableLabel)}
           // `onFocus` and `onBlur` also catch the focus of a focusable label,
           // which react-tooltip does not see on the anchor
           onFocus={() => {
@@ -177,4 +191,18 @@ function getAnchorTabIndex(
 function isFocusStillWithin(event: React.FocusEvent<HTMLElement>): boolean {
   const next = event.relatedTarget
   return next instanceof Node && event.currentTarget.contains(next)
+}
+
+/**
+ * Names the anchor when it takes the focus itself. A name is not allowed on a
+ * plain `span`, so the anchor is announced as a button.
+ */
+function getAnchorNameProps(
+  ariaLabel: string | undefined,
+  hasFocusableLabel: boolean,
+): { role?: "button"; "aria-label"?: string } {
+  if (ariaLabel == null || hasFocusableLabel) {
+    return {}
+  }
+  return { role: "button", "aria-label": ariaLabel }
 }

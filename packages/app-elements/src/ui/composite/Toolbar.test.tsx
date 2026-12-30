@@ -135,4 +135,34 @@ describe("Toolbar", () => {
     })
     expect(getByRole("menuitem", { name: "Edit" })).toHaveClass("text-black!")
   })
+
+  test("Should name icon-only buttons", () => {
+    const { getByRole } = render(
+      <Toolbar
+        items={[
+          { icon: "code", "aria-label": "Inspect resource" },
+          { icon: "dotsThree", dropdownItems: [[{ label: "Edit" }]] },
+          {
+            icon: "pencilSimple",
+            "aria-label": "Options",
+            dropdownItems: [[{ label: "Delete" }]],
+          },
+        ]}
+      />,
+    )
+    expect(getByRole("button", { name: "Inspect resource" })).toBeVisible()
+    expect(getByRole("button", { name: "common.more_actions" })).toBeVisible()
+    expect(getByRole("button", { name: "Options" })).toBeVisible()
+  })
+
+  test("Should not rename a dropdown trigger with a visible label", () => {
+    const { getByRole } = render(
+      <Toolbar
+        items={[{ label: "Actions", dropdownItems: [[{ label: "Edit" }]] }]}
+      />,
+    )
+    expect(getByRole("button", { name: "Actions" })).not.toHaveAttribute(
+      "aria-label",
+    )
+  })
 })
