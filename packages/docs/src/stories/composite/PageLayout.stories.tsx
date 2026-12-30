@@ -235,3 +235,36 @@ WithAlertAndSidebar.args = {
     </Spacer>
   ),
 }
+
+/**
+ * A page in a card: an ancestor with the `data-page-card` attribute pads the
+ * page, so from `md` up `PageLayout` drops its own outer space, the heading has
+ * no space above and 48px below, and the title is 22px. Below `md` nothing
+ * changes, since the card is meant to be the whole screen there.
+ */
+export const InACard: StoryFn<typeof PageLayout> = (args) => (
+  <div className="bg-gray-50 p-8">
+    <div
+      data-page-card=""
+      className="bg-white md:rounded-md md:p-6 md:max-w-[880px] md:mx-auto"
+    >
+      <PageLayout {...args}>{args.children}</PageLayout>
+    </div>
+  </div>
+)
+InACard.args = {
+  title: "Billing",
+  fullWidth: true,
+  minHeight: false,
+  toolbar: {
+    buttons: [
+      {
+        label: "Change plan",
+        size: "small",
+        variant: "secondary",
+        onClick: () => undefined,
+      },
+    ],
+  },
+  children: <Card overflow="visible">Page content here...</Card>,
+}

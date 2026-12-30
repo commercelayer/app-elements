@@ -2,20 +2,20 @@
 
 exports[`PageLayout > Should be rendered 1`] = `
 <div
-  class="container mx-auto flex flex-col px-4 md:px-0 min-h-[var(--dashboard-content-height,100vh)]"
+  class="container mx-auto flex flex-col px-4 md:px-0 min-h-[var(--dashboard-content-height,100vh)] [[data-page-card]_&]:md:px-0"
   data-testid="my-page"
 >
   <div
-    class="empty:hidden mb-14"
+    class="empty:hidden mb-14 [[data-page-card]_&]:md:mb-0"
   >
     <div
-      class="w-full pt-5 md:pt-10 pb-6 md:pb-14"
+      class="w-full pt-5 md:pt-10 pb-6 md:pb-14 [[data-page-card]_&]:md:pt-0 [[data-page-card]_&]:md:pb-12"
     >
       <div
         class="flex items-center justify-between"
       >
         <h1
-          class="font-semibold text-2xl md:text-title leading-title break-all [[data-drawer]_&]:md:text-2xl flex flex-wrap items-center gap-3"
+          class="font-semibold text-2xl md:text-title leading-title break-all [[data-drawer]_&]:md:text-2xl [[data-page-card]_&]:md:text-[1.375rem] [[data-page-card]_&]:md:leading-7 flex flex-wrap items-center gap-3"
         >
           Page title
         </h1>

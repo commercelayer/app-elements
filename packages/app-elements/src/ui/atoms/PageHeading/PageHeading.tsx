@@ -84,9 +84,17 @@ const PageHeading = withSkeletonTemplate<PageHeadingProps>(
         className={cn([
           "w-full",
           {
-            "pt-5 md:pt-10 pb-6 md:pb-14": gap === "both",
-            "pt-5 md:pt-10": gap === "only-top",
-            "pb-6 md:pb-14": gap === "only-bottom",
+            "pt-5 md:pt-10": gap === "both" || gap === "only-top",
+            "pb-6 md:pb-14": gap === "both" || gap === "only-bottom",
+          },
+          // In a card (an ancestor with `data-page-card`), the card's padding is
+          // the space above the heading, and the space below it is tighter.
+          // From `md` only: below it the card is the whole screen, with no padding.
+          {
+            "[[data-page-card]_&]:md:pt-0":
+              gap === "both" || gap === "only-top",
+            "[[data-page-card]_&]:md:pb-12":
+              gap === "both" || gap === "only-bottom",
           },
         ])}
         {...rest}
@@ -153,7 +161,7 @@ const PageHeading = withSkeletonTemplate<PageHeadingProps>(
               title's and hangs below it by its bottom padding. `flex-wrap` lets
               the badge drop to its own line rather than being squeezed when the
               title is long. */}
-          <h1 className="font-semibold text-2xl md:text-title leading-title break-all [[data-drawer]_&]:md:text-2xl flex flex-wrap items-center gap-3">
+          <h1 className="font-semibold text-2xl md:text-title leading-title break-all [[data-drawer]_&]:md:text-2xl [[data-page-card]_&]:md:text-[1.375rem] [[data-page-card]_&]:md:leading-7 flex flex-wrap items-center gap-3">
             {title}
           </h1>
           {navigationButton == null && toolbar != null ? (

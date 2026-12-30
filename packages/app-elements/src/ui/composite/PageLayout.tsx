@@ -1,3 +1,4 @@
+import cn from "classnames"
 import type { ReactNode } from "react"
 import { useTokenProvider } from "#providers/TokenProvider"
 import type { ContainerProps } from "#ui/atoms/Container"
@@ -215,10 +216,16 @@ export const PageLayout = withSkeletonTemplate<PageLayoutProps>(
         fullWidth={fullWidth}
         // Inside the dashboard the horizontal breathing room comes from the
         // dashboard layout; standalone there is nothing else to provide it.
-        className={fullWidth === true && !isInDashboard ? "md:px-8" : undefined}
+        // In a card (an ancestor with `data-page-card`), the card pads the page.
+        className={cn(
+          fullWidth === true && !isInDashboard && "md:px-8",
+          "[[data-page-card]_&]:md:px-0",
+        )}
         {...rest}
       >
-        <Spacer bottom="14">{component}</Spacer>
+        <Spacer bottom="14" className="[[data-page-card]_&]:md:mb-0">
+          {component}
+        </Spacer>
       </Container>
     )
   },

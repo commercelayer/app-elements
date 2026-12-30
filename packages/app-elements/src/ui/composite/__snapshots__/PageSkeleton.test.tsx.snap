@@ -9,16 +9,16 @@ exports[`PageSkeleton > Should be rendered 1`] = `
       class="select-none pointer-events-none inline"
     >
       <div
-        class="container mx-auto flex flex-col px-4 md:px-0 min-h-[var(--dashboard-content-height,100vh)]"
+        class="container mx-auto flex flex-col px-4 md:px-0 min-h-[var(--dashboard-content-height,100vh)] [[data-page-card]_&]:md:px-0"
       >
         <div
-          class="empty:hidden mb-14"
+          class="empty:hidden mb-14 [[data-page-card]_&]:md:mb-0"
         >
           <div
             class="select-none pointer-events-none inline"
           >
             <div
-              class="w-full pt-5 md:pt-10"
+              class="w-full pt-5 md:pt-10 [[data-page-card]_&]:md:pt-0"
             >
               <div
                 class="mb-4 flex items-center justify-between print:hidden"
@@ -56,7 +56,7 @@ exports[`PageSkeleton > Should be rendered 1`] = `
                 class="flex items-center justify-between"
               >
                 <h1
-                  class="font-semibold text-2xl md:text-title leading-title break-all [[data-drawer]_&]:md:text-2xl flex flex-wrap items-center gap-3"
+                  class="font-semibold text-2xl md:text-title leading-title break-all [[data-drawer]_&]:md:text-2xl [[data-page-card]_&]:md:text-[1.375rem] [[data-page-card]_&]:md:leading-7 flex flex-wrap items-center gap-3"
                 >
                   <span
                     class="select-none border-gray-50! pointer-events-none animate-pulse bg-gray-50! rounded text-transparent *:invisible object-out-of-bounds"
